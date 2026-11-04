@@ -1,0 +1,30 @@
+{
+  "title": "Product",
+  "pages": [
+    "amzn-catalog-item-details",
+    "amzn-catalog-product-availability",
+    "amzn-product-competitive-prices",
+    "amzn-product-featured-offer",
+    "product-ai-copywriter",
+    "product-attributes",
+    "product-badges",
+    "product-competitors",
+    "product-data-availability",
+    "product-detailed",
+    "product-history",
+    "product-image-links",
+    "product-lqa-content",
+    "product-lqa-criterion",
+    "product-lqa-rule",
+    "product-lqa-rule-criterion-association",
+    "product-lqa-score",
+    "product-public-past-purchases",
+    "product-sales-estimates",
+    "product-sales-estimates-v5",
+    "product-sales-estimates-v5-raw",
+    "product-sales-estimates-v6",
+    "product-sales-estimates-v6-raw",
+    "product-sales-rank",
+    "product-variation-latest"
+  ]
+}

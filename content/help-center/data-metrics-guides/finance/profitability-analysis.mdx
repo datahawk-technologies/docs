@@ -5,6 +5,10 @@ description: Understand how DataHawk builds Amazon Seller profitability reportin
 
 Profitability analysis in DataHawk connects Amazon financial events, advertising costs, refunds, taxes, and your uploaded cost data into a complete view of business performance. Use this guide when you need to understand how margins are built, why some P&L lines appear at account level, and where to go when you need the underlying tables.
 
+<Callout type="info">
+  **Writing SQL?** [Amazon Seller Profit Data](/help-center/data-reference/amz-seller-profit-data) covers the tables, grain, and columns behind this page.
+</Callout>
+
 ## What Profitability Analysis covers
 
 DataHawk's Amazon Seller profitability analysis helps you move from top-line sales to true profitability. It brings together sales revenue, refunds, <Term>COGS</Term>, Amazon fees, marketing spend, adjustments, and tax treatment.
@@ -60,6 +64,8 @@ For the support-style explanation and checks, see [Why are fees under No SKU?](/
 <Accordion title="Why can profit change after a date has passed?">
 
 Amazon financial events can arrive after the original sale or fulfillment activity. Refunds, deferred transactions, advertising replacements, storage fees, tax adjustments, and settlement updates can all change how a period looks after the first refresh.
+
+DataHawk re-collects each day of financial data 2, 8, 14, and 30 days after it posts. So a past month can keep changing for about 30 days after it ends. Deferred transactions can move even later: once Amazon releases one, it moves to its release date. For the details, see [How past financial data changes](/help-center/data-reference/amz-seller-profit-data#how-past-financial-data-changes).
 
 </Accordion>
 

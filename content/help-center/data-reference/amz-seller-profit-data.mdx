@@ -5,7 +5,13 @@ description: Data sources and models behind DataHawk's Amazon Seller profit repo
 
 DataHawk offers comprehensive financial reporting for Amazon Seller accounts. This article explains the data sources behind our holistic reports and the data models that power them.
 
+<Callout type="info">
+  **New to this data?** [Profitability Analysis](/help-center/data-metrics-guides/finance/profitability-analysis) explains what these numbers mean and how to use them, no SQL needed.
+</Callout>
+
 Our profit and loss data is compiled from multiple sources, initially recorded as an events ledger.
+
+Past days can keep changing for about 30 days after they post, and longer for some deferred transactions. See [How past financial data changes](#how-past-financial-data-changes).
 
 ## Data Sources
 
@@ -33,7 +39,7 @@ User-submitted [product expenses](/help-center/data-setup/cogs-amz-upload) are a
 
 ## Data Dictionaries
 
-For an exhaustive list of all tables and fields, see the [Exhaustive Column Referential](https://docs.google.com/spreadsheets/d/1gYGqKQP9Z71nz1lOb4y0wJ15i27NvsUzdliIJeIx0HY/edit#gid=175439716).
+For an exhaustive list of all tables and fields, see the [Table catalog](/help-center/data-reference/tables).
 
 ## Datasets
 
@@ -66,7 +72,7 @@ A ledger of profit events compiled from a comprehensive selection of seller fina
 - **Shipping** (shown as "Shipping Tax Charge" in some dashboards): The shipping charge billed to the customer as part of the order. Included in the Sales category total and in Gross Revenue, but broken out separately from Sales Principal.
 - **Sales Principal**: Sales net of VAT/tax and net of shipping — this is DataHawk's net-of-VAT, net-of-shipping sales figure, available in Profit Explorer. See [Sales vs Sales (Orders) vs Gross Revenue vs Sales Principal](/help-center/glossary#sales-vs-sales-orders-vs-gross-revenue-vs-sales-principal).
 
-For a subcategory not listed here, email [support@datahawk.co](mailto:support@datahawk.co) with your workspace ID and the exact category/subcategory pair, or check the [Exhaustive Column Referential](https://docs.google.com/spreadsheets/d/1gYGqKQP9Z71nz1lOb4y0wJ15i27NvsUzdliIJeIx0HY/edit#gid=175439716).
+For a subcategory not listed here, email [support@datahawk.co](mailto:support@datahawk.co) with your workspace ID and the exact category/subcategory pair, or check the [Table catalog](/help-center/data-reference/tables).
 
 **Tax handling:** Taxes previously embedded within fees are now extracted into separate ledger lines, and tax portions are flagged with `is_tax = true`. Category and subcategory hierarchies and event signatures are unchanged. Reported profit may increase slightly because tax amounts are no longer mixed into fee totals. (See the [Tax Management changelog](/changelog/2025-11-02-tax-management-profit).)
 
@@ -78,6 +84,8 @@ For a subcategory not listed here, email [support@datahawk.co](mailto:support@da
 |---|---|
 | `transaction_status` | `DEFERRED`, `DEFERRED_RELEASED`, `RELEASED` |
 | `deferral_reason` | `DD7` (Delivery Date +7), `B2B` (Business-to-Business) |
+
+`FINANCE.FINANCE_TRANSACTIONS` also has `transaction_status`. See [What each transaction status means](#what-each-transaction-status-means).
 
 **Other columns:**
 
@@ -104,6 +112,63 @@ For analysis based on Amazon's official ledger posting date:
 
 - `FINANCE_PROFIT_RECORDED_BASIS`: Daily profit aggregated on recorded date
 - `FINANCE_PROFIT_METRICS_RECORDED_BASIS`: Daily profit metrics on recorded date
+
+## How past financial data changes
+
+Past days in your financial data aren't frozen. A month can keep changing for about 30 days after it ends, and longer for some deferred transactions. If you monitor row counts or totals by month, expect these changes and build your checks around them.
+
+### DataHawk re-collects each day five times
+
+DataHawk collects each day of financial transactions right after it posts, then again 2, 8, 14, and 30 days later. Each pass picks up Amazon's latest version of every transaction. After the 30-day pass, DataHawk doesn't re-collect that day unless someone runs a manual refresh.
+
+### Released transactions move to their release date
+
+`FINANCE.FINANCE_TRANSACTIONS` keeps one row per transaction: its latest version. When Amazon releases a deferred transaction, the released version replaces the deferred one, and its `POSTED_TIME` becomes the release date.
+
+So a transaction posted in September and released in October moves from September to October. September's row count goes down, and October's goes up by the same amount. No data is lost.
+
+{/* TODO: confirm with Cedric whether FINANCE_PROFIT_LEDGER and the profit tables shift deferred transactions to the release date the same way, or keep the accrual date. */}
+
+### What each transaction status means
+
+| `transaction_status` | Meaning | Can it still move to another month? |
+|---|---|---|
+| `DEFERRED` | Amazon is holding the transaction, for example for B2B Net 30 terms or Delivery Date +7. | Yes, once Amazon releases it |
+| `DEFERRED_RELEASED` | A re-collection found that Amazon released this deferred transaction, but the matching `RELEASED` version hasn't arrived yet. It keeps the original posted time. This state is temporary. | Yes, once the `RELEASED` version replaces it |
+| `RELEASED` | Final. Amazon has released the transaction. | No |
+
+Some transactions stay deferred for more than 30 days. Their released version still arrives through Amazon's regular transaction feed, so they can move out of a month even after its 30-day window has closed.
+
+### Monitor past months without false alarms
+
+Want to check that a past month never loses data? Count only `RELEASED` transactions. They don't move, so a month's `RELEASED` count shouldn't go down. Rows with `DEFERRED` or `DEFERRED_RELEASED` status can still shift to a later month.
+
+```sql
+SELECT
+  DATE_TRUNC('month', posted_time) AS posted_month,
+  COUNT(*) AS released_rows
+FROM finance.finance_transactions
+WHERE transaction_status = 'RELEASED'
+GROUP BY ALL
+ORDER BY posted_month
+```
+
+**Known gap (as of November 2026)**: No column keeps a transaction's original posted time after Amazon releases it. To find both versions of a transaction, filter on `transaction_id` and `release_transaction_id`:
+
+```sql
+SELECT *
+FROM finance.finance_transactions
+WHERE transaction_id = '<your transaction id>'
+   OR release_transaction_id = '<your transaction id>'
+```
+
+{/* TODO: confirm with Cedric that release_transaction_id points from the released row to the deferred original, and whether an "original posted time" column is planned. */}
+
+<Callout type="warn">
+  **Known issue (as of November 2026).** A small number of long-deferred transactions appear twice: once as `DEFERRED_RELEASED` and once as `RELEASED` under a different description (for example, `WHOLESALE_LIQUIDATION` and `RecommerceAfterMarketplaceShipmentItem`). The `RELEASED` row has no `order_id`, so the two versions don't match and both get counted. We're working on a fix.
+</Callout>
+
+{/* TODO: remove the Known issue callout once Cedric's duplicate fix ships. */}
 
 ## Use Case Queries
 
