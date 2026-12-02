@@ -6,11 +6,7 @@ description: Guide to Amazon inventory datasets in DataHawk; FBA stock summaries
 This guide explains which Amazon inventory dataset to use for tracking stock, explaining stock changes, and planning replenishment. Each dataset comes from a different Amazon report, so they answer different questions and their numbers aren't always interchangeable.
 
 <Callout type="info">
-  **New to this data?** [Inventory & Replenishment](/help-center/data-metrics-guides/inventory/inventory-and-replenishment) explains what these numbers mean and how to use them, no SQL needed.
-</Callout>
-
-<Callout type="info">
-  **View Your Inventory at the Country Level**
+  **See your inventory the way Seller Central shows it**
 
   - **<Term>FBA</Term> stock → [`SELLER_INVENTORY_FBA_SUMMARIES`](/help-center/data-reference/fba-seller-inventory-fba-summaries)**: daily stock per <Term>SKU</Term> and marketplace, split into available, inbound, reserved, researching and unfulfillable units
   - **FBA aging, fees and recommendations → [`SELLER_INVENTORY_FBA_PLANNING_LATEST`](/help-center/data-reference/fba-seller-inventory-fba-planning)**: inventory age, storage costs, sales velocity and Amazon's restock or removal advice

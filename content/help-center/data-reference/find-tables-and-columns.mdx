@@ -3,23 +3,23 @@ title: Find Tables and Columns
 description: Learn how to use the source-of-truth schema reference to find DataHawk tables, columns, grains, and field definitions.
 ---
 
-Every DataHawk table has its own page in the [Table catalog](/help-center/data-reference/tables): what it holds, what one row represents, and every column with its definition. This page shows you how to go from a business question to the right table and column.
+The [Exhaustive Column Referential](https://docs.google.com/spreadsheets/d/1gYGqKQP9Z71nz1lOb4y0wJ15i27NvsUzdliIJeIx0HY/edit#gid=175439716) is the source of truth for DataHawk schemas, tables, columns, data types, and field descriptions. This page shows you how to navigate that reference instead of relying on a static table catalog that can go stale.
 
 <Callout type="info">
-  The catalog pages are generated from our schema reference, so they match what you can query. Use the site search to find a column by name: it searches every table page.
+  Use the Google Sheet for the complete, current table and column list. Use this documentation for context, workflows, examples, and links to deeper dataset guides.
 </Callout>
 
-## Open the table catalog
+## Open the schema reference
 
-Start from the [Table catalog](/help-center/data-reference/tables). It groups tables by schema, and each table page lists its columns in three groups: keys and dates, fields, and technical fields.
+Start from the [Exhaustive Column Referential](https://docs.google.com/spreadsheets/d/1gYGqKQP9Z71nz1lOb4y0wJ15i27NvsUzdliIJeIx0HY/edit#gid=175439716). The Sheet is designed for filtering, sorting, and searching across schemas, tables, columns, data types, and descriptions.
 
-Prefer a spreadsheet? The same definitions are in the [schema reference Sheet](https://docs.google.com/spreadsheets/d/1gYGqKQP9Z71nz1lOb4y0wJ15i27NvsUzdliIJeIx0HY/edit#gid=175439716), handy for filtering across all tables at once. Each row represents a field in a table. The columns are:
+Each row represents a field in a table. The most useful columns are usually:
 
 - **Schema**: Top-level grouping such as `PRODUCT`, `FINANCE`, `ADVERTISING`, or `REPORTS`
 - **Table**: Table name within that schema
 - **Column**: Field name as it appears in <Term>Snowflake</Term> or <Term>BigQuery</Term>
-- **Table description** and **Column description**: What the table and the field represent
-- **Maturity**: Empty for live tables, otherwise `experimental` or `deprecated`
+- **Description**: What the field represents
+- **Data type**: Expected format for the field
 
 ## Start from the business question
 
@@ -27,20 +27,20 @@ Before searching, translate the question into a data domain.
 
 | If your question is about... | Start with... |
 |---|---|
-| Advertising spend, campaigns, keywords, accounts | [`ADVERTISING`](/help-center/data-reference/tables#advertising) |
-| Orders, profit, fees, refunds, tax, P&L | [`FINANCE`](/help-center/data-reference/tables#finance) |
-| Product listings, Buy Box, pricing, competitors, LQS | [`PRODUCT`](/help-center/data-reference/tables#product) |
-| Category-level sales estimates and top 100 products | [`MARKET`](/help-center/data-reference/tables#market) |
-| Seller/Vendor Central source reports, inventory, returns, replenishment | [`SELLING_PARTNER`](/help-center/data-reference/tables#selling-partner) |
-| Keyword rankings, sponsored ranks, search volume | [`SEO`](/help-center/data-reference/tables#seo) |
-| Curated business-ready tables | [`REPORTS`](/help-center/data-reference/tables#reports) |
-| Currency, marketplaces, tracked products, accounts, tags | [`REFERENTIAL`](/help-center/data-reference/tables#referential) |
+| Advertising spend, campaigns, keywords, accounts | `ADVERTISING` |
+| Orders, profit, fees, refunds, tax, P&L | `FINANCE` |
+| Product listings, Buy Box, pricing, competitors, LQS | `PRODUCT` |
+| Category-level sales estimates and top 100 products | `MARKET` |
+| Seller/Vendor Central source reports, inventory, returns, replenishment | `SELLING_PARTNER` |
+| Keyword rankings, sponsored ranks, search volume | `SEO` |
+| Curated business-ready tables | `REPORTS` |
+| Currency, marketplaces, tracked products, accounts, tags | `REFERENTIAL` |
 
 If you are not sure where to start, use [Source Systems & Freshness](/help-center/data-reference/source-systems-freshness) to map data types to source systems and schemas.
 
 ## Filter by schema or table
 
-In the Sheet, use the built-in filters to narrow the rows:
+Use the Sheet's built-in filters to narrow the rows:
 
 1. Filter **Schema** to the domain you identified.
 2. Filter or search **Table** if you already know part of the table name.

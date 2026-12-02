@@ -10,8 +10,6 @@
     "postinstall": "fumadocs-mdx",
     "lint": "eslint",
     "check:links": "linkinator http://127.0.0.1:3000/welcome --recurse --skip '^mailto:' --skip '^https?://(?!(127\\\\.0\\\\.0\\\\.1|localhost)(:3000)?/)'",
-    "docs:tables": "node scripts/generate-table-pages.mjs",
-    "docs:tables:fetch": "node scripts/generate-table-pages.mjs --fetch",
     "posthog:sourcemaps": "node scripts/posthog-sourcemaps.cjs .next/static",
     "postbuild": "npm run posthog:sourcemaps"
   },

@@ -5,12 +5,6 @@ description: Which DataHawk finance tables to use for Amazon Seller profit, sale
 
 DataHawk exposes Amazon Seller finance data at three levels: the raw transactions Amazon reports, the profit ledger DataHawk builds from them, and daily profit tables aggregated from the ledger. Order-based sales tables and settlement reports sit beside them. Each answers a different question, so start by picking the table that matches yours.
 
-<Callout type="info">
-  **New to this data?** [Profitability Analysis](/help-center/data-metrics-guides/finance/profitability-analysis) explains what these numbers mean and how to use them, no SQL needed.
-</Callout>
-
-Our profit and loss data is compiled from multiple sources, initially recorded as an events ledger.
-
 ## Which table should I use?
 
 | I want to... | Use |
@@ -22,10 +16,6 @@ Our profit and loss data is compiled from multiple sources, initially recorded a
 | Reconcile a payout | [`FINANCE_SETTLEMENT`, `FINANCE_SETTLEMENT_SUMMARY`](#settlements) |
 | See exactly what Amazon reported, before any DataHawk processing | [`FINANCE_TRANSACTIONS`](#transactions) |
 | Track orders, units and order sales as they are placed | [`FINANCE_ORDERS_SUCCESS`, `FINANCE_PRODUCT_METRICS_DAILY`](#orders) |
-
-Past days can keep changing for about 30 days after they post, and longer for some deferred transactions. See [How past financial data changes](#how-past-financial-data-changes).
-
-## Data Sources
 
 <Callout type="info">
   **Retired tables.** `FINANCE_EVENTS`, `FINANCE_PROFIT_LOSS` and `FINANCE_PRODUCT_PROFIT_LOSS` stopped updating on June 30, 2026. Financial events were replaced by financial transactions. If a report or query still reads from these tables, move it to the tables above.
@@ -57,14 +47,6 @@ Two things to keep in mind:
 
 - **By accrual date** (the default profit tables), amounts are attached to the date of the order, so a past day can still receive small amounts after day 30, mostly refunds and reimbursements. Recent days are reliable for daily and weekly trends; month-end totals can still move slightly over the following weeks.
 - **Deferred amounts.** Amazon holds some amounts before releasing them, for example until 7 days after delivery, or for business orders. Both `FINANCE_TRANSACTIONS` and `FINANCE_PROFIT_LEDGER` show this in `TRANSACTION_STATUS` and `DEFERRAL_REASON`.
-
-### Cost of Goods
-
-User-submitted [product expenses](/help-center/data-setup/cogs-amz-upload) are applied to items sold and returned to get Cost of Goods events which are appended to the profit ledger.
-
-## Data Dictionaries
-
-For an exhaustive list of all tables and fields, see the [Table catalog](/help-center/data-reference/tables).
 
 ## Datasets
 
@@ -122,8 +104,6 @@ Each category is split into subcategories. To see the ones present in your data,
 
 **Table:** `finance.finance_profit`
 
-For a subcategory not listed here, email [support@datahawk.co](mailto:support@datahawk.co) with your workspace ID and the exact category/subcategory pair, or check the [Table catalog](/help-center/data-reference/tables).
-
 The profit ledger summed per day, seller account, <Term>marketplace</Term>, ASIN, SKU and event signature, by accrual date. Same categories and subcategories as the ledger.
 
 - **One row per:** day, account, marketplace, product and event signature
@@ -135,10 +115,6 @@ The profit ledger summed per day, seller account, <Term>marketplace</Term>, ASIN
 **Table:** `finance.finance_profit_metrics`
 
 The same data as `FINANCE_PROFIT`, with one column per P&L metric.
-
-`FINANCE.FINANCE_TRANSACTIONS` also has `transaction_status`. See [What each transaction status means](#what-each-transaction-status-means).
-
-**Other columns:**
 
 - **One row per:** day, account, marketplace and product
 - **Date:** `DATE_DAY` (accrual date)
@@ -180,63 +156,6 @@ Amazon settlement reports: line items, and one header per settlement with its pe
 
 - **One row per:** settlement line (`FINANCE_SETTLEMENT`), or settlement (`FINANCE_SETTLEMENT_SUMMARY`)
 - **Use it for:** reconciling payouts
-
-## How past financial data changes
-
-Past days in your financial data aren't frozen. A month can keep changing for about 30 days after it ends, and longer for some deferred transactions. If you monitor row counts or totals by month, expect these changes and build your checks around them.
-
-### DataHawk re-collects each day five times
-
-DataHawk collects each day of financial transactions right after it posts, then again 2, 8, 14, and 30 days later. Each pass picks up Amazon's latest version of every transaction. After the 30-day pass, DataHawk doesn't re-collect that day unless someone runs a manual refresh.
-
-### Released transactions move to their release date
-
-`FINANCE.FINANCE_TRANSACTIONS` keeps one row per transaction: its latest version. When Amazon releases a deferred transaction, the released version replaces the deferred one, and its `POSTED_TIME` becomes the release date.
-
-So a transaction posted in September and released in October moves from September to October. September's row count goes down, and October's goes up by the same amount. No data is lost.
-
-{/* TODO: confirm with Cedric whether FINANCE_PROFIT_LEDGER and the profit tables shift deferred transactions to the release date the same way, or keep the accrual date. */}
-
-### What each transaction status means
-
-| `transaction_status` | Meaning | Can it still move to another month? |
-|---|---|---|
-| `DEFERRED` | Amazon is holding the transaction, for example for B2B Net 30 terms or Delivery Date +7. | Yes, once Amazon releases it |
-| `DEFERRED_RELEASED` | A re-collection found that Amazon released this deferred transaction, but the matching `RELEASED` version hasn't arrived yet. It keeps the original posted time. This state is temporary. | Yes, once the `RELEASED` version replaces it |
-| `RELEASED` | Final. Amazon has released the transaction. | No |
-
-Some transactions stay deferred for more than 30 days. Their released version still arrives through Amazon's regular transaction feed, so they can move out of a month even after its 30-day window has closed.
-
-### Monitor past months without false alarms
-
-Want to check that a past month never loses data? Count only `RELEASED` transactions. They don't move, so a month's `RELEASED` count shouldn't go down. Rows with `DEFERRED` or `DEFERRED_RELEASED` status can still shift to a later month.
-
-```sql
-SELECT
-  DATE_TRUNC('month', posted_time) AS posted_month,
-  COUNT(*) AS released_rows
-FROM finance.finance_transactions
-WHERE transaction_status = 'RELEASED'
-GROUP BY ALL
-ORDER BY posted_month
-```
-
-**Known gap (as of November 2026)**: No column keeps a transaction's original posted time after Amazon releases it. To find both versions of a transaction, filter on `transaction_id` and `release_transaction_id`:
-
-```sql
-SELECT *
-FROM finance.finance_transactions
-WHERE transaction_id = '<your transaction id>'
-   OR release_transaction_id = '<your transaction id>'
-```
-
-{/* TODO: confirm with Cedric that release_transaction_id points from the released row to the deferred original, and whether an "original posted time" column is planned. */}
-
-<Callout type="warn">
-  **Known issue (as of November 2026).** A small number of long-deferred transactions appear twice: once as `DEFERRED_RELEASED` and once as `RELEASED` under a different description (for example, `WHOLESALE_LIQUIDATION` and `RecommerceAfterMarketplaceShipmentItem`). The `RELEASED` row has no `order_id`, so the two versions don't match and both get counted. We're working on a fix.
-</Callout>
-
-{/* TODO: remove the Known issue callout once Cedric's duplicate fix ships. */}
 
 ## Use Case Queries
 
