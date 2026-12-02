@@ -21,9 +21,45 @@ DataHawk refreshes your Snowflake database every day. Not all data arrives at th
 
 This is the default setup. DataHawk creates and hosts the Snowflake database for you.
 
-### How to find your credentials
+### Sign in to the Snowflake portal
 
-In your DataHawk <Term>workspace</Term>, navigate to **Setup \> Destinations \> Snowflake \> See Credentials**.
+Use your DataHawk account to open Snowsight, the Snowflake portal, in your browser.
+
+<Steps>
+
+<Step>
+
+#### Enable access for a workspace member
+
+In your DataHawk <Term>workspace</Term>, go to **Setup → Destinations → Snowflake → See Credentials**. Under **Your Snowflake Database**, find **Manage User OAuth Access**. Select **Enable access** next to the member's name and email address. Changes can take a few minutes to apply.
+
+<img
+  src="/images/help-center/connect-tools/snowflake/manage-user-oauth-access.png"
+  alt="Snowflake destination with the workspace member access table highlighted and the Snowflake Portal button above it."
+  width={1440}
+  height={774}
+  className="rounded-lg border"
+/>
+
+</Step>
+
+<Step>
+
+#### Open Snowsight
+
+On the same page, select **Snowflake Portal**, then choose **Sign in with DataHawk** on the Snowflake sign-in page. Follow the prompts to sign in to your DataHawk account.
+
+</Step>
+
+</Steps>
+
+If you need to remove a member's portal access for this workspace, select **Disable access** next to their name.
+
+### Credentials for tools
+
+For [Power BI](/help-center/connect-tools/powerbi), [Excel](/help-center/connect-tools/excel), and other external tools, use a Snowflake service account with key-pair authentication.
+
+Go to **Setup → Destinations → Snowflake → See Credentials**. Under **Manage Services Access**, select an existing credential or choose **Add Credentials** to create one.
 
 <img
   src="/images/help-center/connect-tools/snowflake/snowflake-1.png"
