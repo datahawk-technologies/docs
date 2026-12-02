@@ -1,0 +1,16 @@
+{
+  "title": "Table catalog",
+  "pages": [
+    "index",
+    "advertising",
+    "finance",
+    "market",
+    "product",
+    "raw-inventory",
+    "referential",
+    "reports",
+    "selling-partner",
+    "seo",
+    "usage"
+  ]
+}

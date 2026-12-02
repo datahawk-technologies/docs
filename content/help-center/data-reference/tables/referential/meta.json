@@ -1,0 +1,23 @@
+{
+  "title": "Referential",
+  "pages": [
+    "product-catalog-input",
+    "referential-advertising-account",
+    "referential-advertising-account-reports",
+    "referential-advertising-portfolio",
+    "referential-amazon-region",
+    "referential-browse-node-tracked",
+    "referential-browse-node-tree",
+    "referential-currency-rate",
+    "referential-date",
+    "referential-finance-account",
+    "referential-keyword-tag",
+    "referential-keyword-tracked",
+    "referential-marketplace",
+    "referential-product-tag",
+    "referential-product-tracked",
+    "referential-project",
+    "referential-seller-account-reports",
+    "referential-tag"
+  ]
+}

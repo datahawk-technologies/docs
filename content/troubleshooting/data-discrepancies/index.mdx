@@ -3,7 +3,7 @@ title: Data discrepancies
 description: Numbers in DataHawk don't match Seller Central, Vendor Central, your BI tool, or your accounting system. Find the most common causes and fixes.
 ---
 
-Numbers in DataHawk look different from another source you trust? This is the most common issue category and usually has a known explanation. Most discrepancies fall into one of eight categories below. Find yours and follow the checks.
+Numbers in DataHawk look different from another source you trust? This is the most common issue category and usually has a known explanation. Most discrepancies fall into one of the categories below. Find yours and follow the checks.
 
 ## Run these four checks first
 Most "discrepancy" cases are actually mismatched filters between the two reports you're comparing.
@@ -166,6 +166,20 @@ Match each subcategory with the corresponding lines of the other report, rather 
 Add `AND transaction_status = 'RELEASED'` to leave out refunds Amazon has not released yet.
 </Step>
 </Steps>
+
+</Accordion>
+
+<Accordion title="A past month lost rows or went down overnight">
+
+**Common symptoms:**
+- A row count or total for a closed month drops from one day to the next
+- The next month grows by about the same amount
+
+**Most likely cause:** Deferred transactions moving to their release date. When Amazon releases a deferred transaction, DataHawk replaces it with the released version, which carries the release date. The transaction moves from the old month to the new one. Nothing is lost.
+
+A month can keep changing for about 30 days after it ends, and longer for transactions Amazon defers more than 30 days.
+
+**Fix:** If you monitor past months, count only rows with `transaction_status = 'RELEASED'`. They don't move. See [How past financial data changes](/help-center/data-reference/amz-seller-profit-data#how-past-financial-data-changes) for the full explanation and a sample query.
 
 </Accordion>
 

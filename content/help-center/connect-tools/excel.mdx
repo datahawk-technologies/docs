@@ -15,7 +15,7 @@ You can pull your DataHawk <Term>Snowflake</Term> data straight into Excel and s
 | To change the data | Ask us for an updated query | Edit it yourself in Power Query |
 | Refresh | Manual, with **Data > Refresh All** | On file open, on a schedule, or manual |
 | Works on | Windows and Mac | Windows, plus extra steps on Mac |
-| Self-serve | No, request it from DataHawk | Yes |
+| Self-serve | No, we create a private access key for you | Yes |
 
 **Pick the ready-made query if** you need one specific dataset, don't want to install anything, or work on a Mac. Go to [Option 1](#option-1-ready-made-query).
 
@@ -31,7 +31,7 @@ Whichever option you choose, make sure you have:
 
 ## Option 1: Ready-made query
 
-Tell us which data you need, and we send you a query built for it. You paste it into Excel once, then refresh whenever you want new numbers.
+This is the easiest setup. Tell us which data you need, and we send you a query built for it, with a private access key inside. You paste it into Excel's Power Query once, then refresh whenever you want new numbers.
 
 <Callout type="info">
   This option isn't self-serve yet. To request a query, contact your DataHawk account manager or [support@datahawk.co](mailto:support@datahawk.co).
@@ -68,15 +68,36 @@ We send you a query built for your data. It includes a private access token link
 <Step>
 ### Open a blank query
 
-In Excel, go to **Data > Get Data > Blank Query**. On Windows, you'll find **Blank Query** under **From Other Sources**. The Power Query Editor opens.
+The menu path depends on your computer:
+
+- **Windows**: **Data > Get Data > From Other Sources > Blank Query**
+- **Mac**: **Data > Get Data > Blank Query**
+
+The Power Query Editor opens.
+
+<img
+  src="/images/help-center/connect-tools/excel/get-data-blank-query-windows.png"
+  alt="Excel for Windows Get Data menu open on From Other Sources, with Blank Query at the bottom"
+  width={605}
+  height={952}
+  className="rounded-lg border"
+/>
 </Step>
 
 <Step>
 ### Paste your query
 
-Paste the query we sent you, then confirm.
+In the Power Query Editor, go to **Home > Advanced Editor**. Replace everything in the window with the query we sent you, then click **Done**.
 
-{/* TODO: confirm with Isaac where to paste (formula bar or Home > Advanced Editor) and add screenshots for Windows and Mac */}
+<img
+  src="/images/help-center/connect-tools/excel/advanced-editor-windows.png"
+  alt="Power Query Advanced Editor in Excel for Windows, showing the default blank query and the Done button"
+  width={1662}
+  height={897}
+  className="rounded-lg border"
+/>
+
+{/* TODO: Windows screenshots added (Dec 2026). Confirm the Advanced Editor step on Excel for Mac and add Mac screenshots */}
 </Step>
 
 <Step>
@@ -91,6 +112,13 @@ Click **Close & Load**. Excel loads your data into a new sheet.
 
 DataHawk updates your database once a day. To pull the latest data into Excel, go to **Data > Refresh All**.
 
+<img
+  src="/images/help-center/connect-tools/excel/data-tab-refresh-all-windows.png"
+  alt="Excel for Windows Data tab, with Refresh All in the Queries and Connections group"
+  width={1902}
+  height={196}
+  className="rounded-lg border"
+/>
 Each refresh runs your query on your DataHawk Snowflake database and uses your Snowflake credits. Bigger queries use more. See [Snowflake credit monitoring](/help-center/data-reference/snowflake-credit-monitoring) to track your usage.
 
 <Callout type="info">
@@ -147,8 +175,6 @@ Search for **ODBC** on your computer to open the **ODBC Data Source Administrato
 | Authenticator | `SNOWFLAKE_JWT` for key-pair authentication |
 
 Keep the private-key file in a secure location that Excel can read. Do not move or delete it after setup. The old Snowflake password is not used for this connection.
-
-
 
 </Step>
 
@@ -330,15 +356,178 @@ Install the Snowflake ODBC driver as described above. In **ODBC Data Source Admi
 |---|---|
 | Data Source Name | Any name you choose (e.g. "DataHawk") |
 | User | Your Snowflake username |
-| Password | Your Snowflake password |
+| Password | Put a dummy value like "123", the field cannot be left empty even if not used |
 | Server | Your Snowflake server URL |
 | Database | Your DataHawk database name |
 | Warehouse | Your Snowflake warehouse |
 | Role | The role shown in your DataHawk credentials |
+| Authenticator | `SNOWFLAKE_JWT` for key-pair authentication |
 
-In Excel, go to **Data > Get Data > From Other Sources > From ODBC** and select your data source. Choose **Database** authentication and enter the **User** and **Password** from DataHawk. Do not use your DataHawk App login.
+Keep the private-key file in a secure location that Excel can read. Do not move or delete it after setup. The old Snowflake password is not used for this connection.
 
-Select the tables to load, then configure automatic refresh as described below.
+</Step>
+
+<Step>
+### Configure key-pair authentication in Windows
+
+The following instructions cover steps 5 to 9 and 12 to 14 of [Snowflake's Windows ODBC guide](https://community.snowflake.com/s/article/How-to-set-up-ODBC-Driver-with-key-pair-authentication-to-connect-to-Snowflake-on-Windows). Screenshots are from Snowflake. Use your own data source name, file path, and passphrase.
+
+<Steps>
+
+<Step>
+#### Open Registry Editor
+
+On Windows, search for **Regedit** and open **Registry Editor**.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-5.png"
+  alt="Windows search showing Registry Editor"
+  width={1426}
+  height={1252}
+  className="rounded-lg border"
+/>
+</Step>
+
+<Step>
+#### Find your data source in the registry
+
+Open `Computer\HKEY_LOCAL_MACHINE\SOFTWARE\ODBC\ODBC.INI\` and select the System DSN you created. Its settings appear on the right. A non-default installation may use a different path.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-6.png"
+  alt="Registry Editor showing the Snowflake System DSN settings"
+  width={950}
+  height={876}
+  className="rounded-lg border"
+/>
+</Step>
+
+<Step>
+#### Add a string value
+
+Choose **Edit > New > String Value** in Registry Editor.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-7.png"
+  alt="Registry Editor menu for creating a string value"
+  width={916}
+  height={508}
+  className="rounded-lg border"
+/>
+</Step>
+
+<Step>
+#### Set the private-key file path
+
+Name the value `PRIV_KEY_FILE`. Open it, enter the full path to your downloaded `.p8` file, and save with **OK**.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-8.png"
+  alt="PRIV_KEY_FILE registry value containing the private-key file path"
+  width={870}
+  height={496}
+  className="rounded-lg border"
+/>
+</Step>
+
+<Step>
+#### Set the private-key passphrase
+
+Create another string value named `PRIV_KEY_FILE_PWD` and enter your key file's passphrase.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-9.png"
+  alt="PRIV_KEY_FILE_PWD registry value containing the passphrase"
+  width={952}
+  height={706}
+  className="rounded-lg border"
+/>
+</Step>
+
+<Step>
+#### Reopen the ODBC configuration
+
+Return to **ODBC Data Source Administrator**, select your System DSN, then choose **Configure**.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-12.png"
+  alt="ODBC System DSN selected with Configure highlighted"
+  width={1178}
+  height={830}
+  className="rounded-lg border"
+/>
+</Step>
+
+<Step>
+#### Test the connection
+
+Choose **Test** in the Snowflake configuration dialog.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-13.png"
+  alt="Snowflake ODBC configuration with Test highlighted"
+  width={630}
+  height={894}
+  className="rounded-lg border"
+/>
+</Step>
+
+<Step>
+#### Confirm the connection works
+
+Check that the test reports a successful connection.
+
+<img
+  src="/images/help-center/connect-tools/excel/odbc-keypair-step-14.png"
+  alt="Snowflake ODBC connection test reporting success"
+  width={726}
+  height={658}
+  className="rounded-lg border"
+/>
+</Step>
+
+</Steps>
+</Step>
+
+</Steps>
+
+</Accordion>
+
+<Accordion title="macOS setup">
+
+{/* TODO: have a coworker verify this setup in Excel for Mac before marking it reviewed. */}
+
+<Steps>
+
+<Step>
+### Install iODBC and the Snowflake driver
+
+Follow [Snowflake's macOS installation guide](https://docs.snowflake.com/en/developer-guide/odbc/odbc-mac) to install iODBC and the Snowflake ODBC driver.
+</Step>
+
+<Step>
+### Configure your data source
+
+Use iODBC Administrator or edit `~/Library/ODBC/odbc.ini` to create a data source with your DataHawk **Server**, **User Name**, **Database**, **Warehouse**, and **Role**. Add these key-pair settings:
+
+```ini
+AUTHENTICATOR=SNOWFLAKE_JWT
+PRIV_KEY_FILE=/absolute/path/to/your/private-key.p8
+PRIV_KEY_FILE_PWD=your-passphrase
+```
+
+Replace the example path and passphrase with your own values.
+
+Excel for Mac restricts file access. With ODBC 4.x, follow [Snowflake's Excel for Mac instructions](https://community.snowflake.com/s/article/Specified-driver-could-not-be-loaded-when-connecting-Microsoft-Excel-for-Mac-to-Snowflake-with-the-ODBC-4-driver) to place the driver and private key where Excel can read them, update the driver path, and configure `sf.odbc.ini` with `DriverManagerEncoding=UTF-32`.
+</Step>
+
+<Step>
+### Test and connect in Excel
+
+Test the data source in iODBC Administrator, then reopen Excel and select that data source. Confirm that Excel can load and refresh your data too.
+</Step>
+
+</Steps>
 
 </Accordion>
 </Accordions>
@@ -393,7 +582,7 @@ When finished, click **Close & Load**.
 
 Excel holds up to 1,048,576 rows and 16,384 columns per sheet. Long before that, large loads make every refresh slow and use a lot of your computer's memory.
 
-For example, two years of daily data for a top 100 best-seller list is more than 700,000 rows. It loads, but each refresh is slow. Weekly totals cut that to about 100,000 rows.
+For example, two years of top 100 best-seller data across several categories is more than 700,000 rows. Weekly totals help, but less than you might expect: products move in and out of the top 100 all the time, so the weekly version still had more than 600,000 rows. It loads, but each refresh is slow.
 
 To keep your file light:
 
