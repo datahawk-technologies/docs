@@ -15,7 +15,7 @@ You can pull your DataHawk <Term>Snowflake</Term> data straight into Excel and s
 | To change the data | Ask us for an updated query | Edit it yourself in Power Query |
 | Refresh | Manual, with **Data > Refresh All** | On file open, on a schedule, or manual |
 | Works on | Windows and Mac | Windows, plus extra steps on Mac |
-| Self-serve | No, request it from DataHawk | Yes |
+| Self-serve | No, we create a private access key for you | Yes |
 
 **Pick the ready-made query if** you need one specific dataset, don't want to install anything, or work on a Mac. Go to [Option 1](#option-1-ready-made-query).
 
@@ -31,7 +31,7 @@ Whichever option you choose, make sure you have:
 
 ## Option 1: Ready-made query
 
-Tell us which data you need, and we send you a query built for it. You paste it into Excel once, then refresh whenever you want new numbers.
+This is the easiest setup. Tell us which data you need, and we send you a query built for it, with a private access key inside. You paste it into Excel's Power Query once, then refresh whenever you want new numbers.
 
 <Callout type="info">
   This option isn't self-serve yet. To request a query, contact your DataHawk account manager or [support@datahawk.co](mailto:support@datahawk.co).
@@ -68,15 +68,36 @@ We send you a query built for your data. It includes a private access token link
 <Step>
 ### Open a blank query
 
-In Excel, go to **Data > Get Data > Blank Query**. On Windows, you'll find **Blank Query** under **From Other Sources**. The Power Query Editor opens.
+The menu path depends on your computer:
+
+- **Windows**: **Data > Get Data > From Other Sources > Blank Query**
+- **Mac**: **Data > Get Data > Blank Query**
+
+The Power Query Editor opens.
+
+<img
+  src="/images/help-center/connect-tools/excel/get-data-blank-query-windows.png"
+  alt="Excel for Windows Get Data menu open on From Other Sources, with Blank Query at the bottom"
+  width={605}
+  height={952}
+  className="rounded-lg border"
+/>
 </Step>
 
 <Step>
 ### Paste your query
 
-Paste the query we sent you, then confirm.
+In the Power Query Editor, go to **Home > Advanced Editor**. Replace everything in the window with the query we sent you, then click **Done**.
 
-{/* TODO: confirm with Isaac where to paste (formula bar or Home > Advanced Editor) and add screenshots for Windows and Mac */}
+<img
+  src="/images/help-center/connect-tools/excel/advanced-editor-windows.png"
+  alt="Power Query Advanced Editor in Excel for Windows, showing the default blank query and the Done button"
+  width={1662}
+  height={897}
+  className="rounded-lg border"
+/>
+
+{/* TODO: Windows screenshots added (Dec 2026). Confirm the Advanced Editor step on Excel for Mac and add Mac screenshots */}
 </Step>
 
 <Step>
@@ -90,6 +111,14 @@ Click **Close & Load**. Excel loads your data into a new sheet.
 ### Refresh your data
 
 DataHawk updates your database once a day. To pull the latest data into Excel, go to **Data > Refresh All**.
+
+<img
+  src="/images/help-center/connect-tools/excel/data-tab-refresh-all-windows.png"
+  alt="Excel for Windows Data tab, with Refresh All in the Queries and Connections group"
+  width={1902}
+  height={196}
+  className="rounded-lg border"
+/>
 
 Each refresh runs your query on your DataHawk Snowflake database and uses your Snowflake credits. Bigger queries use more. See [Snowflake credit monitoring](/help-center/data-reference/snowflake-credit-monitoring) to track your usage.
 
@@ -317,32 +346,6 @@ Test the data source in iODBC Administrator, then reopen Excel and select that d
 </Accordion>
 </Accordions>
 
-<Accordions>
-<Accordion title="Legacy: connect with a password (expires January 31, 2027)">
-
-[Switch from a password to a key pair](/troubleshooting/connection-failures/snowflake-password-to-key-pair).
-
-Password connections will stop working on **January 31, 2027**. The instructions below are for existing connections only.
-
-Install the Snowflake ODBC driver as described above. In **ODBC Data Source Administrator**, add a **User DSN** with **SnowflakeDSIIDriver** and fill in:
-
-| ODBC field | DataHawk credential |
-|---|---|
-| Data Source Name | Any name you choose (e.g. "DataHawk") |
-| User | Your Snowflake username |
-| Password | Your Snowflake password |
-| Server | Your Snowflake server URL |
-| Database | Your DataHawk database name |
-| Warehouse | Your Snowflake warehouse |
-| Role | The role shown in your DataHawk credentials |
-
-In Excel, go to **Data > Get Data > From Other Sources > From ODBC** and select your data source. Choose **Database** authentication and enter the **User** and **Password** from DataHawk. Do not use your DataHawk App login.
-
-Select the tables to load, then configure automatic refresh as described below.
-
-</Accordion>
-</Accordions>
-
 <Steps>
 
 <Step>
@@ -393,7 +396,7 @@ When finished, click **Close & Load**.
 
 Excel holds up to 1,048,576 rows and 16,384 columns per sheet. Long before that, large loads make every refresh slow and use a lot of your computer's memory.
 
-For example, two years of daily data for a top 100 best-seller list is more than 700,000 rows. It loads, but each refresh is slow. Weekly totals cut that to about 100,000 rows.
+For example, two years of top 100 best-seller data across several categories is more than 700,000 rows. Weekly totals help, but less than you might expect: products move in and out of the top 100 all the time, so the weekly version still had more than 600,000 rows. It loads, but each refresh is slow.
 
 To keep your file light:
 
