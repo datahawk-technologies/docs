@@ -1,4 +1,4 @@
 {
   "title": "Alerts",
-  "pages": ["create", "manage-alerts", "recipient-groups", "triggers", "custom-triggers", "faq-troubleshooting"]
+  "pages": ["create", "manage-alerts", "recipient-groups", "triggers", "custom-triggers", "buy-box-alerts", "faq-troubleshooting"]
 }
