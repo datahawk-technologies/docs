@@ -1,0 +1,48 @@
+---
+title: Buy Box change alerts (beta)
+description: Read your Amazon Featured Offer digest, interpret losses and rotation, and decide when to review price, eligibility, availability, or handling time.
+---
+
+Amazon calls the buying option beside **Add to Cart** or **Buy Now** the *Featured Offer*, often called the *Buy Box*. A loss alert means one of your connected accounts previously held that position for a product and marketplace. DataHawk confirmed a loss using at least five minutes of offer-change coverage. You may still be selling the product through the other buying options. Open **Compare offers** to check the latest offers before changing anything. [Amazon's Featured Offer guide](https://sell.amazon.com/blog/buy-box-featured-offer)
+
+<Callout type="info">
+  **Beta availability.** This email is available to workspaces enrolled in the Amazon Seller Central pilot. DataHawk monitors offer changes on listings sold by the connected accounts included in the pilot.
+</Callout>
+
+## What happened?
+
+| What you see | What it means for you |
+| --- | --- |
+| Lost to another seller | Amazon reported a winning offer outside your <Term>workspace</Term>. A seller ID appears when the account name is unknown. Compare their total price with yours. Both include shipping. |
+| Amazon reports two or more winning sellers | Amazon marked several sellers as winners in the same update. For example, Prime and non-Prime offers can both win. The range is their reported prices when all are comparable. The update gives no sales share. |
+| Seller not identified by Amazon | A Featured Offer exists, and the update shows that none of your connected sellers won it. Amazon's list does not identify the winner. Open the listing for current details. |
+| Buy Box suppressed | The update showed no Featured Offer for a new item in this marketplace. Other buying options may still be available. |
+| Buy Box rotating | This is the third confirmed loss in a 24-hour period. The alert shows when repeats can resume. Check the pattern before changing an offer that keeps winning back. |
+
+## What should I do?
+
+The email groups listings by what happened: **Lost to another seller**, **Buy Box suppressed**, or **Buy Box rotating**. The number in parentheses counts listings in that section. Under each heading, find your selling account and marketplace. A rotating listing appears once, even if its latest loss was a suppression. Look for a bold **Next step** below the offer prices and above the explanation on the listing when the offer details support a specific check. The first applicable check below takes priority. Amazon supplies the offer data; DataHawk chooses the check. Matching another offer cannot guarantee a win-back.
+
+- **Eligibility.** Check Featured Offer eligibility in Seller Central when Amazon marks your offer ineligible. For price-related eligibility issues, look in **Pricing Health → Pricing Opportunities**. [Amazon's guide to checking eligibility](https://sell.amazon.com/blog/buy-box-featured-offer)
+- **Availability.** Check the date your offer becomes available to ship. If Amazon reports a delay without a date, the email says so.
+- **Price.** For a single winner, the suggested reduction is the difference between your total and theirs, including shipping. On a suppressed listing, the benchmark is the **competitive price threshold** Amazon sent for this product and marketplace. It reflects pricing outside Amazon. For example, if your total is USD 46.98 and Amazon's threshold is USD 26.98, matching it would take a USD 20.00 reduction. Check your margin first. [Amazon's offer-change fields](https://developer-docs.amazon.com/sp-api/docs/notification-type-values#any_offer_changed)
+- **Time to ship.** For a seller-fulfilled offer, the email suggests shipping sooner only when both offers have fixed handling times and the winner is faster by a whole number of days. This measures dispatch, not arrival at the buyer's address.
+- **No suggested change.** A note at the end of the section covers listings for which Amazon's data gives no specific reason. This is common when you are already cheaper, several sellers won, or an offer is missing.
+
+For example, suppose two winning sellers charge **USD 59.08–61.59** and your offer is **USD 58.98**. A price-cut suggestion would have been misleading.
+
+## Which account and when?
+
+Listings stay together by connected account. Accounts that share a display name include their seller IDs. Within each account, the most recently observed change appears first. Row details call out additional facts, such as multiple winning sellers. Select the product name or <Term>ASIN</Term> to open its Amazon marketplace page. **Compare offers** opens the buying options.
+
+The title comes from the workspace catalog when a name exists for that marketplace and ASIN. Amazon's offer-change notification identifies the ASIN but carries neither a product title nor a picture. Missing titles fall back to the ASIN. The time range at the top covers confirmations in the digest. The time on each listing is when we first observed the loss. Both use UTC. A dated daily-report note means the report established prior ownership and the displayed loss time is when we first observed the change.
+
+**FBA** means Amazon handles fulfillment. **FBM** means the seller handles fulfillment. **Prime** appears when Amazon identifies the offer as Prime. An omitted badge gives no basis to assume Prime ineligibility. [Amazon's fulfillment comparison](https://sell.amazon.com/blog/fba-vs-fbm)
+
+## How often should I expect an email?
+
+If any connected workspace seller still holds or shares the Buy Box, there is no workspace loss. Short losses and win-backs during confirmation stay quiet. A normal alert usually arrives 12–17 minutes after the observed loss. Incomplete data can delay it. After the first alert, the second loss is silent, the third earns one rotation update, and further losses stay quiet until that 24-hour window ends.
+
+Amazon groups offer changes over five minutes. DataHawk checks for new notifications every minute and separately checks every minute for losses ready to confirm. Confirmed alerts are collected into five-minute email windows. One email can cover several listings, accounts or delayed windows. A quiet window produces no email. The start of a rotation period is the time of its first confirmed loss and can be on the previous UTC date.
+
+The underlined product name (or ASIN) opens the product page. The smaller "View product on Amazon" text identifies its marketplace. **Compare offers** opens the current buying options. Use the prices in the email when reviewing what Amazon reported at the time.
