@@ -11,65 +11,72 @@ DataHawk MCP doesn't give your AI raw tables. It gives it **datasets**: curated 
   *"Using DataHawk, list every dataset you can access. For each one, tell me what it contains, which breakdowns it supports, and the date range available for my workspace."*
 </Callout>
 
+**What to connect.** The last column of each table says which source feeds the dataset. Set it up in DataHawk first:
+
+- **Accounts:** your [Seller Central account](/help-center/data-setup/seller-account), [Vendor Central account](/help-center/data-setup/vendor-account), [Advertising account](/help-center/data-setup/ads-account) (including DSP), or [Walmart Connect](/help-center/data-setup/connect-account).
+- **Tracking:** the [products](/help-center/data-setup/products-tracking), [keywords](/help-center/data-setup/keywords-tracking), and [categories](/help-center/data-setup/categories-tracking) you follow, including competitors'.
+
+Data shows up after the first sync, about 24 hours later.
+
 ## Sales and revenue
 
-| Dataset | What's in it | Break it down by |
-|---|---|---|
-| Sales by product | Ordered product sales, units ordered, average selling price, B2B sales, item and shipping tax, shipping and gift wrap charges, promotion discounts | Day, <Term>ASIN</Term>, <Term>SKU</Term>, marketplace, seller account |
-| Order lines | Sales, units, unit price, taxes, shipping and gift wrap charges, and promotion discounts per order line | Order, order status, purchase time, fulfillment channel, ship country, state, city, and postal code, shipping speed, SKU, promotion IDs, B2B orders and buyer company, replacement and exchange orders, cancellation requests |
-| Product daily overview | One row per product per day combining sales (with last year's figures), revenue and refunds, net proceeds, ads, <Term>TACoS</Term>, traffic, search performance, Buy Box winner, offers, <Term>BSR</Term>, rating, and FBA and FBM stock | Day, ASIN, marketplace, brand, parent ASIN, category |
-| Finance ledger | Each finance line (fees, charges, reimbursements) in local currency and USD | Day, ASIN, marketplace, account, finance category |
-| Returns | <Term>FBA</Term> customer returns: returned units, with reason, status, condition, and customer comment per return | Day, ASIN, SKU, account, region |
+| Dataset | What's in it | Break it down by | What to connect |
+|---|---|---|---|
+| Sales by product | Ordered product sales, units ordered, average selling price, B2B sales, item and shipping tax, shipping and gift wrap charges, promotion discounts | Day, <Term>ASIN</Term>, <Term>SKU</Term>, marketplace, seller account | Seller Central account |
+| Order lines | Sales, units, unit price, taxes, shipping and gift wrap charges, and promotion discounts per order line | Order, order status, purchase time, fulfillment channel, ship country, state, city, and postal code, shipping speed, SKU, promotion IDs, B2B orders and buyer company, replacement and exchange orders, cancellation requests | Seller Central account |
+| Product daily overview | One row per product per day combining sales (with last year's figures), revenue and refunds, net proceeds, ads, <Term>TACoS</Term>, traffic, search performance, Buy Box winner, offers, <Term>BSR</Term>, rating, and FBA and FBM stock | Day, ASIN, marketplace, brand, parent ASIN, category | Seller Central account. Ad metrics also need an Advertising account; offers, BSR, and rating need tracked products; search performance needs Brand Registry. |
+| Finance ledger | Each finance line (fees, charges, reimbursements) in local currency and USD | Day, ASIN, marketplace, account, finance category | Seller Central account |
+| Returns | <Term>FBA</Term> customer returns: returned units, with reason, status, condition, and customer comment per return | Day, ASIN, SKU, account, region | Seller Central account |
 
 **Known gap (as of December 2026):** returns from seller-fulfilled (<Term>FBM</Term>) orders aren't in DataHawk MCP yet. DataHawk collects them, so you can query them from your Snowflake or BigQuery data in the meantime. See [Amazon returns data](/help-center/data-reference/amz-returns-data).
 
 ## Advertising
 
-| Dataset | What's in it | Break it down by |
-|---|---|---|
-| Campaigns | Spend, ad sales, units, clicks, impressions, <Term>ACoS</Term>, <Term>RoAS</Term> | Day, campaign, ad type (SP, SB, SD), portfolio, account, marketplace |
-| Products in campaigns | The same metrics per advertised product, plus 14-day ad sales, orders, and units split between the advertised SKU and other SKUs | Day, campaign, ASIN, ad type |
-| Keywords | Spend, ad sales, orders, units, clicks, impressions, ACoS, RoAS, conversion rate | Day, campaign, ad group, keyword, match type, ad type, portfolio |
-| <Term>DSP</Term> | Total cost, attributed sales, new-to-brand sales and purchases, detail page views, eCPM | Day, advertiser, order, line item, creative |
-| Brand store | Visits, page views, attributed sales, orders, and units | Day, brand store |
+| Dataset | What's in it | Break it down by | What to connect |
+|---|---|---|---|
+| Campaigns | Spend, ad sales, units, clicks, impressions, <Term>ACoS</Term>, <Term>RoAS</Term> | Day, campaign, ad type (SP, SB, SD), portfolio, account, marketplace | Advertising account (Amazon), or Walmart Connect |
+| Products in campaigns | The same metrics per advertised product, plus 14-day ad sales, orders, and units split between the advertised SKU and other SKUs | Day, campaign, ASIN, ad type | Advertising account (Amazon), or Walmart Connect |
+| Keywords | Spend, ad sales, orders, units, clicks, impressions, ACoS, RoAS, conversion rate | Day, campaign, ad group, keyword, match type, ad type, portfolio | Advertising account (Amazon), or Walmart Connect |
+| <Term>DSP</Term> | Total cost, attributed sales, new-to-brand sales and purchases, detail page views, eCPM | Day, advertiser, order, line item, creative | Advertising account with DSP |
+| Brand store | Visits, page views, attributed sales, orders, and units | Day, brand store | Advertising account, with a Brand Store |
 
 ## Products, offers, and market
 
-| Dataset | What's in it | Break it down by |
-|---|---|---|
-| Product catalog by day | Price, list price, rating, number of ratings, number of sellers, BSR, out-of-stock and offline flags, Buy Box status and winner, A+ content, estimated units and sales | Day, ASIN, marketplace, brand, category |
-| Latest product snapshot | Current title, brand, image, price, rating, and number of ratings | ASIN, marketplace |
-| Featured offer | Price of the offer that holds the Buy Box, its fulfillment type, the winning seller's feedback, and offer counts (FBA, FBM, new, used) | Day, ASIN, marketplace |
-| All offers | Every seller's price and fulfillment type, and whether that offer won the Buy Box | Day, ASIN, seller |
-| Sales estimates | Estimated daily units and revenue for any tracked ASIN and its parent family (variations aren't double counted), with a confidence level | Day, ASIN, parent ASIN, brand |
-| Category best sellers | Rank in the top 100 of a tracked category, with price, rating, and estimated sales | Day, category, ASIN |
-| Keyword rankings | Organic and sponsored rank and search results page for each tracked keyword, and how many distinct products rank across keywords and dates | Day, keyword, ASIN, marketplace |
-| Traffic | Sessions, page views, Buy Box percentage, browser vs. mobile app, Amazon Business (B2B) sessions and page views | Day, ASIN, parent ASIN, marketplace |
+| Dataset | What's in it | Break it down by | What to connect |
+|---|---|---|---|
+| Product catalog by day | Price, list price, rating, number of ratings, number of sellers, BSR, out-of-stock and offline flags, Buy Box status and winner, A+ content, estimated units and sales | Day, ASIN, marketplace, brand, category | Tracked products |
+| Latest product snapshot | Current title, brand, image, price, rating, and number of ratings | ASIN, marketplace | Tracked products (Amazon or Walmart) |
+| Featured offer | Price of the offer that holds the Buy Box, its fulfillment type, the winning seller's feedback, and offer counts (FBA, FBM, new, used) | Day, ASIN, marketplace | Tracked products, or a Seller Central account for your own products |
+| All offers | Every seller's price and fulfillment type, and whether that offer won the Buy Box | Day, ASIN, seller | Tracked products, or a Seller Central account for your own products |
+| Sales estimates | Estimated daily units and revenue for any tracked ASIN and its parent family (variations aren't double counted), with a confidence level | Day, ASIN, parent ASIN, brand | Tracked products |
+| Category best sellers | Rank in the top 100 of a tracked category, with price, rating, and estimated sales | Day, category, ASIN | Tracked categories |
+| Keyword rankings | Organic and sponsored rank and search results page for each tracked keyword, and how many distinct products rank across keywords and dates | Day, keyword, ASIN, marketplace | Tracked keywords (Amazon or Walmart) |
+| Traffic | Sessions, page views, Buy Box percentage, browser vs. mobile app, Amazon Business (B2B) sessions and page views | Day, ASIN, parent ASIN, marketplace | Seller Central account |
 
 ## Inventory
 
-| Dataset | What's in it | Break it down by |
-|---|---|---|
-| Seller inventory | <Term>FBA</Term> total, reserved, unsellable, inbound (working, shipped, receiving), and researching quantities; <Term>FBM</Term> fulfillable quantity | Day, ASIN, SKU, account, region |
-| Inventory over time | Opening and closing stock, change over the period, average daily stock, and out-of-stock days | Day, ASIN, marketplace, account, region |
+| Dataset | What's in it | Break it down by | What to connect |
+|---|---|---|---|
+| Seller inventory | <Term>FBA</Term> total, reserved, unsellable, inbound (working, shipped, receiving), and researching quantities; <Term>FBM</Term> fulfillable quantity | Day, ASIN, SKU, account, region | Seller Central account |
+| Inventory over time | Opening and closing stock, change over the period, average daily stock, and out-of-stock days | Day, ASIN, marketplace, account, region | Seller Central account |
 
 ## Vendor
 
-| Dataset | What's in it | Break it down by |
-|---|---|---|
-| Vendor sales | Ordered and shipped revenue and units, shipped <Term>COGS</Term>, customer returns | Day, ASIN, account, selling program, manufacturing or sourcing view |
-| Vendor inventory | Sellable and unsellable on-hand units and cost, open purchase orders, lead time, sell-through, fill rate, aged inventory | Day, ASIN, account, selling program, manufacturing or sourcing view |
-| Vendor margin | Net pure product margin | Day, ASIN, account |
-| Vendor traffic | Glance views | Day, ASIN, account |
+| Dataset | What's in it | Break it down by | What to connect |
+|---|---|---|---|
+| Vendor sales | Ordered and shipped revenue and units, shipped <Term>COGS</Term>, customer returns | Day, ASIN, account, selling program, manufacturing or sourcing view | Vendor Central account |
+| Vendor inventory | Sellable and unsellable on-hand units and cost, open purchase orders, lead time, sell-through, fill rate, aged inventory | Day, ASIN, account, selling program, manufacturing or sourcing view | Vendor Central account |
+| Vendor margin | Net pure product margin | Day, ASIN, account | Vendor Central account |
+| Vendor traffic | Glance views | Day, ASIN, account | Vendor Central account |
 
 ## Your workspace
 
-| Dataset | What's in it | Break it down by |
-|---|---|---|
-| Connected accounts | Each connected account, its first and last report dates, and last sync time | Account, marketplace, account type |
-| Report health | Whether each report is collecting data and healthy, and when it last ran | Account, report type |
-| Tracking | Your tracked products, keywords, and categories, with when tracking started | Marketplace, product, keyword, category |
-| Reference | Marketplaces (currency, time zone), daily exchange rates, calendar | |
+| Dataset | What's in it | Break it down by | What to connect |
+|---|---|---|---|
+| Connected accounts | Each connected account, its first and last report dates, and last sync time | Account, marketplace, account type | Any connected account |
+| Report health | Whether each report is collecting data and healthy, and when it last ran | Account, report type | Any connected account |
+| Tracking | Your tracked products, keywords, and categories, with when tracking started | Marketplace, product, keyword, category | Nothing extra |
+| Reference | Marketplaces (currency, time zone), daily exchange rates, calendar | | Nothing extra |
 
 ## Built-in calculations
 
