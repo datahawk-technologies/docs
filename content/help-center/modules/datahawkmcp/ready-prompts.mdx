@@ -143,10 +143,6 @@ Typical output structure (actual length and formatting vary based on your data a
 
 **The prompt**
 ```
-Act as my senior analyst. Prepare my weekly Amazon executive summary for the week ending last Sunday.
-
-Scope: [MARKETPLACE_SCOPE].
-
 Act as my senior PPC analyst. Prepare a monthly PPC report on my Amazon advertising for [REPORT_MONTH] using DataHawk MCP.
 
 Scope: [MARKETPLACE_SCOPE].
@@ -211,6 +207,7 @@ Cite the DataHawk numbers. If any number isn't available from DataHawk, say so r
 1. CURRENT OUT OF STOCK
    - All ASINs currently out of stock
    - Rank them by last 30 days' revenue (biggest revenue at risk first)
+   - For each: number of out-of-stock days in the last 30 days
 
 2. LOW COVER (approaching stockout)
    - ASINs with on-hand inventory below [COVER_DAYS_THRESHOLD] days of cover, using last 30 days' average daily units
@@ -295,7 +292,7 @@ Format as a clean report. Use tables where helpful.
 
 <Accordions>
 <Accordion title='ACOS Deep-dive'>
-A once-a-week, copy-paste prompt to generate a complete executive summary of your Amazon business. Designed for Claude and ChatGPT with DataHawk MCP connected.
+Find out why your ACOS moved and which campaigns and keywords drive it. Run it when ACOS jumps, or monthly as a check-up.
 
 **Variables to set before running**
 
@@ -389,7 +386,7 @@ Cite the DataHawk numbers and explain your reasoning briefly. If any number isn'
    - Is there a pattern (same brand repeatedly, or scattered)?
 
 4. POSSIBLE CAUSES
-   - Cross-reference with: catalog changes on each ASIN (title, bullets, images), review velocity drop, inventory stockouts in the period, and price changes
+   - Cross-reference with: title changes on each ASIN, review velocity drop, inventory stockouts in the period, and price changes
 
 5. ACTION PLAN
    - Top 3 keywords to prioritize recovering, and why
@@ -416,7 +413,7 @@ Typical output structure (actual length and formatting vary based on your data a
 - **Sales & traffic over time**: weekly trended units, revenue, sessions, conversion rate
 - **Ranking & visibility**: BSR trend, top keywords ranking organic and sponsored, gap opportunities
 - **Buy box**: win rate and price over time, top competing sellers currently on the listing
-- **Listing health**: content completeness signals (title length, bullets, A+, images, video, variations)
+- **Listing health**: content signals (title length, A+ content, variation count)
 - **Headline & action**: one-paragraph summary plus the single most impactful next action
 
 **The prompt**
@@ -447,7 +444,7 @@ Show me the ASIN's title alongside the ASIN in every table. Cite the DataHawk nu
    - Top 3 competing sellers currently appearing on the listing, with their prices
 
 5. LISTING HEALTH
-   - Content completeness: title length, bullet count, A+ content present, image count, video present, variation count
+   - Content signals: title length, A+ content present, variation count
    - Flag anything that looks below standard
 
 6. HEADLINE & ACTION
@@ -509,6 +506,63 @@ Cite the DataHawk numbers and briefly explain your reasoning. If any number isn'
    - One-line reasoning
 
 Format as a clean report. Use tables where helpful.
+```
+
+</Accordion>
+</Accordions>
+
+### Find what's not working
+
+<Accordions>
+<Accordion title='Zero-Sales Watchlist'>
+Spot products that cost you money or attention but don't sell: traffic without orders, ad spend without sales, and stock that stopped moving. Run it monthly, or weekly for large catalogs.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[LOOKBACK_PERIOD]`: *e.g., "last 30 days"*
+- `[MIN_SESSIONS]`: Sessions a product needs before zero sales counts as a signal. *Start at 50*
+- `[MIN_AD_SPEND]`: Ad spend a product needs before zero ad sales counts as a signal. *Tune to your scale: $50 for ~$50K/week sellers, $500 for ~$5M/week sellers*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Traffic, no sales**: products with sessions above your threshold and zero orders, with Buy Box % and price as clues
+- **Ad spend, no sales**: products spending above your threshold with zero ad sales, and the campaigns behind them
+- **Stock, no sales**: products with stock on hand but no orders in the period
+- **Stopped selling**: products that sold in the previous period but not in this one
+- **Action plan**: top 5 fixes, ranked by money at stake
+
+**The prompt**
+```
+Act as my e-commerce analyst. Find the products that aren't selling when they should be, using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [LOOKBACK_PERIOD].
+
+Count products with no sales as zero, not as missing data. Cite the DataHawk numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. TRAFFIC, NO SALES
+   - Products with more than [MIN_SESSIONS] sessions and zero units ordered
+   - For each: sessions, Buy Box %, current price
+
+2. AD SPEND, NO SALES
+   - Products with more than $[MIN_AD_SPEND] ad spend and zero ad sales
+   - For each: spend, clicks, and the campaigns spending the most
+
+3. STOCK, NO SALES
+   - Products with FBA or FBM stock on hand and zero units ordered
+   - For each: units on hand and average daily stock over the period
+
+4. STOPPED SELLING
+   - Products that sold in the previous period of the same length but sold nothing in this one
+   - For each: units and revenue in the previous period
+
+5. ACTION PLAN
+   - Top 5 fixes, ranked by money at stake (ad spend wasted, or sales lost vs. the previous period)
+   - For each: what to check first (listing, price, Buy Box, stock, or ads)
+
+Format as a clean report. Use tables where helpful. Always show ASIN + product title side by side.
 ```
 
 </Accordion>
@@ -777,7 +831,7 @@ Most AI clients let you save a prompt so you don't have to paste it every time:
 - **ChatGPT**: Create a custom GPT with the template baked in
 - **Lovable, Replit, n8n, Make**: Save in your prompt library or call from a workflow
 
-Once pinned, running your weekly summary is one click.
+Once pinned, running your weekly summary is one click. To have it run on its own every week, see [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports).
 
 **Make it a habit.** Block 30 to 60 minutes once a week to run your standard templates: weekly summary, inventory check, ACOS review. Most users find it pays for itself within the first month.
 

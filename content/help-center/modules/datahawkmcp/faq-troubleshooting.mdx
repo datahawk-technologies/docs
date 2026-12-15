@@ -54,8 +54,16 @@ Access follows your DataHawk workspace roles. If a user can see something in Dat
 Usually one of: (1) your Amazon account isn't connected/syncing in DataHawk, (2) the date range you specified has no data yet, (3) a required filter was rejected by the validator. Ask the AI to show the tool call output. It usually pinpoints the issue.
 </Accordion>
 
+<Accordion title='Does DataHawk MCP use my Snowflake credits?'>
+Not while DataHawk MCP is in beta. Its queries don't count against the Snowflake credits in your package. [Snowflake MCP](/help-center/connect-tools/ai-assistants) and your own SQL queries do.
+</Accordion>
+
 <Accordion title='How far back can MCP go?'>
 About 14 months, on a rolling basis. If you don't give a date range, MCP uses the last 90 days. For older data, use your <Term>Snowflake</Term> or BigQuery data.
+</Accordion>
+
+<Accordion title='I asked for an Amazon report by name and got something different.'>
+DataHawk MCP doesn't store reports one by one. It maps the report you name to its own datasets, and some reports are only partly covered. Check [Find your Amazon report](/help-center/modules/datahawkmcp/amazon-reports) to see what's there, then ask your AI: *"Which columns of this report couldn't you fill?"*
 </Accordion>
 
 <Accordion title='The AI is giving me a different number than the DataHawk app.'>

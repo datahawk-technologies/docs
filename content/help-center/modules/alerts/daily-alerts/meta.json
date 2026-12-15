@@ -1,0 +1,12 @@
+{
+  "title": "Daily alerts",
+  "pages": [
+    "[Introduction](/help-center/modules/alerts/daily-alerts)",
+    "create",
+    "manage-alerts",
+    "recipient-groups",
+    "triggers",
+    "custom-triggers",
+    "faq-troubleshooting"
+  ]
+}

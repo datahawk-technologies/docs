@@ -1,4 +1,9 @@
 {
   "title": "Data not refreshing",
-  "pages": ["my-advertising-data-is-not-populating", "no-traffic-data-for-asin", "finance-events-stale-in-powerbi"]
+  "pages": [
+    "[Introduction](/troubleshooting/data-not-refreshing)",
+    "my-advertising-data-is-not-populating",
+    "no-traffic-data-for-asin",
+    "finance-events-stale-in-powerbi"
+  ]
 }

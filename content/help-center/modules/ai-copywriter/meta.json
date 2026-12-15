@@ -1,4 +1,11 @@
 {
   "title": "AI Copywriter",
-  "pages": ["optimize", "best-practices", "compliance-guidelines", "limits", "faq-troubleshooting"]
+  "pages": [
+    "[Introduction](/help-center/modules/ai-copywriter)",
+    "optimize",
+    "best-practices",
+    "compliance-guidelines",
+    "limits",
+    "faq-troubleshooting"
+  ]
 }

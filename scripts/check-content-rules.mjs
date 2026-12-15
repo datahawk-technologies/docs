@@ -377,8 +377,14 @@ function lintNewDoc(file, fm) {
   const skipsList = pages.length === 1 && pages[0] === '';
 
   if (base === 'index') {
-    if (pages[0] !== 'index') {
-      report(file, 'warn', `meta.json "pages" should list "index" first (Section 17.1) — got [${pages.slice(0, 3).map((p) => `"${p}"`).join(', ')}...].`);
+    const folderUrl = '/' + path.dirname(file).replace(/^content\//, '');
+    const introLink = `[Introduction](${folderUrl})`;
+    if (meta.root) {
+      if (pages[0] !== 'index') {
+        report(file, 'warn', `Root meta.json "pages" should list "index" first (Section 17.1) — got [${pages.slice(0, 3).map((p) => `"${p}"`).join(', ')}...].`);
+      }
+    } else if (pages[0] !== introLink || pages.includes('index')) {
+      report(file, 'warn', `meta.json "pages" should start with "${introLink}" and not list "index" (Section 17.1) — got [${pages.slice(0, 3).map((p) => `"${p}"`).join(', ')}...].`);
     }
     if (fm.title !== 'Introduction') {
       report(file, 'warn', 'index.mdx frontmatter title should be "Introduction" per Section 17.3 (folder toggle already carries the section name).');

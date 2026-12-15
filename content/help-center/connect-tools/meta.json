@@ -1,1 +1,14 @@
-{"title": "Send data to your tool", "pages": ["index", "powerbi", "looker-studio", "google-sheets", "excel", "bigquery", "snowflake", "writable-database", "ai-assistants"]}
+{
+  "title": "Send data to your tool",
+  "pages": [
+    "[Introduction](/help-center/connect-tools)",
+    "powerbi",
+    "looker-studio",
+    "google-sheets",
+    "excel",
+    "bigquery",
+    "snowflake",
+    "writable-database",
+    "ai-assistants"
+  ]
+}

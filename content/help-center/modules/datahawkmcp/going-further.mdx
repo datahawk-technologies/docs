@@ -15,7 +15,7 @@ Most "that number looks wrong" moments come from a default you didn't know about
 
 | Setting | What MCP does | What to say to change it |
 |---|---|---|
-| **Date range** | Uses the last 90 days. Goes back about 14 months at most. | *"last 30 days"*, *"March 2026"* |
+| **Date range** | Uses the last 90 days. Goes back about 14 months at most, so year-over-year comparisons only work for the most recent couple of months. | *"last 30 days"*, *"March 2026"* |
 | **Marketplace** | Includes every connected <Term>marketplace</Term>. | *"in the US marketplace"* |
 | **Currency** | Shows amounts in the marketplace's local currency. When results mix marketplaces with different currencies, uses USD. | *"in USD"* or *"in local currency, by marketplace"* |
 | **Data freshness** | Uses data refreshed once a day, at 9 AM PST. A query right at refresh time can catch a partial update. | Wait an hour and ask again. |
@@ -40,6 +40,8 @@ Start small and widen the range once you know which question matters.
 **Be specific.** Asking about 20 specific ASINs is faster than asking about "all my ASINs". Same for "brand X" vs. "all brands". The more filters you give, the less DataHawk has to scan.
 
 **Stick to one topic per conversation.** Broad prompts like *"do a complete audit of my business"* can trigger 20+ tool calls and time out. Use one conversation for sales, one for advertising, one for inventory. You'll get cleaner answers and won't hit rate limits.
+
+**If a question is too big, MCP says so.** When a query goes over a limit or mixes metrics that can't be combined, MCP tells your AI why. Your AI can then split the question or pick other metrics.
 
 ## Verify your numbers
 

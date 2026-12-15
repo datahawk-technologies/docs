@@ -1,4 +1,7 @@
 {
   "title": "Access & permissions",
-  "pages": ["i-want-to-restrict-datahawk-access-to-specific-dsp-profiles"]
+  "pages": [
+    "[Introduction](/troubleshooting/access-permissions)",
+    "i-want-to-restrict-datahawk-access-to-specific-dsp-profiles"
+  ]
 }

@@ -1,4 +1,9 @@
 {
   "title": "Alerts",
-  "pages": ["create", "manage-alerts", "recipient-groups", "triggers", "custom-triggers", "faq-troubleshooting"]
+  "pages": [
+    "[Introduction](/help-center/modules/alerts)",
+    "daily-alerts",
+    "real-time-alerts",
+    "agentic-alerts"
+  ]
 }

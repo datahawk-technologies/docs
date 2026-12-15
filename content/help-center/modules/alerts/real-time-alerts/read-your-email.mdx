@@ -1,0 +1,94 @@
+---
+title: Read your real-time alert email
+description: Understand each part of a real-time alert email, from the winning offer to the suggested next step, and decide what to do.
+---
+
+Real-time alerts arrive by email, sent to the addresses you gave us when you signed up. Today, they cover Buy Box changes. This page walks through one email from top to bottom, then covers the most common cases.
+
+<Callout type="info">
+  New to Real-time alerts? Start with [Real-time alerts](/help-center/modules/alerts/real-time-alerts) to learn when they fire.
+</Callout>
+
+## Example email
+
+Here's a real alert for a suppressed Buy Box. We replaced the product name with *Product title* and blurred the seller account and the <Term>ASIN</Term>.
+
+<img
+  src="/images/help-center/modules/alerts/real-time-alerts/example-email.png"
+  alt="Example real-time alert email for a listing whose Buy Box is suppressed"
+  width={555}
+  height={477}
+  className="rounded-lg border"
+/>
+
+## Parts of the email
+
+### Header
+
+| Line | What it means |
+|---|---|
+| **Confirmed 08:00–08:05 UTC** | The 5-minute window in which DataHawk confirmed these losses. It's not the time of the loss. |
+| **Prices include shipping** | Every price in the email is the total a shopper pays, shipping included. |
+
+### Sections
+
+Listings are grouped by situation: **Lost to another seller**, **Buy Box suppressed**, and **Buy Box rotating**. The number in parentheses counts listings in that section. Inside each section, listings are grouped by seller account, most recent loss first.
+
+### Each listing
+
+| Line | What it means |
+|---|---|
+| **Product title** | Links to the product page on Amazon. The title comes from your DataHawk catalog. If DataHawk doesn't have one, the link shows the ASIN instead. |
+| **View product on Amazon US · ASIN · time** | The <Term>Marketplace</Term>, the ASIN, and when the loss was first observed, in UTC. Match the time against your own price or stock changes. When the title is missing, the ASIN only appears in the link above. |
+| **Amazon reports 2 winning sellers** | Shown when Amazon names several winners at once (for example, a Prime and a non-Prime offer). |
+| **Featured offer** | Who won and at what price. You see a seller name when DataHawk knows it, otherwise a seller ID. With several winners, you see all of them and a price range. Not shown when the Buy Box is suppressed. |
+| **Your offer** | Your price, fulfillment (<Term>FBA</Term> or <Term>FBM</Term>), and **Prime** when Amazon flags your offer as Prime. |
+| **Next step** | A suggested check, shown only when Amazon's data points to a likely cause. See below. |
+| **Explanation** | The reason behind the next step, with the benchmark price. |
+| **Compare offers** | Opens Amazon's full list of current offers. Check it before changing anything: offers may have moved since the alert. |
+
+## Next steps
+
+DataHawk suggests one check per listing, in this order of priority. Amazon supplies the data; DataHawk picks the check. Matching another offer doesn't guarantee you'll win the Buy Box back.
+
+| Next step | When you see it | What to do |
+|---|---|---|
+| **Check eligibility** | Amazon marks your offer as not eligible for the Buy Box. | Check Featured Offer eligibility in Seller Central. For price issues, see **Pricing Health → Pricing Opportunities**. |
+| **Check availability** | Your offer isn't available to ship now. | Check when your offer becomes available to ship. |
+| **Review a price reduction** (lost to another seller) | Your total is above the winner's total. | The amount is the gap between the two totals. Check your margin first. |
+| **Review a price reduction** (suppressed) | Your total is above Amazon's competitive price threshold. | Amazon sets this threshold partly from prices outside Amazon. The amount is the gap to that threshold. |
+| **Ship sooner** | Both offers are seller-fulfilled and the winner dispatches whole days faster. | Review your handling time. |
+
+When no step applies, a note at the end of the section says Amazon's data gives no specific reason for the change.
+
+## Common cases
+
+<Accordions>
+  <Accordion title="I'm cheaper than the winner, but I still lost">
+    Price isn't Amazon's only factor. Fulfillment method, delivery speed, Prime, and seller performance also count. That's why there's no next step: a price cut wouldn't be a reliable fix. Open **Compare offers** and compare delivery promises and fulfillment.
+  </Accordion>
+  <Accordion title="The featured offer shows two sellers and a price range">
+    Amazon named several winners in the same update, often one Prime and one non-Prime offer. Amazon doesn't say how sales split between them. If your price already sits inside or below the range, a price cut is unlikely to help.
+  </Accordion>
+  <Accordion title="The Buy Box is suppressed and there's no featured offer line">
+    No one holds the Buy Box. Shoppers can still buy from the full offer list, but most won't. If you see a competitive price threshold, your total is above it: that's the most common cause. If you see no next step, Amazon didn't send a reason.
+  </Accordion>
+  <Accordion title="The listing shows 'Buy Box rotating'">
+    You lost this listing's Buy Box 3 times within 24 hours. The line shows when the series started (for example, *lost 3 times since 19:43 UTC*, which can be the previous day) and when repeat alerts resume. The Buy Box is changing hands often; look at the pattern before reacting to each loss.
+  </Accordion>
+  <Accordion title="There's no 'Your offer' line">
+    Amazon's update didn't include your offer details. Open **Compare offers** to check that your offer is still active and in stock.
+  </Accordion>
+  <Accordion title="The winner shows a seller ID instead of a name">
+    DataHawk shows the name when it knows it. Otherwise you see Amazon's seller ID. Open **Compare offers** to see the seller's storefront name.
+  </Accordion>
+</Accordions>
+
+---
+
+## What's next
+
+<div className="card-grid">
+  <Card title="Real-time alerts" href="/help-center/modules/alerts/real-time-alerts" description="When alerts fire, timing, and what's covered." />
+  <Card title="Sherlock" href="/help-center/modules/sherlock" description="Find out why sales changed after a Buy Box loss." />
+</div>

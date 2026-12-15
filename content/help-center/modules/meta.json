@@ -1,4 +1,10 @@
 {
   "title": "DataHawk Modules",
-  "pages": ["alerts", "ai-copywriter", "datahawkmcp", "sherlock"]
+  "pages": [
+    "[Introduction](/help-center/modules)",
+    "alerts",
+    "ai-copywriter",
+    "datahawkmcp",
+    "sherlock"
+  ]
 }

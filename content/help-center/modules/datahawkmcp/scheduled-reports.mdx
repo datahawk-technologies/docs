@@ -1,0 +1,245 @@
+---
+title: Schedule recurring reports
+description: Have your AI assistant run a DataHawk report on a schedule, like a Monday summary or a month-end PPC review, and send it to Slack or email.
+---
+
+A scheduled report is a prompt your AI assistant runs for you on a fixed schedule. Every Monday, or on the 3rd of each month, it asks DataHawk for the numbers through [DataHawk MCP](/help-center/modules/datahawkmcp), writes the report, and sends it to Slack or email. You write the prompt once, and the report shows up on its own.
+
+## Report, alert, or dashboard?
+
+All three keep you informed, but they work differently. Pick the one that fits what you need:
+
+| You want | Use | It sends |
+|---|---|---|
+| The same summary every week or month | A scheduled report (this page) | Every time, even when nothing changed |
+| A message only when something goes wrong | [Agentic alerts](/help-center/modules/alerts/agentic-alerts) | Only when a condition matches |
+| Charts your team can open any time | [Dashboard templates](/help-center/dashboard-templates) | Nothing: people open it when they need it |
+
+## What you need
+
+- **DataHawk MCP**, connected to your AI assistant. See [Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup).
+- **An AI assistant that runs tasks on a schedule.** In Claude, scheduled tasks are available on paid plans and run in the cloud, so your computer can be off.
+- **Slack or email connected to the same assistant**, so it can deliver the report.
+
+## 1. Write your report prompt
+
+A report prompt has five parts: the period, a "data through" line, the content, the format, and the delivery. Copy this template and replace everything in brackets.
+
+```text
+Use DataHawk to prepare my [report name] for [marketplace, account, or brand].
+
+1. Period: the last full [week, Monday to Sunday / calendar month] with complete
+   [sales / advertising] data. Find the most recent date with data first.
+   If that period isn't complete yet, use the one before it.
+2. Start the report with "Data through [date]". If the latest data is more than
+   [3] days old, add a warning line right under it.
+3. Content: [sections and metrics]. Compare each metric with
+   [the previous period / the same period last year].
+4. Format: a 3-line summary first, then one table per section.
+   Use the same sections and columns every time. Show at most [10] lines per table.
+5. Send it to [the Slack channel #channel / name@company.com]
+   with the title "[Report name]: [period]".
+```
+
+Here's the template filled in for a weekly summary:
+
+```text
+Use DataHawk to prepare my weekly Amazon summary for the US marketplace.
+
+1. Period: the last full week, Monday to Sunday, with complete sales data.
+   Find the most recent date with data first.
+   If that week isn't complete yet, use the one before it.
+2. Start the report with "Data through [date]". If the latest data is more than
+   3 days old, add a warning line right under it.
+3. Content:
+   - Topline: revenue, units ordered, ad spend, ACoS, and TACoS,
+     compared with the previous week
+   - Top 5 ASINs by revenue growth and top 5 by revenue decline
+   - ASINs with fewer than 21 days of FBA stock left
+4. Format: a 3-line summary first, then one table per section.
+   Use the same sections and columns every time. Show at most 10 lines per table.
+5. Send it to the Slack channel #amazon-weekly
+   with the title "Weekly Amazon summary: [week]".
+```
+
+<Callout type="info">
+  **Why "the last full week with complete data", not "last week"?** Amazon makes some data available a few days late. A report that runs Monday morning and asks for "last week" can show Sunday as a big drop to zero. Anchoring the period to the latest data, and printing the "Data through" date, keeps every report honest. See [Use the latest available date](/help-center/modules/alerts/agentic-alerts#2-use-the-latest-available-date-not-yesterday) for how late each type of data arrives.
+</Callout>
+
+<Callout type="info">
+  **A report always sends.** Unlike an alert, a report doesn't stop when the data is late. It sends with a warning instead, so you know the numbers are older than usual rather than getting nothing.
+</Callout>
+
+## 2. Test it in a chat
+
+<Steps>
+
+<Step>
+
+### Run the prompt once
+
+Open a new chat and paste your prompt. For this test, replace the delivery step with "show me the report here".
+
+</Step>
+
+<Step>
+
+### Check the numbers
+
+Compare the topline with your DataHawk dashboard for the same period. If something looks off, ask your AI which dates, marketplace, and currency it used.
+
+</Step>
+
+<Step>
+
+### Tighten the format
+
+Cut sections nobody will read, and fix the table columns you want. The more precise the format, the more each run looks like the last one.
+
+</Step>
+
+</Steps>
+
+## 3. Schedule it
+
+<Tabs items={['Claude', 'ChatGPT']}>
+
+<Tab value="Claude">
+
+<Steps>
+
+<Step>
+
+### Open scheduled tasks
+
+In Claude, select **Scheduled** in the left sidebar, then **New task**.
+
+</Step>
+
+<Step>
+
+### Paste your prompt and choose when it runs
+
+Paste your final prompt, with the delivery step back in. Pick the frequency, for example weekly on Tuesday, or monthly. See [Pick the right day](#pick-the-right-day).
+
+</Step>
+
+<Step>
+
+### Check the connectors
+
+Make sure DataHawk and your Slack or Gmail connector are available to the task.
+
+</Step>
+
+<Step>
+
+### Run it once now
+
+Save the task and run it on demand to confirm the report arrives where you expect.
+
+</Step>
+
+</Steps>
+
+</Tab>
+
+<Tab value="ChatGPT">
+
+<Callout type="warn">
+  In ChatGPT, DataHawk MCP is added as a custom app in developer mode. On Business and Enterprise plans, a workspace admin has to turn developer mode on. Before you rely on a scheduled task, run it once to check that it can use DataHawk.
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Open scheduled tasks
+
+In ChatGPT, select **Scheduled** in the sidebar and create a new task.
+
+</Step>
+
+<Step>
+
+### Paste your prompt and choose when it runs
+
+Paste your prompt and pick the frequency. See [Pick the right day](#pick-the-right-day).
+
+</Step>
+
+<Step>
+
+### Choose how you get the report
+
+A task that posts to Slack or sends an email may pause until you approve the action. For a report that arrives without you, have ChatGPT send the result to you instead: go to **Settings → Notifications** and choose push, email, or both.
+
+</Step>
+
+</Steps>
+
+</Tab>
+
+</Tabs>
+
+<Callout type="info">
+  **Using n8n or Make?** A step-by-step guide is coming soon. Any automation tool that supports MCP can run the same prompt: connect it to `https://mcp.datahawk.co/mcp` and schedule the workflow.
+</Callout>
+
+## Pick the right day
+
+DataHawk MCP data refreshes once a day, at 9 AM PST. Schedule your report at least one hour later, or early the next morning in your time zone. Then leave room for late data:
+
+| Report | Run it | Why |
+|---|---|---|
+| Weekly sales summary | Tuesday | Sales data can take up to 3 days, so Monday often misses Sunday |
+| Weekly advertising review | Wednesday | Ad numbers for the last days can still change |
+| Monthly report | On the 3rd to 5th of the month | Gives late sales and ad data time to arrive |
+| Vendor report | 5 days after the period ends | Vendor data arrives later than Seller data |
+
+## Reports to start from
+
+Each of these [ready-to-use prompts](/help-center/modules/datahawkmcp/ready-prompts) works as a scheduled report. Add the period, "Data through", and delivery lines from the template above.
+
+| Prompt | Good schedule |
+|---|---|
+| [Weekly Executive Summary](/help-center/modules/datahawkmcp/ready-prompts#routine-reports) | Weekly, on Tuesday |
+| [Monthly PPC Performance by Marketplace](/help-center/modules/datahawkmcp/ready-prompts#routine-reports) | Monthly, on the 3rd |
+| [Inventory Risk Radar](/help-center/modules/datahawkmcp/ready-prompts#routine-reports) | Weekly |
+| [Zero-Sales Watchlist](/help-center/modules/datahawkmcp/ready-prompts#find-whats-not-working) | Monthly |
+| [Catalog & Keyword Hygiene Audit](/help-center/modules/datahawkmcp/ready-prompts#maintenance) | Every 3 months |
+
+## Keep your reports reliable
+
+- **Pin the scope.** Name the marketplace, currency, and account in the prompt. MCP's [defaults](/help-center/modules/datahawkmcp/going-further#defaults-and-limits) cover every connected marketplace, which is rarely what a report needs.
+- **Keep the format fixed.** List the sections and columns you want. Otherwise each run can come back in a slightly different shape.
+- **Keep it short.** Cap each table at 10 lines. A report people read in one minute gets read every week.
+- **Read the first few runs.** Compare them with your dashboard before you share the report widely.
+- **Watch your AI usage.** Each run counts against your AI plan. Running more than once a day gives you no newer data, because DataHawk refreshes daily.
+
+## Troubleshooting
+
+<Accordions>
+  <Accordion title="The report didn't arrive">
+    Open the task's past runs. If the run failed, check that the DataHawk and Slack or Gmail connectors are still connected, then run the task again. In ChatGPT, also check whether the task is paused, waiting for you to approve sending the message.
+  </Accordion>
+  <Accordion title="The report says the data is late">
+    The "Data through" check worked: the latest data is older than expected. Check your connected accounts on the Sources page in DataHawk. If they look fine, email [support@datahawk.co](mailto:support@datahawk.co).
+  </Accordion>
+  <Accordion title="Each report looks different">
+    Make the format part of the prompt more precise: list the exact sections, table columns, and sort order. Then run it again in a chat to check.
+  </Accordion>
+  <Accordion title="The numbers don't match my dashboard">
+    Check the period, marketplace, and currency the run used. Most differences come from a different date range or from currency and attribution defaults. See [Defaults and limits](/help-center/modules/datahawkmcp/going-further#defaults-and-limits).
+  </Accordion>
+</Accordions>
+
+---
+
+## What's next
+
+<div className="card-grid">
+  <Card title="Ready-to-use prompts" href="/help-center/modules/datahawkmcp/ready-prompts" description="Report templates you can schedule as they are." />
+  <Card title="Agentic alerts" href="/help-center/modules/alerts/agentic-alerts" description="Get a message only when something needs attention." />
+  <Card title="Get reliable answers" href="/help-center/modules/datahawkmcp/going-further" description="Defaults, freshness, and how to check your numbers." />
+</div>

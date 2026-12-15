@@ -1,4 +1,9 @@
 {
   "title": "Data discrepancies",
-  "pages": ["fees-under-no-sku", "manufacturing-vs-sourcing-views", "ads-data-appearing-under-the-wrong-account-type"]
+  "pages": [
+    "[Introduction](/troubleshooting/data-discrepancies)",
+    "fees-under-no-sku",
+    "manufacturing-vs-sourcing-views",
+    "ads-data-appearing-under-the-wrong-account-type"
+  ]
 }

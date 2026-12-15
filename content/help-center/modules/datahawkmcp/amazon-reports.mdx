@@ -1,0 +1,78 @@
+---
+title: Find your Amazon report in DataHawk MCP
+description: Match the Amazon reports you already use, like All Orders or the Business Report, to what DataHawk MCP can answer and what to ask for.
+---
+
+You probably know your data by report name: the All Orders report, the Business Report, Search Query Performance. DataHawk MCP doesn't work report by report. It combines several Amazon sources into datasets, so one question can pull from several reports at once. This page shows where each report you know ended up, and how to ask for it.
+
+<Callout type="info">
+  **How to read the tables.** **Yes** means everything you need is there. **Partly** means some columns are missing, and the table says which. **Not yet** means DataHawk collects the report but MCP can't reach it yet: query it from your <Term>Snowflake</Term> or <Term>BigQuery</Term> data instead (see [where each report lives](#for-analysts-where-each-report-lives)).
+</Callout>
+
+## Seller Central reports
+
+| Amazon report | In DataHawk MCP? | Ask your AI for |
+|---|---|---|
+| All Orders | Yes. Every order line, with taxes, shipping and gift wrap charges, promotions, and ship-to location. | *"Order lines for last week, US marketplace, with order status, SKU, and item tax"* |
+| Business Report (Detail Page Sales and Traffic by child item) | Partly. Sessions, page views, <Term>Buy Box</Term> %, browser vs. mobile app, and B2B traffic are there. Unit Session Percentage isn't a field yet. | *"Sessions, page views, Buy Box %, and units ordered by child ASIN, last 7 days"* |
+| Manage FBA Inventory | Yes, by <Term>SKU</Term>, seller account, and region. | *"FBA fulfillable, reserved, and inbound units by SKU"* |
+| All Listings (<Term>FBM</Term> stock) | Partly. FBM stock per <Term>ASIN</Term> and marketplace, but not per SKU or seller account. | *"FBM stock by ASIN, US marketplace"* |
+| Restock Inventory | Not yet. | Use Snowflake or BigQuery |
+| FBA Customer Returns | Yes. | *"FBA returns last 30 days with reason and condition"* |
+| Returns (seller-fulfilled orders) | Not yet. | Use Snowflake or BigQuery |
+| Brand Analytics: Search Query Performance | Partly. Search impressions, clicks, cart adds, and purchases per product. There's no row per search query, and no Brand view. | *"Search impressions, clicks, and purchases by ASIN, last month"* |
+
+## Advertising console reports
+
+| Amazon report | In DataHawk MCP? | Ask your AI for |
+|---|---|---|
+| Sponsored Products, Brands, and Display: campaigns | Yes. | *"Spend, ad sales, and ACoS by campaign, last 30 days"* |
+| Sponsored Products, Brands, and Display: targeting and keywords | Yes, down to ad group, keyword, and match type. | *"ACoS by keyword and match type for my top 5 campaigns"* |
+| Advertised product | Yes, with ad sales split between the advertised SKU and other SKUs. | *"Ad sales by advertised ASIN, same SKU vs. other SKUs"* |
+| <Term>DSP</Term> reports | Yes, down to order, line item, and creative. | *"DSP cost and new-to-brand sales by line item"* |
+| Brand store insights | Yes. | *"Brand store visits and sales by store, last 30 days"* |
+
+## Vendor Central reports
+
+| Amazon report | In DataHawk MCP? | Ask your AI for |
+|---|---|---|
+| Retail Analytics: Sales | Yes, in the manufacturing and sourcing views. | *"Shipped revenue and units by ASIN, sourcing view"* |
+| Retail Analytics: Inventory | Yes. | *"Sellable on-hand units and open purchase orders by ASIN"* |
+| Retail Analytics: Traffic | Yes (glance views). | *"Glance views by ASIN, last 4 weeks"* |
+| Net PPM | Yes. | *"Net pure product margin by ASIN, last month"* |
+
+## Ask for a report by name
+
+You can name the report in your prompt. Your AI maps it to the right datasets:
+
+> *"Give me the equivalent of my Amazon Business Report, by child ASIN, US marketplace, last 7 days. Tell me which columns you couldn't fill."*
+
+The last sentence matters. For a **Partly** report, it makes your AI say what's missing instead of filling the gap with a look-alike metric.
+
+## Why your number might not match Seller Central
+
+- **Unit Session Percentage isn't session share.** DataHawk's traffic data includes *session share*: a product's share of your total sessions. It's a different metric. If you ask for Unit Session Percentage, check that your AI didn't return session share.
+- **Different defaults.** MCP uses the last 90 days, every connected marketplace, and local currency unless you say otherwise. See [Defaults and limits](/help-center/modules/datahawkmcp/going-further#defaults-and-limits).
+- **Ad attribution.** Ad sales use Amazon's 14-day attribution window. Match the window when you compare with the Advertising console.
+
+---
+
+## For analysts: where each report lives
+
+Each report below is in your DataHawk data warehouse, including the ones MCP can't reach yet.
+
+| Amazon report | Table | Reference |
+|---|---|---|
+| All Orders | `FINANCE_ORDERS` | [Amazon seller profit data](/help-center/data-reference/amz-seller-profit-data) |
+| FBA Customer Returns | `FBA_CUSTOMER_RETURNS_SRC` | [Amazon returns data](/help-center/data-reference/amz-returns-data) |
+| Returns (seller-fulfilled orders) | `RETURNS_DATA_SRC` | [Amazon returns data](/help-center/data-reference/amz-returns-data) |
+| All Listings | `SELLER_INVENTORY_ALL_LISTINGS` | [FBM seller inventory](/help-center/data-reference/fbm-seller-inventory-all-listings) |
+| Restock Inventory | `RAW_INVENTORY_RESTOCK_RECOMMENDATIONS` | [Amazon inventory data](/help-center/data-reference/amz-inventory-data) |
+| Search Query Performance | `ba_search_query_performance_weekly`, `ba_search_query_performance_monthly` | [Amazon Brand Analytics data](/help-center/data-reference/amz-brand-analytics-data) |
+
+Can't find a report here? Email [support@datahawk.co](mailto:support@datahawk.co) with its name. Requests decide which reports come to MCP next.
+
+<div className="card-grid">
+  <Card title="What data DataHawk MCP can access" href="/help-center/modules/datahawkmcp/available-data" description="Every dataset, what it contains, and how to break it down." />
+  <Card title="Write better prompts" href="/help-center/modules/datahawkmcp/write-prompts" description="Get the right answer on the first try." />
+</div>

@@ -1,4 +1,14 @@
 {
   "title": "DataHawk MCP",
-  "pages": ["setup", "write-prompts", "ready-prompts", "going-further", "faq-troubleshooting"]
+  "pages": [
+    "[Introduction](/help-center/modules/datahawkmcp)",
+    "setup",
+    "write-prompts",
+    "ready-prompts",
+    "scheduled-reports",
+    "available-data",
+    "amazon-reports",
+    "going-further",
+    "faq-troubleshooting"
+  ]
 }

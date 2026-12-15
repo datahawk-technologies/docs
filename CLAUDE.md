@@ -984,14 +984,20 @@ Each folder containing MDX files can have a `meta.json` controlling sidebar appe
 
 These three rules apply to **every folder that has both a `meta.json` and an `index.mdx`**:
 
-1. **Always include `"index"` first in the `pages` array.**
+1. **List the introduction as a link item first, and never list `"index"`.**
 
    ```json
    { "title": "Send data to your tool",
-     "pages": ["index", "powerbi", "looker-studio", ...] }
+     "pages": ["[Introduction](/help-center/connect-tools)", "powerbi", "looker-studio", ...] }
    ```
 
-   Omitting `"index"` makes the introduction page invisible in the sidebar even though the folder toggle still appears — readers can't navigate to it.
+   The link URL is the folder's own URL: its path under `content/`, with a leading `/`. This gives two behaviors at once:
+   - **Clicking the folder name opens the introduction.** Fumadocs makes `index.mdx` the folder's own page only when `"index"` is NOT in `pages`.
+   - **"Introduction" still shows as the first item under the folder**, so readers can find it.
+
+   Don't write `"index"` in `pages`: it turns the introduction into a plain child item, and the folder name stops being a link. Don't drop the link item either: the introduction then disappears from the list under the folder.
+
+   **Exception: root folders** (`"root": true`, the top of each tab: `welcome`, `help-center`, `troubleshooting`, `api-reference`). Fumadocs never makes a root folder name a link, so these keep `"index"` first in `pages`.
 
 2. **`meta.json` `title` reflects the folder's general purpose**, not a specific page inside it. Take the cue from the folder name and the index content. Example:
    - `content/help-center/connect-tools/` → `"Send data to your tool"` (covers what the whole section does)
@@ -1012,8 +1018,8 @@ These three rules apply to **every folder that has both a `meta.json` and an `in
    This avoids the "same name twice" duplication where the folder toggle and its first child item read identically (e.g. "Send data to your tool ▸ Send data to your tool"). With `Introduction` as the index title, the sidebar reads cleanly:
 
    ```
-   ▾ Send data to your tool        ← from meta.json
-      Introduction                  ← from index.mdx
+   ▾ Send data to your tool        ← from meta.json, opens the introduction
+      Introduction                  ← link item from meta.json
       Connect to Power BI
       Connect to Looker Studio
       ...

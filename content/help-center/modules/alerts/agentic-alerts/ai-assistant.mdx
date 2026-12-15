@@ -1,0 +1,270 @@
+---
+title: Build an alert with an AI assistant
+description: Set up a scheduled task in Claude that checks your DataHawk data every day and posts to Slack or email only when something needs attention.
+---
+
+This is the fastest way to build your own alert: no code, about 15 minutes. You write one prompt that describes the check, test it in a chat, then schedule it. Each day, your AI assistant asks DataHawk the question through [DataHawk MCP](/help-center/modules/datahawkmcp) and sends a message only when something matches.
+
+The steps below use Claude, which can run scheduled tasks in the cloud with your connectors. ChatGPT works too, with limits covered in [Schedule it](#3-schedule-it).
+
+## Before you start
+
+- **DataHawk MCP is connected in Claude.** See [Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup).
+- **Slack or Gmail is connected in Claude**, so Claude can deliver the alert. Messages are sent from your account.
+- **Your Claude plan includes scheduled tasks.**
+
+## 1. Write your alert prompt
+
+A good alert prompt has four parts: what to check, a freshness check, the condition, and what to send. Copy this template and replace everything in brackets.
+
+```text
+Use DataHawk to check [what to check] for [marketplace, account, or products].
+
+1. Find the most recent date with [sales / advertising / inventory] data.
+   If that date is more than [3] days old, stop and send only:
+   "DataHawk [data type] data hasn't refreshed since [date]."
+2. On that date, list every [ASIN / campaign] where [condition with a number].
+3. If nothing matches, don't send anything.
+4. If something matches, [post in the Slack channel #channel / email name@company.com]
+   with the title "[Alert name]". One line per item: [fields to show].
+   Sort by [field], largest first. Show at most 10 lines and say how many more there are.
+```
+
+Here's the template filled in for a sales drop alert:
+
+```text
+Use DataHawk to check sales for my products on Amazon US.
+
+1. Find the most recent date with sales data.
+   If that date is more than 3 days old, stop and send only:
+   "DataHawk sales data hasn't refreshed since [date]."
+2. Compare units ordered per ASIN over the 7 days ending on that date
+   with the 7 days before. List every ASIN whose units dropped by at least 40%
+   and that sold at least 100 units in the earlier week.
+3. If nothing matches, don't send anything.
+4. If something matches, post in the Slack channel #amazon-alerts
+   with the title "Sales drop alert". One line per ASIN: product title, ASIN,
+   units in both weeks, and the % change.
+   Sort by the biggest drop first. Show at most 10 lines and say how many more there are.
+```
+
+<Callout type="info">
+  **Why weeks, not days?** Sales of a single product swing a lot from one day to the next. In our tests on a real catalog, a day-to-day comparison flagged half of the products, even on a day when total sales went up. Comparing two 7-day periods, with a minimum of 100 units, flagged a handful. The minimum also keeps small products out: going from 2 units to 1 is a 50% drop, but it's rarely worth a message.
+</Callout>
+
+<Callout type="info">
+  **Vendor account?** Replace "sales data" with "Vendor sales data (manufacturing view)" and "units ordered" with "ordered units". Vendor data arrives later, so use 5 days instead of 3 in the freshness check.
+</Callout>
+
+## 2. Test it in a chat
+
+<Steps>
+
+<Step>
+
+### Run the prompt once
+
+Open a new chat in Claude and paste your prompt. For this test, replace the delivery step with "show me the result here".
+
+</Step>
+
+<Step>
+
+### Check the numbers
+
+Compare a few lines with your DataHawk dashboard for the same date. If something looks off, ask Claude which date and filters it used.
+
+</Step>
+
+<Step>
+
+### Adjust the threshold
+
+Too many lines? Raise the threshold or the minimum. Nothing at all, even on a bad day? Lower them. Update your prompt and run it again until the result is something you'd act on.
+
+</Step>
+
+</Steps>
+
+## 3. Schedule it
+
+<Tabs items={['Claude', 'ChatGPT']}>
+
+<Tab value="Claude">
+
+<Steps>
+
+<Step>
+
+### Open scheduled tasks
+
+In Claude, select **Scheduled** in the left sidebar, or go to [claude.ai/scheduled-task](https://claude.ai/scheduled-task).
+
+</Step>
+
+<Step>
+
+### Create the task
+
+Create a new task and paste your final prompt, with the delivery step back in.
+
+</Step>
+
+<Step>
+
+### Choose when it runs
+
+Pick **Daily** and a time at least one hour after DataHawk's daily refresh (9 AM PST). An early-morning run in your time zone works well.
+
+</Step>
+
+<Step>
+
+### Check the connectors
+
+Make sure DataHawk and your Slack or Gmail connector are included. Remove the ones the task doesn't need.
+
+</Step>
+
+<Step>
+
+### Run it once now
+
+Save the task and run it on demand to confirm the message arrives where you expect.
+
+</Step>
+
+</Steps>
+
+</Tab>
+
+<Tab value="ChatGPT">
+
+<Callout type="warn">
+  In ChatGPT, DataHawk MCP is added as a custom app in developer mode. On Business and Enterprise plans, a workspace admin has to turn developer mode on. Before you rely on a scheduled task, run it once to check that it can use DataHawk. If it can't, use Claude instead.
+</Callout>
+
+<Steps>
+
+<Step>
+
+### Open scheduled tasks
+
+In ChatGPT, select **Scheduled** in the sidebar and create a new task.
+
+</Step>
+
+<Step>
+
+### Paste your prompt and choose when it runs
+
+Paste your prompt and pick a daily time at least one hour after DataHawk's daily refresh (9 AM PST).
+
+</Step>
+
+<Step>
+
+### Choose how you're notified
+
+ChatGPT sends the task result to you. Go to **Settings → Notifications** and choose push, email, or both.
+
+</Step>
+
+</Steps>
+
+</Tab>
+
+</Tabs>
+
+## More alerts to start from
+
+Each prompt below follows the same template. Replace the thresholds, scope, and delivery with your own.
+
+<Accordions>
+  <Accordion title="Stock running low">
+
+```text
+Use DataHawk to check FBA stock for my products in North America.
+
+1. Find the most recent date with inventory data.
+   If that date is more than 3 days old, stop and send only:
+   "DataHawk inventory data hasn't refreshed since [date]."
+2. For each ASIN, calculate days of cover: FBA total quantity on that date
+   divided by average daily units ordered over the 14 days before it.
+   List every ASIN with fewer than 21 days of cover that sold
+   at least 1 unit a day on average. Only include products I sell through FBA:
+   skip merchant-fulfilled (FBM) products, which have no FBA stock.
+3. If nothing matches, don't send anything.
+4. If something matches, email ops@yourcompany.com with the subject
+   "Low stock cover". One line per ASIN: product title, ASIN, units in stock,
+   average daily units, days of cover. Sort by fewest days first.
+   Show at most 10 lines and say how many more there are.
+```
+
+  </Accordion>
+  <Accordion title="Campaigns above your ACoS target">
+
+Set the ACoS target and the minimum spend to match your business. If you manage many brands or accounts, add a brand, account, or portfolio to the first line so each team gets a short list.
+
+```text
+Use DataHawk to check my Amazon advertising campaigns.
+
+1. Find the most recent date with advertising data, then use the day before it,
+   because Amazon can still update the latest day.
+   If that date is more than 3 days old, stop and send only:
+   "DataHawk advertising data hasn't refreshed since [date]."
+2. Over the 7 days ending on that date, list every campaign with
+   ACoS above 40% and ad spend of at least 200 in local currency.
+3. If nothing matches, don't send anything.
+4. If something matches, post in the Slack channel #ppc with the title
+   "Campaigns above ACoS target". One line per campaign: name, ad type,
+   spend, ad sales, ACoS. Sort by highest spend first.
+   Show at most 10 lines and say how many more there are.
+```
+
+  </Accordion>
+  <Accordion title="My DataHawk data stopped refreshing">
+
+This check covers your Seller and Vendor reports. Advertising reports aren't included in the health data yet.
+
+```text
+Use DataHawk to check the health of my connected accounts.
+
+1. List every report that can't collect data anymore, or whose latest data
+   is older than expected: more than 3 days for daily Seller reports,
+   more than 5 days for daily Vendor reports, more than 9 days for weekly reports,
+   more than 35 days for monthly reports.
+   If a report has no health status, don't count that as a problem.
+2. If nothing matches, don't send anything.
+3. Otherwise, email me with the subject "DataHawk data health".
+   One line per account: account name, marketplace, report, and the last date with data.
+```
+
+  </Accordion>
+</Accordions>
+
+## Troubleshooting
+
+<Accordions>
+  <Accordion title="No message arrived">
+    Open the task's past runs. If the run says nothing matched, the alert worked and stayed quiet. If it failed, check that the DataHawk and Slack or Gmail connectors are still connected, then run the task again.
+  </Accordion>
+  <Accordion title="The numbers don't match my dashboard">
+    Check the date and marketplace the run used. Most differences come from comparing different dates, or from currency and attribution defaults. See [Defaults and limits](/help-center/modules/datahawkmcp/going-further#defaults-and-limits).
+  </Accordion>
+  <Accordion title="I get the alert every day">
+    Your threshold is too loose. Raise it, add a minimum (units, spend, or sessions), or lower the number of lines.
+  </Accordion>
+  <Accordion title="The alert says the data hasn't refreshed">
+    The freshness check worked: the latest data is older than expected. Check your connected accounts on the Sources page in DataHawk. If they look fine, email [support@datahawk.co](mailto:support@datahawk.co).
+  </Accordion>
+</Accordions>
+
+---
+
+## What's next
+
+<div className="card-grid">
+  <Card title="Agentic alerts" href="/help-center/modules/alerts/agentic-alerts" description="The five rules for reliable alerts, and other ways to build them." />
+  <Card title="What data DataHawk MCP can access" href="/help-center/modules/datahawkmcp/available-data" description="Every dataset you can build an alert on." />
+</div>

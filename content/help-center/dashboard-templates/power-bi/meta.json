@@ -1,4 +1,13 @@
 {
   "title": "Power BI Templates",
-  "pages": ["seller-analytics-dashboard", "vendor-analytics-dashboard", "seller-vendor-analytics-dashboard", "market-intelligence-dashboard", "advertising-dashboard", "ads-dsp-dashboard", "product-dashboard"]
+  "pages": [
+    "[Introduction](/help-center/dashboard-templates/power-bi)",
+    "seller-analytics-dashboard",
+    "vendor-analytics-dashboard",
+    "seller-vendor-analytics-dashboard",
+    "market-intelligence-dashboard",
+    "advertising-dashboard",
+    "ads-dsp-dashboard",
+    "product-dashboard"
+  ]
 }

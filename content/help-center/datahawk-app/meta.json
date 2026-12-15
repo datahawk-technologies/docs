@@ -1,4 +1,11 @@
 {
   "title": "DataHawk App",
-  "pages": ["navigating-datahawk-app","account-management", "workspace-management", "members-management", "subscription-management"]
+  "pages": [
+    "[Introduction](/help-center/datahawk-app)",
+    "navigating-datahawk-app",
+    "account-management",
+    "workspace-management",
+    "members-management",
+    "subscription-management"
+  ]
 }

@@ -1,6 +1,6 @@
 ---
-title: Alerts FAQ & troubleshooting
-description: Quick answers to the most common Alerts questions, from missing emails to noisy alerts.
+title: Daily alerts FAQ & troubleshooting
+description: Quick answers to the most common Daily alerts questions, from missing emails to noisy alerts.
 ---
 
 Most Alerts questions trace back to a handful of patterns; daily check timing, paused rules, recipient groups, or data that simply isn't exposed by the marketplace. Skim the headings for the symptom that matches yours, then jump in.
@@ -13,8 +13,8 @@ A few common reasons:
 - **The trigger didn't fire**: DataHawk checks once a day. If the change happened *after* the daily check, you'll see it tomorrow.
 - **The alert is paused**: Check the Alerts list for status.
 - **The recipient group is empty or wrong**: Check the group's members.
-- **The email landed in spam**: Whitelist [noreply@datahawk.co](mailto:noreply@datahawk.co)
-- **The data isn't available**: Walmart doesn't expose all properties (see [Triggers & properties](/help-center/modules/alerts/triggers)).
+- **The email landed in spam**: Add [noreply@datahawk.co](mailto:noreply@datahawk.co) to your allowlist. If you also use [Real-time alerts](/help-center/modules/alerts/real-time-alerts), add hello@mail.datahawk.co too.
+- **The data isn't available**: Walmart doesn't expose all properties (see [Triggers & properties](/help-center/modules/alerts/daily-alerts/triggers)).
 </Accordion>
 
 <Accordion title="Why am I getting too many alerts?">
@@ -24,11 +24,15 @@ A few common reasons:
 </Accordion>
 
 <Accordion title="When are alerts sent?">
-DataHawk runs the daily check once per day and emails the recipient group everyday at 12pm CET.
+DataHawk runs the daily check once per day and emails the recipient group every day at 12pm CET.
+</Accordion>
+
+<Accordion title="Can I hear about a Buy Box loss faster than once a day?">
+Yes, for offers from an [Amazon Seller Central account connected to DataHawk](/help-center/data-setup/seller-account). [Real-time alerts](/help-center/modules/alerts/real-time-alerts) are a separate add-on that emails you about 15 to 20 minutes after one of those offers loses the Buy Box. To get them, email [cs@datahawk.co](mailto:cs@datahawk.co) with the addresses that should receive them. Daily alerts remain the way to watch competitors' products.
 </Accordion>
 
 <Accordion title="Can I send alerts to Slack, Teams, or a webhook?">
-DataHawk Alerts module does not offer this natively. If you need non-email delivery today, build a workflow with [DataHawk <Term>MCP</Term>](/help-center/modules/datahawkmcp) and a tool like n8n or Make. They can pull your DataHawk data and post anywhere.
+Daily alerts are sent by email only. To get alerts in Slack, set up an [Agentic alert](/help-center/modules/alerts/agentic-alerts): an AI assistant or automation tool checks your data through [DataHawk <Term>MCP</Term>](/help-center/modules/datahawkmcp) and posts the result wherever you want.
 </Accordion>
 
 <Accordion title="Are Alerts available through the API?">
@@ -45,7 +49,7 @@ Alert events are retained for **3 months**.
 - **Preset**: Pre-built templates for the most common situations. Fast to set up.
 - **Custom**: Build your own rule using property + operator + value. More flexible.
 
-See [Custom triggers](/help-center/modules/alerts/custom-triggers).
+See [Custom triggers](/help-center/modules/alerts/daily-alerts/custom-triggers).
 </Accordion>
 
 <Accordion title="Can I monitor competitors' products?">
@@ -53,7 +57,7 @@ Yes. You just need to track them in your <Term>workspace</Term> first. Once trac
 </Accordion>
 
 <Accordion title="Walmart support is missing for properties I need">
-Walmart's API doesn't expose every data point Amazon does. The full parity matrix is in [Triggers & properties](/help-center/modules/alerts/triggers). If you need a missing property, tell support; feature requests inform our roadmap.
+Walmart's API doesn't expose every data point Amazon does. The full parity matrix is in [Triggers & properties](/help-center/modules/alerts/daily-alerts/triggers). If you need a missing property, tell support; feature requests inform our roadmap.
 </Accordion>
 
 <Accordion title="Still stuck?">

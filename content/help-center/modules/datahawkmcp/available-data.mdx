@@ -1,0 +1,104 @@
+---
+title: What data DataHawk MCP can access
+description: Every dataset your AI assistant can query through DataHawk MCP, what each contains, and how you can break it down.
+---
+
+DataHawk MCP doesn't give your AI raw tables. It gives it **datasets**: curated views where every metric is already defined, so the AI picks the right one instead of guessing. This page lists them, grouped by business area. Use it to check whether a question, a report, or [an alert you want to build](/help-center/modules/alerts/agentic-alerts) is possible before you start.
+
+<Callout type="info">
+  **Check your own workspace.** Your AI only sees data from the accounts you've connected. To get the live list for your workspace, ask your AI:
+
+  *"Using DataHawk, list every dataset you can access. For each one, tell me what it contains, which breakdowns it supports, and the date range available for my workspace."*
+</Callout>
+
+## Sales and revenue
+
+| Dataset | What's in it | Break it down by |
+|---|---|---|
+| Sales by product | Ordered product sales, units ordered, average selling price, B2B sales, item and shipping tax, shipping and gift wrap charges, promotion discounts | Day, <Term>ASIN</Term>, <Term>SKU</Term>, marketplace, seller account |
+| Order lines | Sales, units, unit price, taxes, shipping and gift wrap charges, and promotion discounts per order line | Order, order status, purchase time, fulfillment channel, ship country, state, city, and postal code, shipping speed, SKU, promotion IDs, B2B orders and buyer company, replacement and exchange orders, cancellation requests |
+| Product daily overview | One row per product per day combining sales (with last year's figures), revenue and refunds, net proceeds, ads, <Term>TACoS</Term>, traffic, search performance, Buy Box winner, offers, <Term>BSR</Term>, rating, and FBA and FBM stock | Day, ASIN, marketplace, brand, parent ASIN, category |
+| Finance ledger | Each finance line (fees, charges, reimbursements) in local currency and USD | Day, ASIN, marketplace, account, finance category |
+| Returns | <Term>FBA</Term> customer returns: returned units, with reason, status, condition, and customer comment per return | Day, ASIN, SKU, account, region |
+
+**Known gap (as of December 2026):** returns from seller-fulfilled (<Term>FBM</Term>) orders aren't in DataHawk MCP yet. DataHawk collects them, so you can query them from your Snowflake or BigQuery data in the meantime. See [Amazon returns data](/help-center/data-reference/amz-returns-data).
+
+## Advertising
+
+| Dataset | What's in it | Break it down by |
+|---|---|---|
+| Campaigns | Spend, ad sales, units, clicks, impressions, <Term>ACoS</Term>, <Term>RoAS</Term> | Day, campaign, ad type (SP, SB, SD), portfolio, account, marketplace |
+| Products in campaigns | The same metrics per advertised product, plus 14-day ad sales, orders, and units split between the advertised SKU and other SKUs | Day, campaign, ASIN, ad type |
+| Keywords | Spend, ad sales, orders, units, clicks, impressions, ACoS, RoAS, conversion rate | Day, campaign, ad group, keyword, match type, ad type, portfolio |
+| <Term>DSP</Term> | Total cost, attributed sales, new-to-brand sales and purchases, detail page views, eCPM | Day, advertiser, order, line item, creative |
+| Brand store | Visits, page views, attributed sales, orders, and units | Day, brand store |
+
+## Products, offers, and market
+
+| Dataset | What's in it | Break it down by |
+|---|---|---|
+| Product catalog by day | Price, list price, rating, number of ratings, number of sellers, BSR, out-of-stock and offline flags, Buy Box status and winner, A+ content, estimated units and sales | Day, ASIN, marketplace, brand, category |
+| Latest product snapshot | Current title, brand, image, price, rating, and number of ratings | ASIN, marketplace |
+| Featured offer | Price of the offer that holds the Buy Box, its fulfillment type, the winning seller's feedback, and offer counts (FBA, FBM, new, used) | Day, ASIN, marketplace |
+| All offers | Every seller's price and fulfillment type, and whether that offer won the Buy Box | Day, ASIN, seller |
+| Sales estimates | Estimated daily units and revenue for any tracked ASIN and its parent family (variations aren't double counted), with a confidence level | Day, ASIN, parent ASIN, brand |
+| Category best sellers | Rank in the top 100 of a tracked category, with price, rating, and estimated sales | Day, category, ASIN |
+| Keyword rankings | Organic and sponsored rank and search results page for each tracked keyword, and how many distinct products rank across keywords and dates | Day, keyword, ASIN, marketplace |
+| Traffic | Sessions, page views, Buy Box percentage, browser vs. mobile app, Amazon Business (B2B) sessions and page views | Day, ASIN, parent ASIN, marketplace |
+
+## Inventory
+
+| Dataset | What's in it | Break it down by |
+|---|---|---|
+| Seller inventory | <Term>FBA</Term> total, reserved, unsellable, inbound (working, shipped, receiving), and researching quantities; <Term>FBM</Term> fulfillable quantity | Day, ASIN, SKU, account, region |
+| Inventory over time | Opening and closing stock, change over the period, average daily stock, and out-of-stock days | Day, ASIN, marketplace, account, region |
+
+## Vendor
+
+| Dataset | What's in it | Break it down by |
+|---|---|---|
+| Vendor sales | Ordered and shipped revenue and units, shipped <Term>COGS</Term>, customer returns | Day, ASIN, account, selling program, manufacturing or sourcing view |
+| Vendor inventory | Sellable and unsellable on-hand units and cost, open purchase orders, lead time, sell-through, fill rate, aged inventory | Day, ASIN, account, selling program, manufacturing or sourcing view |
+| Vendor margin | Net pure product margin | Day, ASIN, account |
+| Vendor traffic | Glance views | Day, ASIN, account |
+
+## Your workspace
+
+| Dataset | What's in it | Break it down by |
+|---|---|---|
+| Connected accounts | Each connected account, its first and last report dates, and last sync time | Account, marketplace, account type |
+| Report health | Whether each report is collecting data and healthy, and when it last ran | Account, report type |
+| Tracking | Your tracked products, keywords, and categories, with when tracking started | Marketplace, product, keyword, category |
+| Reference | Marketplaces (currency, time zone), daily exchange rates, calendar | |
+
+## Built-in calculations
+
+Your AI doesn't have to do this math itself. DataHawk MCP calculates it, so results stay consistent from one question to the next.
+
+| Ask for | What you get |
+|---|---|
+| Previous week, month, or year | The same metric for the earlier period, side by side. Works for sales, units, ad spend, ad sales, and refunds. Previous year needs last year's data inside the 14-month history. |
+| Rolling 30-day sales | Sales for each day plus the 29 days before it |
+| Sales rank | Your products ranked by sales within a marketplace. This isn't Amazon's BSR. |
+| Share of sales | Each product's share of your total sales |
+| Average sales per selling product | Total sales divided by the number of products that sold |
+| Products with no activity | Products with traffic, ad spend, or stock but no sales count as zero, not as missing data |
+
+## Good to know
+
+- **History:** about 14 months, rolling. Year-over-year comparisons only work when last year's period falls inside that window. For older data, use [Snowflake](/help-center/connect-tools/snowflake) or [BigQuery](/help-center/connect-tools/bigquery).
+- **Freshness:** data refreshes once a day, at 9 AM PST.
+- **Walmart:** advertising, keyword rankings, and the latest product snapshot are available. Sales, traffic, and inventory aren't yet. See [Walmart coverage](/help-center/modules/datahawkmcp#walmart-coverage).
+- **Read-only:** your AI can read this data but can't change anything in your accounts.
+
+This list was last checked against DataHawk MCP in December 2026. New datasets are announced in the [Changelog](/changelog).
+
+---
+
+## What's next
+
+<div className="card-grid">
+  <Card title="Write better prompts" href="/help-center/modules/datahawkmcp/write-prompts" description="Get precise answers from these datasets." />
+  <Card title="Agentic alerts" href="/help-center/modules/alerts/agentic-alerts" description="Turn any of these datasets into a daily alert." />
+  <Card title="Find your Amazon report" href="/help-center/modules/datahawkmcp/amazon-reports" description="See where the Amazon reports you know ended up." />
+</div>

@@ -1,4 +1,18 @@
 {
   "title": "Data setup",
-  "pages": ["seller-account", "vendor-account", "ads-account", "cogs-amz-upload", "categories-tracking", "marketplace-account", "connect-account", "products-tracking", "keywords-tracking", "premium-keywords-tracking", "tags", "on-demand-sources"]
+  "pages": [
+    "[Introduction](/help-center/data-setup)",
+    "seller-account",
+    "vendor-account",
+    "ads-account",
+    "cogs-amz-upload",
+    "categories-tracking",
+    "marketplace-account",
+    "connect-account",
+    "products-tracking",
+    "keywords-tracking",
+    "premium-keywords-tracking",
+    "tags",
+    "on-demand-sources"
+  ]
 }

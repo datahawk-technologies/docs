@@ -1,4 +1,8 @@
 {
   "title": "Looker Studio Templates",
-  "pages": ["analytics-essentials", "white-label"]
+  "pages": [
+    "[Introduction](/help-center/dashboard-templates/looker-studio)",
+    "analytics-essentials",
+    "white-label"
+  ]
 }

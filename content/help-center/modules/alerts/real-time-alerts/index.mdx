@@ -1,0 +1,92 @@
+---
+title: Introduction
+description: Get emailed within minutes when Amazon reports a change on your Seller Central offers. Today, Real-time alerts cover Buy Box losses.
+---
+
+Real-time alerts are built on Amazon's own notifications. When something changes on your offers, Amazon notifies DataHawk directly, so you hear about it in minutes instead of waiting for the next daily check. Each alert comes with the context you need to act and, when possible, a suggested next step.
+
+<Callout type="info">
+  **Separate add-on, in beta.** Real-time alerts aren't part of the AI modules included in your package. They only work with an [Amazon Seller Central account connected to DataHawk](/help-center/data-setup/seller-account). Once turned on, they cover every Seller Central account connected to your workspace, in every Amazon marketplace.
+</Callout>
+
+Real-time alerts complement [Daily alerts](/help-center/modules/alerts/daily-alerts); they don't replace them. See the [Alerts overview](/help-center/modules/alerts) to compare both.
+
+## Get Real-time alerts
+
+Email [cs@datahawk.co](mailto:cs@datahawk.co) and tell us:
+
+- That you'd like Real-time alerts
+- Which email addresses should receive them
+
+We'll turn them on for your workspace and confirm by email.
+
+Alerts are sent from **hello@mail.datahawk.co**. Add this address to your contacts or allowlist so they don't land in spam.
+
+To add or remove recipients later, ask your customer success representative or email [cs@datahawk.co](mailto:cs@datahawk.co).
+
+## Available alerts
+
+| Alert | What it tells you | Status |
+|---|---|---|
+| **Buy Box lost to another seller** | Another seller's offer took the Buy Box from one of your offers. | Available |
+| **Buy Box suppressed** | Amazon stopped showing a Buy Box on a product you were winning. | Available |
+| More alert types | Other changes Amazon reports on your offers and account. | Coming |
+
+Real-time alerts rely on [Amazon's notification types](https://developer-docs.amazon.com/sp-api/docs/notification-type-values), which cover much more than the Buy Box. We'll add new alerts from that list over time and announce each one in the [Changelog](/changelog).
+
+## Buy Box changes
+
+On Amazon, the Buy Box (Amazon also calls it the *Featured Offer*) is the offer shown beside **Add to Cart**. Most sales on a product go through it, so every hour you lose it costs you. Buy Box change alerts tell you when one of your offers loses it and doesn't win it back quickly.
+
+### When you get an alert
+
+You get an alert when all three are true:
+
+1. One of your connected Seller Central accounts **had** the Buy Box on a listing.
+2. Another seller took it, or Amazon stopped showing a Buy Box at all.
+3. You **didn't win it back within 5 minutes**.
+
+Short swings and quick win-backs stay quiet. If several of your connected Seller Central accounts sell the same product, you keep the Buy Box as long as **any** of them holds or shares it.
+
+### What the alert tells you
+
+Each listing in the email falls into one of three situations. Each one calls for a different response.
+
+| Situation | What happened | Where to look first |
+|---|---|---|
+| **Lost to another seller** | Another seller's offer now wins. | Compare their price and fulfillment with yours. |
+| **Buy Box suppressed** | Amazon shows no Buy Box for this product. Shoppers must pick an offer from the full list. | Usually your price versus Amazon's competitive price. |
+| **Buy Box rotating** | You lost the Buy Box 3 times within 24 hours. | Look at the pattern before changing an offer that keeps winning back. |
+
+When Amazon's data points to a likely cause, the email adds a **Next step**, such as reviewing a price reduction. See [Read your real-time alert email](/help-center/modules/alerts/real-time-alerts/read-your-email) for every field and example.
+
+### How fast and how often
+
+- **Speed**: expect an email about **15 to 20 minutes** after the loss. Incomplete data from Amazon can delay it.
+- **Grouping**: losses confirmed within the same 5-minute window share one email. No losses, no email.
+- **Repeats**: after an alert, a listing alerts again only once you win the Buy Box back and lose it again. If that happens repeatedly within 24 hours, you get one **Buy Box rotating** update on the third loss, then silence until the 24 hours are up.
+- **Time zone**: all times are in UTC.
+
+### What Buy Box change alerts don't cover
+
+- **Competitors' products.** Buy Box change alerts only watch listings where one of your connected Seller Central accounts has an active offer. Use [Daily alerts](/help-center/modules/alerts/daily-alerts) for competitors.
+- **Listings you've never won.** Monitoring starts once DataHawk has seen one of your accounts win a listing's Buy Box at least once.
+- **Out-of-stock offers.** If your offer goes out of stock, Amazon stops sending updates for it. Check your daily report instead.
+- **Vendor Central, Walmart, and unconnected accounts.** Real-time alerts cover Amazon Seller Central accounts connected to DataHawk only. A Seller Central account you sell from but haven't connected isn't monitored.
+
+---
+
+## What's next
+
+<div className="card-grid">
+  <Card title="Read your real-time alert email" href="/help-center/modules/alerts/real-time-alerts/read-your-email" description="Every field explained, with examples and next steps." />
+  <Card title="Alerts overview" href="/help-center/modules/alerts" description="Compare Daily alerts and Real-time alerts." />
+</div>
+
+## ⚙️ For analysts & developers: how Buy Box detection works
+
+- **Source.** Buy Box change alerts use Amazon's offer-change notifications (`ANY_OFFER_CHANGED` in the <Term>SP-API</Term>) for listings where a connected seller account has an active offer. See [Amazon's notification fields](https://developer-docs.amazon.com/sp-api/docs/notification-type-values#any_offer_changed).
+- **Batching.** Amazon groups offer changes over 5 minutes. DataHawk checks for new notifications every minute, then waits for the 5-minute win-back window before confirming a loss.
+- **Prior ownership.** DataHawk needs to have seen one of your accounts win the listing. That evidence comes from a notification or from your daily report.
+- **Prices.** All prices are totals including shipping, as Amazon reports them at the time of the change. The **Compare offers** link shows current offers, which may differ.
+- **Product titles.** Amazon's notifications carry only the <Term>ASIN</Term>. DataHawk adds the title from your workspace catalog when it has one for that ASIN and marketplace; otherwise the email shows the ASIN.

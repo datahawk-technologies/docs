@@ -1,0 +1,87 @@
+---
+title: Introduction
+description: Get alerts on any metric you choose, sent to Slack or email on your schedule, using DataHawk MCP and an AI assistant or automation tool.
+---
+
+[Daily alerts](/help-center/modules/alerts/daily-alerts) and [Real-time alerts](/help-center/modules/alerts/real-time-alerts) cover the changes most sellers watch. When you need something else, such as low stock cover, an <Term>ACoS</Term> above target, or a sudden sales drop, you can build the alert yourself. With Agentic alerts, an agent does the watching for you: an AI assistant or automation tool reads your DataHawk data through [DataHawk MCP](/help-center/modules/datahawkmcp), checks your numbers on a schedule, and messages you only when something needs attention.
+
+## How it works
+
+Every alert you build follows the same three steps:
+
+1. **Schedule.** Your tool runs at a time you choose, for example every morning at 8:00.
+2. **Check.** It asks DataHawk one precise question, such as "which products have fewer than 21 days of stock left?"
+3. **Notify.** If something matches, it posts to Slack or sends an email. If nothing matches, it stays quiet.
+
+## What you need
+
+- **DataHawk MCP**, connected to your tool. It's enabled by default on active workspaces. See [Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup).
+- **A tool that runs on a schedule**, such as Claude.
+- **A place to send the alert**, such as Slack or email, connected to that tool.
+
+Not sure which data you can use? See [What data DataHawk MCP can access](/help-center/modules/datahawkmcp/available-data).
+
+## Pick your path
+
+| Path | Best for | What you need |
+|---|---|---|
+| [With an AI assistant](/help-center/modules/alerts/agentic-alerts/ai-assistant) | Getting started in 15 minutes, no code | A Claude plan with scheduled tasks |
+| With n8n (coming soon) | Teams that want the exact same check every run | An n8n account |
+| [With Power BI](/help-center/modules/alerts/agentic-alerts/power-bi) | Teams already working in Power BI | Power BI and Power Automate |
+| With your own SQL | Analysts who want full control over the query | [Snowflake](/help-center/connect-tools/snowflake) or [BigQuery](/help-center/connect-tools/bigquery) access, plus a tool that runs it on a schedule |
+
+### Alerts written in SQL
+
+You can't schedule anything inside your DataHawk database. On both Snowflake and BigQuery, native alerts, tasks, scheduled queries, and email notifications aren't available.
+
+Instead, let an outside tool do the scheduling: an AI agent (for example, through [Snowflake MCP](/help-center/connect-tools/ai-assistants)), an automation tool like n8n, or your own script. At the time you choose, it runs your query on the database, checks the result, and sends the notification. On the DataHawk side, each run is a simple read query, so it works with the access you already have.
+
+## Five rules for reliable alerts
+
+An alert is only useful if you trust it. These rules keep yours accurate and quiet.
+
+### 1. Ask a precise question with a number
+
+Write the condition the way you'd write it for a colleague, with a threshold. "Tell me if anything looks wrong" gives different answers every day. "List ASINs whose units ordered over the last 7 days dropped at least 40% compared with the 7 days before" gives the same answer every time.
+
+### 2. Use the latest available date, not "yesterday"
+
+Amazon makes some data available a few days late. If your alert asks for "yesterday's sales" before they've arrived, it reports a drop to zero. Instead, ask for the most recent date with data, and add a safety check: if that date is too old, send a "data hasn't refreshed" message instead of an alert.
+
+| Data | Usually available | Safety check |
+|---|---|---|
+| Sales (Seller) | 1 to 3 days later | Older than 3 days |
+| Sales and inventory (Vendor) | 3 to 4 days later | Older than 5 days |
+| Advertising | 2 days later | Older than 3 days |
+| Inventory (Seller) | 1 to 2 days later | Older than 3 days |
+| Product data (price, rating, rank) | 1 day later | Older than 2 days |
+
+Ad numbers for the most recent day can still change. For ad alerts, check the day before the latest date. See [How DataHawk sources your data](/help-center/data-metrics-guides/foundation/how-datahawk-sources-data) for details.
+
+### 3. Schedule after the daily refresh
+
+DataHawk MCP data refreshes once a day, at 9 AM PST. Schedule your alert at least one hour later, or early the next morning. If your alert queries Snowflake or BigQuery directly, rely on rule 2: check the latest date in the table before you trust the result.
+
+### 4. Stay quiet when nothing's wrong
+
+Tell your tool to send nothing when nothing matches, and to cap the list (for example, the 10 biggest changes). An alert that fires every day gets ignored.
+
+### 5. Test it before you schedule it
+
+Run your check once by hand and compare the result with your DataHawk dashboard. Adjust the threshold until it flags what you'd actually act on.
+
+## Costs and limits
+
+- **AI usage.** Each run of a scheduled AI task counts against your AI plan's usage.
+- **Once a day.** DataHawk MCP data refreshes daily, so checking more often doesn't give you newer data. For Buy Box losses within minutes, use [Real-time alerts](/help-center/modules/alerts/real-time-alerts).
+- **Coverage.** DataHawk MCP covers about 14 months of history. Some Walmart data isn't available yet; see [Walmart coverage](/help-center/modules/datahawkmcp#walmart-coverage).
+- **Snowflake credits.** While DataHawk MCP is in beta, its queries don't use the Snowflake credits in your package. If your alert runs SQL on your Snowflake database instead, each run uses [Snowflake credits](/help-center/data-reference/snowflake-credit-monitoring). A query that runs once a day costs little; one that runs every few minutes adds up.
+
+---
+
+## What's next
+
+<div className="card-grid">
+  <Card title="Build an alert with an AI assistant" href="/help-center/modules/alerts/agentic-alerts/ai-assistant" description="Step-by-step: a daily check in Claude that posts to Slack or email." />
+  <Card title="What data DataHawk MCP can access" href="/help-center/modules/datahawkmcp/available-data" description="Every dataset you can build an alert on." />
+</div>

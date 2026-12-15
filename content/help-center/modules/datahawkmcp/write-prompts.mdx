@@ -36,17 +36,17 @@ DataHawk organizes data into domains. Using the right vocabulary for each domain
 
 | Domain | Words that work |
 |---|---|
-| Sales | revenue, ordered product sales, units ordered, average selling price (ASP), B2B sales, year over year |
+| Sales | revenue, ordered product sales, units ordered, average selling price (ASP), B2B sales, previous week / month / year, rolling 30-day sales, share of sales, sales rank, order line, item tax, shipping charges, promotion discount |
 | Revenue and refunds | sales principal, net proceeds, refunds, units shipped, accrual, recorded |
-| Advertising | ACOS, <Term>ROAS</Term>, TACoS, ad spend, ad sales, impressions, clicks, CPC, CTR, Sponsored Products / Brands / Display, campaign, portfolio, Walmart Connect |
+| Advertising | ACOS, <Term>ROAS</Term>, TACoS, ad spend, ad sales, impressions, clicks, CPC, CTR, Sponsored Products / Brands / Display, campaign, ad group, keyword, match type, portfolio, same-SKU sales, other-SKU sales, Walmart Connect |
 | <Term>DSP</Term> | total cost, attributed sales, new-to-brand, detail-page views, eCPM, creative |
 | Catalog | price, rating, review count, <Term>buy box</Term>, A+ content, variation, browse node |
-| Traffic | sessions, page views, buy box %, browser vs. mobile-app split |
+| Traffic | sessions, page views, buy box %, browser vs. mobile-app split, B2B sessions, parent ASIN |
 | Offers and pricing | featured offer, buy box winner, number of offers, FBA vs FBM offers, landed price |
 | Market intelligence | best seller rank, top 100, estimated sales, estimated units |
 | SEO | organic rank, sponsored rank, search result page, search volume |
 | Search performance | search impressions, clicks, cart adds, purchases, search query volume |
-| Inventory | <Term>FBA</Term> on-hand, reserved, inbound, unsellable, <Term>MFN</Term> fulfillable |
+| Inventory | <Term>FBA</Term> on-hand, reserved, inbound, unsellable, <Term>MFN</Term> fulfillable, opening and closing stock, average daily stock, out-of-stock days, SKU |
 | Returns | returned units, return reason, return status |
 | Finance | profit ledger, fee category, refund, reimbursement |
 | Vendor | manufacturing, sourcing, margin, sell-through, fill rate, lead time, aged inventory, demand forecast |
@@ -71,6 +71,29 @@ Tell the AI what counts as a signal so you don't drown in noise:
 > *"Flag only campaigns with ACOS > 40% AND spend > \$500 in the last 7 days."*
 
 Without thresholds, you get every campaign. With them, you get a punch list.
+
+### The "what's not happening" pattern
+
+DataHawk MCP can tell a product that sold nothing apart from missing data. Use that to find problems, not just winners:
+
+> *"Which ASINs got more than 100 sessions last 30 days but zero orders?"*
+> *"Show me products with ad spend but no ad sales in the last 14 days, US marketplace."*
+
+### The "compare periods" pattern
+
+Ask for the comparison directly. DataHawk MCP calculates previous week, month, and year for you:
+
+> *"Revenue and units by ASIN for the last 30 days, next to the previous 30 days and the same period last year."*
+
+Year-over-year only works when last year's period falls inside the 14 months of history.
+
+### The "report by name" pattern
+
+Already know the Amazon report you want? Name it, and ask your AI to flag what it couldn't fill:
+
+> *"Give me the equivalent of my Amazon All Orders report for last week, US marketplace. Tell me which columns you couldn't fill."*
+
+To check which reports MCP covers, see [Find your Amazon report](/help-center/modules/datahawkmcp/amazon-reports).
 
 ### The "take action" pattern
 

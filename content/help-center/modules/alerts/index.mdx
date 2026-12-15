@@ -1,70 +1,51 @@
 ---
 title: Introduction
-description: The Alerts module monitors your tracked products around the clock and emails you when something changes; price drops, Buy Box losses, stock-outs, and more.
+description: "Three ways to get alerts in DataHawk: Daily alerts, Real-time alerts, and alerts you build yourself with DataHawk MCP."
 ---
 
-<Callout type="info">
-  This page covers what Alerts is and when to use it. To set one up, jump to [Create your first alert](/help-center/modules/alerts/create).
-</Callout>
+Alerts tell you *that* something changed, so you can act before it hurts sales. DataHawk offers two ready-made alert systems, plus Agentic alerts that you build yourself for anything they don't cover. Each answers a different question, and you can use all three at once.
 
-## What you can monitor
+- **Daily alerts** watch any product you track, yours or a competitor's, and send one summary email a day. They're part of the AI modules included in every package.
+- **Real-time alerts** rely on Amazon's own notifications for each [Amazon Seller Central account connected to DataHawk](/help-center/data-setup/seller-account). Today they email you within about 15 to 20 minutes when one of your offers loses the Buy Box, and more alert types are on the way. They're a separate add-on.
+- **Agentic alerts** let you pick any metric, such as stock cover, ACoS, or a sales drop. An AI assistant or automation tool checks your data through DataHawk MCP on your schedule and messages you on Slack or email.
 
-Alerts cover three areas:
+## Compare Daily and Real-time alerts
 
-- **Listing details**: Title, description, bullets, A+ content, images, videos
-- **Reviews and ratings**: Rating, number of ratings, % critical, % positive
-- **<Term>Buy Box</Term> and pricing**: Buy Box price, <Term>BSR</Term>, number of sellers, Buy Box owner, listing availability
+| | Daily alerts | Real-time alerts |
+|---|---|---|
+| **Availability** | Included in every package | Separate add-on, in beta |
+| **What it watches** | Products you track: listing content, reviews, price, Buy Box, <Term>BSR</Term>, stock | Changes Amazon reports on your connected Seller Central accounts. Today: Buy Box losses and suppressions, with more types coming |
+| **Whose products** | Yours and competitors' | Yours only |
+| **Marketplaces** | Amazon and Walmart | All Amazon marketplaces, for every connected Seller Central account |
+| **Requires** | Tracked products | An Amazon Seller Central account connected to DataHawk (not Vendor Central) |
+| **Speed** | Once a day, at 12pm CET | About 15 to 20 minutes after a loss |
+| **Setup** | You pick products, triggers, and recipients in the app | Email [cs@datahawk.co](mailto:cs@datahawk.co) with the addresses that should receive them |
+| **Email** | One digest per recipient group per day | One email per 5-minute window with new losses |
+| **Time zone in emails** | CET | UTC |
 
-<Callout type="info">
-  Some properties are Amazon-only. See [Triggers & properties](/help-center/modules/alerts/triggers) for the full Amazon vs. Walmart matrix.
-</Callout>
+## Which one do I need?
 
-## When to use Alerts
-
-Use Alerts when you want to **react quickly to specific changes** on products you care about.
-
-| You want to... | Use Alerts? |
+| You want to... | Use |
 |---|---|
-| Be told when a competitor changes price | Yes |
-| Catch a Buy Box loss before it hits sales | Yes |
-| Spot inventory dropping below a threshold | Yes |
-| Understand *why* something changed | Use <Term>[Sherlock](/help-center/modules/sherlock)</Term> instead |
+| Know when a competitor changes price, title, or images | Daily alerts |
+| Track rating drops or new critical reviews | Daily alerts |
+| Get a daily recap of what changed across your catalog | Daily alerts |
+| Monitor Walmart products | Daily alerts |
+| React within minutes when your Seller Central offer loses the Buy Box | Real-time alerts |
+| Know whether price is the reason you lost, and by how much | Real-time alerts |
+| Get alerted on stock cover, ACoS, sales drops, or any other metric | Agentic alerts |
+| Receive alerts in Slack | Agentic alerts |
 
-Alerts are reactive: it tells you *that* something changed.
+<Callout type="info">
+  Both systems can report a Buy Box loss. The daily **Losing the Buy Box** trigger works on any tracked product and tells you the next day. Real-time alerts only cover offers from your connected Seller Central accounts, but tell you within minutes and suggest a next step.
+</Callout>
 
-## Key concepts
+To understand *why* something changed, use [Sherlock](/help-center/modules/sherlock).
 
-**Property**: A specific data point you can monitor (e.g. Buy Box price, <Term>BSR</Term>, title).
-
-**Trigger**: A rule that fires when a property changes a certain way. You can use:
-- *Preset triggers*: DataHawk's most-used templates (e.g. "losing the Buy Box")
-- *Custom triggers*: Your own rules built using operators like "decreases by more than 10%"
-
-**Event**: What happens when a trigger fires. Each event becomes part of the daily email.
-
-**Alert**: A saved trigger (or set of triggers) attached to specific products and recipients.
-
-**Recipient group**: A list of email addresses that receive a particular alert. See [Recipient groups & email setup](/help-center/modules/alerts/recipient-groups).
-
-## How alerts get delivered
-
-DataHawk checks your conditions **once a day** and sends **a single daily email per recipient group**, bundling everything that fired in the last 24 hours.
-
-- Delivery is by email
-- Alerts data is retained for the **last 3 months**
-- Email is sent everyday at 12pm CET
-
-You can also monitor competitors' products; just track them first.
-
----
-
-## What's next
+## Get started
 
 <div className="card-grid">
-  <Card title="Create your first alert" href="/help-center/modules/alerts/create" description="5-minute walkthrough to set up your first alert." />
-  <Card title="Triggers & properties" href="/help-center/modules/alerts/triggers" description="Full reference of what you can monitor." />
-  <Card title="Custom triggers" href="/help-center/modules/alerts/custom-triggers" description="Build your own rules with operators." />
-  <Card title="Recipient groups" href="/help-center/modules/alerts/recipient-groups" description="Manage who gets which alerts." />
-  <Card title="Manage alerts" href="/help-center/modules/alerts/manage-alerts" description="Edit, pause, or delete existing alerts." />
-  <Card title="FAQ & troubleshooting" href="/help-center/modules/alerts/faq-troubleshooting" description="Common questions and fixes." />
+  <Card title="Daily alerts" href="/help-center/modules/alerts/daily-alerts" description="Monitor any tracked product and get one email a day." />
+  <Card title="Real-time alerts" href="/help-center/modules/alerts/real-time-alerts" description="Know within minutes when Amazon reports a change, starting with Buy Box losses." />
+  <Card title="Agentic alerts" href="/help-center/modules/alerts/agentic-alerts" description="Alert on any metric, in Slack or email, on your schedule." />
 </div>

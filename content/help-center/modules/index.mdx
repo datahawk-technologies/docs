@@ -13,21 +13,23 @@ DataHawk modules sit on top of your connected data and help you act on it. Each 
 
 | Module | What it does | Best for |
 |---|---|---|
-| **Alerts** | Notifies you when something changes on your tracked products | Monitoring and reacting quickly |
+| **Alerts** | Notifies you when something changes: daily on any tracked product, within minutes when you lose the Buy Box (add-on), or on any metric you choose with Agentic alerts | Monitoring and reacting quickly |
 | **AI Copywriter** | Generates and optimizes Amazon listing content using AI | Writing and improving product listings |
 | **Sherlock** | Diagnoses *why* your performance changed and guides you to root causes | Understanding what happened and what to do |
 | **<Term>MCP</Term>** | Connects DataHawk to your favorite AI assistant (Claude, ChatGPT, n8n, and more) | Asking questions and automating workflows in the tools you already use |
 
 ## Alerts: Stay on top of changes
 
-Alerts monitors your tracked products around the clock and sends you a notification when a condition you care about is met.
+Alerts tell you when something changes on Amazon or Walmart, so you can react fast. DataHawk offers three ways to get alerts:
 
-You define the rules: for example, "notify me when the <Term>Buy Box</Term> price of <Term>ASIN</Term> X drops below £15" or "alert me when my Best Seller Rank drops by more than 20%". DataHawk checks the conditions daily and delivers alerts to your inbox or dashboard.
+- **Daily alerts** (included): you define the rules, for example "notify me when the <Term>Buy Box</Term> price of <Term>ASIN</Term> X drops below £15". DataHawk checks once a day and emails a summary. Works on your products and competitors'.
+- **Real-time alerts** (add-on): built on Amazon's notifications for your Seller Central accounts connected to DataHawk. Today they email you about 15 to 20 minutes after you lose the Buy Box, with a suggested next step. More alert types will follow.
+- **Agentic alerts** (with DataHawk MCP): pick any metric, such as stock cover or ACoS. An AI assistant or automation tool checks your data on your schedule and messages you on Slack or email.
 
 **Use Alerts when you want to:**
 
 - Know when a competitor changes their price
-- Catch a <Term>Buy Box</Term> loss before it impacts your sales
+- Catch a Buy Box loss before it impacts your sales
 - Monitor review count or rating changes on key ASINs
 - Get notified when inventory drops below a threshold
 
@@ -50,7 +52,7 @@ The AI Copywriter helps you create and optimize Amazon product listings, titles,
 
 ## Sherlock: Diagnose performance changes
 
-Sherlock is DataHawk's AI-powered diagnostic engine. When your sales, rankings, or revenue change, Sherlock helps you understand *why* by breaking down contributing factors and guiding you to the likely root cause.
+Sherlock is DataHawk's AI-powered diagnostic engine, currently in beta. When your sales, rankings, or revenue change, Sherlock helps you understand *why* by breaking down contributing factors and guiding you to the likely root cause.
 
 You can interact with Sherlock through its standard interface or by talking to the Sherlock Agent directly in natural language. You can also log business events, such as promotions, price changes, or listing edits, so Sherlock can factor them into its analysis.
 
@@ -84,7 +86,7 @@ You do not need to use every module. Start with the module that matches the prob
 
 ### Scenario 1: A key ASIN loses momentum
 
-1. **Alerts** notifies you that the <Term>Buy Box</Term> was lost two days ago.
+1. **Alerts** notifies you that the <Term>Buy Box</Term> was lost: within minutes with Real-time alerts, or the next day with Daily alerts.
 2. **Sherlock** diagnoses the likely cause, such as a competitor undercutting your price.
 3. **AI Copywriter** helps refresh the listing while you address pricing or fulfillment.
 4. **MCP** lets you ask your AI assistant to draft a team update using the latest DataHawk numbers.
