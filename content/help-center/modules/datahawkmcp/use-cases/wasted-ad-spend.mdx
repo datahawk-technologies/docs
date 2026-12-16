@@ -1,0 +1,213 @@
+---
+title: "Stop wasting ad budget"
+description: Spot the Amazon products that get traffic or ad spend but no sales, and stock that stopped moving, from one prompt in Claude or ChatGPT.
+---
+
+Ad budgets leak on products that get clicks but never convert. Stock sits in warehouses while nobody notices sales stopped. These problems hide in reports, because a product with no sales often doesn't show up at all. With DataHawk MCP (beta), your AI assistant lists them for you, ranked by money at stake.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Change the marketplace and thresholds to fit your business.
+
+```text
+Using DataHawk, find the products that aren't selling when they should,
+on Amazon US, for the last 30 days. Count products with no sales as zero.
+
+1. Ad spend, no sales: products with more than $50 of ad spend
+   and zero ad sales, with the campaigns spending the most.
+2. Traffic, no sales: products with more than 50 sessions
+   and zero orders, with their Buy Box % and price.
+3. Stock, no sales: products with stock on hand and zero orders.
+4. Stopped selling: products that sold in the previous 30 days
+   but not in the last 30.
+5. The top 5 fixes, ranked by money at stake.
+
+Show product titles next to ASINs. Use tables.
+```
+
+## What you get
+
+A short action list instead of a long report. Here's an example, with made-up numbers:
+
+> **Ad spend, no sales**
+>
+> | Product | Ad spend | Clicks | Ad sales |
+> |---|---|---|---|
+> | Travel Mug 350 ml, red | $412 | 318 | $0 |
+> | Travel Mug 500 ml, grey | $96 | 71 | $0 |
+>
+> **Top fix:** pause the red 350 ml mug's campaign. It spent $412 with no sale, and it lost the Buy Box 60% of the time.
+
+## Why DataHawk can answer this
+
+DataHawk lines up your ad data from Amazon's Advertising API with your sales and stock from Seller Central, by product and day. Your AI can then spot products that spend without selling, which neither Amazon console shows on its own.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Connect your Amazon accounts
+
+Connect your [Seller Central](/help-center/data-setup/seller-account) and [Advertising](/help-center/data-setup/ads-account) accounts in DataHawk. You need both, so DataHawk can match ad spend with sales. The first sync takes about 24 hours. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Tune the thresholds:** $50 of ad spend is noise for a big catalog. Try $500 if you spend more than $50K a month on ads.
+- **Ads only:** keep section 1 and ask for the keywords spending the most in each campaign.
+- **Check it every month:** see [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports).
+
+## What to do next
+
+- **Ads with no sales:** pause them or lower the bids.
+- **High ACoS, but some sales:** lower bids before you pause anything.
+- **Stock with no sales:** run a promotion, or remove the stock before storage fees grow.
+
+## Full template
+
+Want more detail? These longer templates go further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Zero-Sales Watchlist'>
+Spot products that cost you money or attention but don't sell: traffic without orders, ad spend without sales, and stock that stopped moving. Run it monthly, or weekly for large catalogs.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[LOOKBACK_PERIOD]`: *e.g., "last 30 days"*
+- `[MIN_SESSIONS]`: Sessions a product needs before zero sales counts as a signal. *Start at 50*
+- `[MIN_AD_SPEND]`: Ad spend a product needs before zero ad sales counts as a signal. *Tune to your scale: $50 for ~$50K/week sellers, $500 for ~$5M/week sellers*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Traffic, no sales**: products with sessions above your threshold and zero orders, with Buy Box % and price as clues
+- **Ad spend, no sales**: products spending above your threshold with zero ad sales, and the campaigns behind them
+- **Stock, no sales**: products with stock on hand but no orders in the period
+- **Stopped selling**: products that sold in the previous period but not in this one
+- **Action plan**: top 5 fixes, ranked by money at stake
+
+**The prompt**
+```
+Act as my e-commerce analyst. Find the products that aren't selling when they should be, using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [LOOKBACK_PERIOD].
+
+Count products with no sales as zero, not as missing data. Cite the DataHawk numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. TRAFFIC, NO SALES
+   - Products with more than [MIN_SESSIONS] sessions and zero units ordered
+   - For each: sessions, Buy Box %, current price
+
+2. AD SPEND, NO SALES
+   - Products with more than $[MIN_AD_SPEND] ad spend and zero ad sales
+   - For each: spend, clicks, and the campaigns spending the most
+
+3. STOCK, NO SALES
+   - Products with FBA or FBM stock on hand and zero units ordered
+   - For each: units on hand and average daily stock over the period
+
+4. STOPPED SELLING
+   - Products that sold in the previous period of the same length but sold nothing in this one
+   - For each: units and revenue in the previous period
+
+5. ACTION PLAN
+   - Top 5 fixes, ranked by money at stake (ad spend wasted, or sales lost vs. the previous period)
+   - For each: what to check first (listing, price, Buy Box, stock, or ads)
+
+Format as a clean report. Use tables where helpful. Always show ASIN + product title side by side.
+```
+
+</Accordion>
+
+<Accordion title='Full template: ACOS Deep-dive'>
+Find out why your ACOS moved and which campaigns and keywords drive it. Run it when ACOS jumps, or monthly as a check-up.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[ANALYSIS_PERIOD]`: *e.g., "last 28 days"*
+- `[ACOS_DRILL_THRESHOLD]`: Campaigns above this ACOS get flagged for review. *Start at 35 (%)*
+- `[TOP_N_CAMPAIGNS]`: How many campaigns to drill into. *Start at 10*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Overall ACOS trend**: a small table of weekly ACOS plus a one-line attribution (driven by spend, sales, or both)
+- **ACOS by ad type**: a table comparing Sponsored Products, Brands, and Display
+- **Campaign-level drill**: a table of the top N campaigns with current ACOS, week-over-week change, and any flags
+- **Keyword investigation**: smaller tables for the 3 worst campaigns, listing top-spending keywords
+- **Recommended actions**: a bulleted list of specific campaigns and keywords to pause, reduce, or investigate
+
+**The prompt**
+```
+Act as my senior PPC analyst. Do an ACOS deep-dive on my Amazon advertising using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [ANALYSIS_PERIOD].
+
+Cite the DataHawk numbers and briefly explain your reasoning. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. OVERALL ACOS TREND
+   - Weekly ACOS for the analysis period, compared to the equivalent prior period
+   - Was the change driven primarily by spend, sales, or both?
+
+2. ACOS BY AD TYPE
+   - Split ACOS by Sponsored Products, Sponsored Brands, and Sponsored Display
+   - Which ad type moved the most?
+
+3. CAMPAIGN-LEVEL DRILL
+   - Top [TOP_N_CAMPAIGNS] campaigns by spend
+   - For each: ACOS, week-over-week change, units attributed
+   - Flag any campaign with ACOS above [ACOS_DRILL_THRESHOLD]% that grew spend week-over-week
+
+4. KEYWORD INVESTIGATION (for the 3 worst campaigns from step 3)
+   - Top spending keywords and their ACOS
+   - Any keyword with CPC up more than 20% but conversion rate down?
+
+5. RECOMMENDED ACTIONS
+   - What to pause, what to reduce bids on, what to investigate further
+   - Be specific: Name campaigns and keywords
+
+Format as a clean report. Use tables where helpful.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **Ad sales use a 14-day attribution window.** A product with clicks in the last few days may still get credited with sales.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Never lose sales to a stock-out" href="/help-center/modules/datahawkmcp/use-cases/stock-out-risk" description="See which products will run out, and the sales at risk." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

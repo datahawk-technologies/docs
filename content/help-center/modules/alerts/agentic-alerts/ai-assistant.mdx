@@ -3,7 +3,7 @@ title: Build an alert with an AI assistant
 description: Set up a scheduled task in Claude that checks your DataHawk data every day and posts to Slack or email only when something needs attention.
 ---
 
-This is the fastest way to build your own alert: no code, about 15 minutes. You write one prompt that describes the check, test it in a chat, then schedule it. Each day, your AI assistant asks DataHawk the question through [DataHawk MCP](/help-center/modules/datahawkmcp) and sends a message only when something matches.
+This is the fastest way to build your own alert: no code, about 15 minutes. You write one prompt that describes the check, test it in a chat, then schedule it. Each day, your AI assistant asks DataHawk the question through [DataHawk MCP](/help-center/modules/datahawkmcp) (beta) and sends a message only when something matches.
 
 The steps below use Claude, which can run scheduled tasks in the cloud with your connectors. ChatGPT works too, with limits covered in [Schedule it](#3-schedule-it).
 
@@ -250,7 +250,7 @@ Use DataHawk to check the health of my connected accounts.
     Open the task's past runs. If the run says nothing matched, the alert worked and stayed quiet. If it failed, check that the DataHawk and Slack or Gmail connectors are still connected, then run the task again.
   </Accordion>
   <Accordion title="The numbers don't match my dashboard">
-    Check the date and marketplace the run used. Most differences come from comparing different dates, or from currency and attribution defaults. See [Defaults and limits](/help-center/modules/datahawkmcp/going-further#defaults-and-limits).
+    Check the date and marketplace the run used. Most differences come from comparing different dates, or from currency and attribution defaults. See [Defaults and limits](/help-center/modules/datahawkmcp/write-prompts#defaults-and-limits).
   </Accordion>
   <Accordion title="I get the alert every day">
     Your threshold is too loose. Raise it, add a minimum (units, spend, or sessions), or lower the number of lines.
@@ -266,5 +266,5 @@ Use DataHawk to check the health of my connected accounts.
 
 <div className="card-grid">
   <Card title="Agentic alerts" href="/help-center/modules/alerts/agentic-alerts" description="The five rules for reliable alerts, and other ways to build them." />
-  <Card title="What data DataHawk MCP can access" href="/help-center/modules/datahawkmcp/available-data" description="Every dataset you can build an alert on." />
+  <Card title="What data you can use" href="/help-center/modules/datahawkmcp/available-data" description="Every dataset you can build an alert on." />
 </div>

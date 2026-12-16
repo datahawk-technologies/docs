@@ -1,9 +1,9 @@
 ---
-title: What data DataHawk MCP can access
+title: What data you can use
 description: Every dataset your AI assistant can query through DataHawk MCP, what each contains, and how you can break it down.
 ---
 
-DataHawk MCP doesn't give your AI raw tables. It gives it **datasets**: curated views where every metric is already defined, so the AI picks the right one instead of guessing. This page lists them, grouped by business area. Use it to check whether a question, a report, or [an alert you want to build](/help-center/modules/alerts/agentic-alerts) is possible before you start.
+DataHawk MCP (beta) doesn't give your AI raw tables. It gives it **datasets**: curated views where every metric is already defined, so the AI picks the right one instead of guessing. This page lists them, grouped by business area. Use it to check whether a question, a report, or [an alert you want to build](/help-center/modules/alerts/agentic-alerts) is possible before you start.
 
 <Callout type="info">
   **Check your own workspace.** Your AI only sees data from the accounts you've connected. To get the live list for your workspace, ask your AI:
@@ -46,8 +46,8 @@ Data shows up after the first sync, about 24 hours later.
 |---|---|---|---|
 | Product catalog by day | Price, list price, rating, number of ratings, number of sellers, BSR, out-of-stock and offline flags, Buy Box status and winner, A+ content, estimated units and sales | Day, ASIN, marketplace, brand, category | Tracked products |
 | Latest product snapshot | Current title, brand, image, price, rating, and number of ratings | ASIN, marketplace | Tracked products (Amazon or Walmart) |
-| Featured offer | Price of the offer that holds the Buy Box, its fulfillment type, the winning seller's feedback, and offer counts (FBA, FBM, new, used) | Day, ASIN, marketplace | Tracked products, or a Seller Central account for your own products |
-| All offers | Every seller's price and fulfillment type, and whether that offer won the Buy Box | Day, ASIN, seller | Tracked products, or a Seller Central account for your own products |
+| Featured offer | Price of the offer that holds the Buy Box, its fulfillment type, the winning seller's feedback, and offer counts (FBA, FBM, new, used) | Day, ASIN, marketplace | Tracked products |
+| All offers | Every seller's price and fulfillment type, and whether that offer won the Buy Box | Day, ASIN, seller | Tracked products |
 | Sales estimates | Estimated daily units and revenue for any tracked ASIN and its parent family (variations aren't double counted), with a confidence level | Day, ASIN, parent ASIN, brand | Tracked products |
 | Category best sellers | Rank in the top 100 of a tracked category, with price, rating, and estimated sales | Day, category, ASIN | Tracked categories |
 | Keyword rankings | Organic and sponsored rank and search results page for each tracked keyword, and how many distinct products rank across keywords and dates | Day, keyword, ASIN, marketplace | Tracked keywords (Amazon or Walmart) |
@@ -91,9 +91,59 @@ Your AI doesn't have to do this math itself. DataHawk MCP calculates it, so resu
 | Average sales per selling product | Total sales divided by the number of products that sold |
 | Products with no activity | Products with traffic, ad spend, or stock but no sales count as zero, not as missing data |
 
+## Find your Amazon report
+
+You may know your data by report name: All Orders, the Business Report, Search Query Performance. MCP combines several Amazon reports into each dataset, so here's where each report you know ended up. You can also name the report in your prompt:
+
+> *"Give me the equivalent of my Amazon Business Report, by child ASIN, US marketplace, last 7 days. Tell me which columns you couldn't fill."*
+
+Asking which columns it couldn't fill stops your AI from swapping in a look-alike metric.
+
+<Callout type="info">
+  **How to read the tables.** **Yes** means everything you need is there. **Partly** means some columns are missing, and the table says which. **Not yet** means DataHawk collects the report but MCP can't reach it yet: query it from your <Term>Snowflake</Term> or <Term>BigQuery</Term> data instead (see [where each report lives](#for-analysts-where-each-report-lives)).
+</Callout>
+
+### Seller Central reports
+
+| Amazon report | In DataHawk MCP? | Ask your AI for |
+|---|---|---|
+| All Orders | Yes. Every order line, with taxes, shipping and gift wrap charges, promotions, and ship-to location. | *"Order lines for last week, US marketplace, with order status, SKU, and item tax"* |
+| Business Report (Detail Page Sales and Traffic by child item) | Partly. Sessions, page views, <Term>Buy Box</Term> %, browser vs. mobile app, and B2B traffic are there. Unit Session Percentage isn't a field yet. | *"Sessions, page views, Buy Box %, and units ordered by child ASIN, last 7 days"* |
+| Manage FBA Inventory | Yes, by <Term>SKU</Term>, seller account, and region. | *"FBA fulfillable, reserved, and inbound units by SKU"* |
+| All Listings (<Term>FBM</Term> stock) | Partly. FBM stock per <Term>ASIN</Term> and marketplace, but not per SKU or seller account. | *"FBM stock by ASIN, US marketplace"* |
+| Restock Inventory | Not yet. | Use Snowflake or BigQuery |
+| FBA Customer Returns | Yes. | *"FBA returns last 30 days with reason and condition"* |
+| Returns (seller-fulfilled orders) | Not yet. | Use Snowflake or BigQuery |
+| Brand Analytics: Search Query Performance | Partly. Search impressions, clicks, cart adds, and purchases per product. There's no row per search query, and no Brand view. | *"Search impressions, clicks, and purchases by ASIN, last month"* |
+
+### Advertising console reports
+
+| Amazon report | In DataHawk MCP? | Ask your AI for |
+|---|---|---|
+| Sponsored Products, Brands, and Display: campaigns | Yes. | *"Spend, ad sales, and ACoS by campaign, last 30 days"* |
+| Sponsored Products, Brands, and Display: targeting and keywords | Yes, down to ad group, keyword, and match type. | *"ACoS by keyword and match type for my top 5 campaigns"* |
+| Advertised product | Yes, with ad sales split between the advertised SKU and other SKUs. | *"Ad sales by advertised ASIN, same SKU vs. other SKUs"* |
+| <Term>DSP</Term> reports | Yes, down to order, line item, and creative. | *"DSP cost and new-to-brand sales by line item"* |
+| Brand store insights | Yes. | *"Brand store visits and sales by store, last 30 days"* |
+
+### Vendor Central reports
+
+| Amazon report | In DataHawk MCP? | Ask your AI for |
+|---|---|---|
+| Retail Analytics: Sales | Yes, in the manufacturing and sourcing views. | *"Shipped revenue and units by ASIN, sourcing view"* |
+| Retail Analytics: Inventory | Yes. | *"Sellable on-hand units and open purchase orders by ASIN"* |
+| Retail Analytics: Traffic | Yes (glance views). | *"Glance views by ASIN, last 4 weeks"* |
+| Net PPM | Yes. | *"Net pure product margin by ASIN, last month"* |
+
+### Why your number might not match Seller Central
+
+- **Unit Session Percentage isn't session share.** DataHawk's traffic data includes *session share*: a product's share of your total sessions. It's a different metric. If you ask for Unit Session Percentage, check that your AI didn't return session share.
+- **Different defaults.** MCP uses the last 90 days, every connected marketplace, and local currency unless you say otherwise. See [Defaults and limits](/help-center/modules/datahawkmcp/write-prompts#defaults-and-limits).
+- **Ad attribution.** Ad sales use Amazon's 14-day attribution window. Match the window when you compare with the Advertising console.
+
 ## Good to know
 
-- **History:** about 14 months, rolling. Year-over-year comparisons only work when last year's period falls inside that window. For older data, use [Snowflake](/help-center/connect-tools/snowflake) or [BigQuery](/help-center/connect-tools/bigquery).
+- **History:** about 14 months, rolling. Year-over-year comparisons only work when last year's period falls inside that window. A few details keep only the last 90 days: the full search results for a keyword (every product, not just yours) and some product details, like the number of ratings. If a longer question fails, shorten the date range. For older data, use [Snowflake](/help-center/connect-tools/snowflake) or [BigQuery](/help-center/connect-tools/bigquery).
 - **Freshness:** data refreshes once a day, at 9 AM PST.
 - **Walmart:** advertising, keyword rankings, and the latest product snapshot are available. Sales, traffic, and inventory aren't yet. See [Walmart coverage](/help-center/modules/datahawkmcp#walmart-coverage).
 - **Read-only:** your AI can read this data but can't change anything in your accounts.
@@ -102,10 +152,24 @@ This list was last checked against DataHawk MCP in December 2026. New datasets a
 
 ---
 
+## For analysts: where each report lives
+
+Each report below is in your DataHawk data warehouse, including the ones MCP can't reach yet.
+
+| Amazon report | Table | Reference |
+|---|---|---|
+| All Orders | `FINANCE_ORDERS` | [Amazon seller profit data](/help-center/data-reference/amz-seller-profit-data) |
+| FBA Customer Returns | `FBA_CUSTOMER_RETURNS_SRC` | [Amazon returns data](/help-center/data-reference/amz-returns-data) |
+| Returns (seller-fulfilled orders) | `RETURNS_DATA_SRC` | [Amazon returns data](/help-center/data-reference/amz-returns-data) |
+| All Listings | `SELLER_INVENTORY_ALL_LISTINGS` | [FBM seller inventory](/help-center/data-reference/fbm-seller-inventory-all-listings) |
+| Restock Inventory | `RAW_INVENTORY_RESTOCK_RECOMMENDATIONS` | [Amazon inventory data](/help-center/data-reference/amz-inventory-data) |
+| Search Query Performance | `ba_search_query_performance_weekly`, `ba_search_query_performance_monthly` | [Amazon Brand Analytics data](/help-center/data-reference/amz-brand-analytics-data) |
+
+Can't find a report here? Email [support@datahawk.co](mailto:support@datahawk.co) with its name. Requests decide which reports come to MCP next.
+
 ## What's next
 
 <div className="card-grid">
-  <Card title="Write better prompts" href="/help-center/modules/datahawkmcp/write-prompts" description="Get precise answers from these datasets." />
+  <Card title="Get better answers" href="/help-center/modules/datahawkmcp/write-prompts" description="Get precise answers from these datasets." />
   <Card title="Agentic alerts" href="/help-center/modules/alerts/agentic-alerts" description="Turn any of these datasets into a daily alert." />
-  <Card title="Find your Amazon report" href="/help-center/modules/datahawkmcp/amazon-reports" description="See where the Amazon reports you know ended up." />
 </div>

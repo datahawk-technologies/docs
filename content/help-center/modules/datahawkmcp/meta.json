@@ -2,13 +2,11 @@
   "title": "DataHawk MCP",
   "pages": [
     "[Introduction](/help-center/modules/datahawkmcp)",
+    "[Use cases](/help-center/modules/datahawkmcp/use-cases)",
     "setup",
     "write-prompts",
-    "ready-prompts",
     "scheduled-reports",
     "available-data",
-    "amazon-reports",
-    "going-further",
     "faq-troubleshooting"
   ]
 }

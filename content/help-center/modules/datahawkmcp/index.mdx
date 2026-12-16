@@ -1,9 +1,9 @@
 ---
 title: Introduction
-description: Connect Claude, ChatGPT, n8n, Make, or any AI assistant directly to your Amazon and Walmart data using the Model Context Protocol.
+description: Connect Claude, ChatGPT, or another AI assistant to your Amazon and Walmart data with DataHawk MCP, and get answers in plain English.
 ---
 
-DataHawk MCP (Model Context Protocol) lets your AI assistant talk directly to your Amazon and Walmart data. It works with Claude, ChatGPT, n8n, Make, Lovable, Replit, or your own agent. Ask a question in plain English and get an answer based on the real data in your DataHawk <Term>workspace</Term>. No SQL, no waiting.
+DataHawk MCP (beta) connects your AI assistant to your DataHawk data. Ask a question in plain English and get an answer built from the real numbers in your <Term>workspace</Term>: no exports, no SQL, no waiting for a report. It works with Claude, ChatGPT, Codex, n8n, Make, and any other tool that supports MCP.
 
 <img
   src="/images/help-center/modules/datahawkmcp/datahawkmcp-1.gif"
@@ -13,150 +13,49 @@ DataHawk MCP (Model Context Protocol) lets your AI assistant talk directly to yo
   className="rounded-lg border"
 />
 
-## What is an MCP?
+## What you can do
 
-MCP stands for **Model Context Protocol**: An open standard for connecting AI assistants to external data sources and tools. Think of it as USB-C for AI: one server, every AI client.
+- **Get any number in seconds.** *"Top 10 ASINs by revenue last month vs. the month before?"* No more exports and pivot tables.
+- **Build reports and dashboards.** A weekly business review, a client report, or an interactive dashboard, from one prompt.
+- **Find out why.** Ask *"Where did I lose revenue last month?"* and your AI checks sales, ads, traffic, and stock to [explain it](/help-center/modules/datahawkmcp/use-cases/revenue-loss).
+- **Know what to do next.** Your AI turns the numbers into actions: which bids to cut, what to restock, where to adjust prices. It suggests; you decide.
+- **Automate the routine.** Get a report every Monday, or a message only when something goes wrong.
 
-For a deeper primer, see [Anthropic's MCP introduction](https://modelcontextprotocol.io).
+Not sure where to start? Pick a [use case](/help-center/modules/datahawkmcp/use-cases): each one gives you a prompt that works.
 
-DataHawk runs an MCP server that exposes your Amazon and Walmart data to any MCP-compatible AI. The AI discovers what's available automatically, picks the right tool for the question, and returns a real answer grounded in your workspace.
+## What it covers
 
-## Why it matters for Amazon sellers and agencies
+DataHawk MCP reads your sales and revenue, advertising (including <Term>DSP</Term> and brand stores), products and offers, market and category data, traffic, keyword rankings, inventory, returns, finance, and Vendor data, on every Amazon marketplace. It goes back about 14 months, and data refreshes once a day, at 9 AM PST.
 
-Amazon data lives across <Term>SP-API</Term>, the Ads API, vendor reports, brand analytics, <Term>DSP</Term> exports, and a dozen other surfaces. Getting a clean answer to a simple question, *which products drove growth last month?*, normally means stitching reports together, reconciling currencies, and chasing <Term>marketplace</Term>-specific quirks.
-
-DataHawk already does that stitching. MCP lets you talk to the result in natural language, from whatever AI tool you already use.
-
-Instead of spending weeks building SP-API and Ads API integrations yourself, you plug into DataHawk and get everything, sales, ads, inventory, catalog, SEO, traffic, DSP, finance, vendor, ready to query.
-
-## Before you start
-
-You'll need two things:
-
-- **A DataHawk workspace** with at least one source connected: Amazon (Seller, Vendor, Advertising, or public data) or Walmart (Marketplace, Connect).
-- **An AI client that supports MCP**: Claude, ChatGPT, Replit, Lovable, n8n, Make, or your own agent.
-
-<Callout type="info">
-  **Free Claude and ChatGPT tiers work fine.** You may hit message limits faster on free plans; paid tiers (Claude Pro, ChatGPT Plus, etc.) give you more <Term>capacity</Term> for back-and-forth conversations.
-</Callout>
-
-DataHawk MCP is currently in **beta**. Not sure your plan includes it? Ask your Account Manager or email [support@datahawk.co](mailto:support@datahawk.co).
-
-## What you can do with DataHawk MCP
-
-### Ask questions in plain English
-
-No more writing queries or navigating dashboards. Here's a sample of what your AI can handle:
-
-- **Simple lookups**: *"What was my total revenue yesterday in the US marketplace?"*
-- **Rankings**: *"Top 10 ASINs by revenue last 30 days, US marketplace."*
-- **Comparisons**: *"Compare my US and UK marketplaces for Q1 2026, revenue, units, <Term>ACOS</Term>, conversion."*
-- **Trends**: *"Weekly revenue for the last 12 weeks in the US, as a trend."*
-- **Flags and alerts**: *"Any <Term>ASIN</Term> currently out of stock that did > \$10,000 revenue last 30 days?"*
-- **Diagnostic**: *"Why did my revenue drop last week?"*
-- **Missing activity**: *"Which products got traffic last 30 days but no sales?"*
-- **Multi-step analysis**: *"Find my worst-performing campaigns last 30 days, then show me which specific keywords inside them are pulling ACOS up."*
-- **Catalog and competitive**: *"Which of my ASINs have the <Term>buy box</Term> enabled but I'm not winning it?"*
-- **Vendor-specific**: *"Show me aged 90+ days sellable inventory by brand."*
-- **Finance**: *"Top 10 fee categories by amount in USD last quarter."*
-
-<Callout type="info">
-  **These are examples, not finished prompts.** They show what kinds of questions DataHawk MCP can handle. For polished templates, see [Ready-to-use prompts](/help-center/modules/datahawkmcp/ready-prompts). To learn how to write your own effective prompts, see the [Prompting guide](/help-center/modules/datahawkmcp/write-prompts).
-</Callout>
-
-### Investigate anomalies, not just pull metrics
-
-DataHawk MCP includes a dedicated investigation flow for diagnostic questions like *why did revenue drop last week?* or *what's driving the ACOS spike on Brand X?*
-
-The server characterizes the anomaly, ranks hypotheses, and walks your AI through evidence-gathering across sales, ads, traffic, catalog, and inventory. It moves from summary signals to drill-downs to detailed evidence.
-
-### Automate the boring stuff
-
-MCP isn't just for chat. You can connect it to automation tools like **n8n**, **Make**, **Replit**, or **Lovable** and set up things like:
-
-- A daily Slack message with yesterday's revenue and top movers
-- An email alert when any ASIN runs low on inventory
-- A weekly report auto-delivered to your team every Monday morning
-- A custom internal dashboard your team can check anytime
-
-Even one daily digest in Slack or email saves a lot of dashboard checking. See [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports) for a weekly summary, or [Agentic alerts](/help-center/modules/alerts/agentic-alerts) for messages only when something needs attention.
-
-<Callout type="info">
-  **Building something heavier?** For large-scale work, pulling years of data, joining DataHawk with your own systems, building custom analytics pipelines, your Snowflake or BigQuery data warehouse export is a better fit than MCP (DataHawk's API is for setting up your workspace, like adding tracked products, not for pulling data). On Snowflake, you can also connect your AI straight to your database with Snowflake MCP: see [Use AI with your DataHawk data](/help-center/connect-tools/ai-assistants). Email [support@datahawk.co](mailto:support@datahawk.co) and we'll point you in the right direction.
-</Callout>
-
-### Cover every Amazon marketplace and business model
-
-- **Sellers and vendors**: Dedicated data surfaces for each business model
-- **All Amazon marketplaces**: US, CA, MX, UK, DE, FR, ES, IT, NL, SE, PL, JP, AU and beyond
-- **Every major data domain**: Sales, advertising (SP/<Term>SB</Term>/<Term>SD</Term> + DSP), catalog, inventory, SEO/keyword rankings, traffic, finance, and returns
-- About 14 months of history, on a rolling basis
+For the full list, and what to connect for each dataset, see [What data you can use](/help-center/modules/datahawkmcp/available-data).
 
 ### Walmart coverage
 
-DataHawk MCP covers Walmart advertising (Walmart Connect) and Walmart keyword rankings. Walmart sales, traffic, and inventory aren't available in MCP yet.
+On Walmart, DataHawk MCP covers Walmart Connect advertising, keyword rankings, and the latest product snapshot. Walmart sales, traffic, and inventory aren't available yet: query them from your [Snowflake](/help-center/connect-tools/snowflake) or [BigQuery](/help-center/connect-tools/bigquery) data in the meantime.
 
-| Walmart data | In MCP? |
-|---|---|
-| Walmart Connect advertising: spend, sales, clicks, impressions, ACOS, ROAS at campaign, keyword, and product level | Yes |
-| Organic and sponsored rank for your tracked Walmart keywords | Yes |
-| Latest product snapshot: price, rating, rating count, image | Yes |
-| Sales, traffic, inventory, daily product page history | Not yet |
+## Your data stays yours
 
-**Known gap (as of October 2026):** Walmart sales, traffic, and inventory aren't in MCP yet. Query them from your [Snowflake](/help-center/connect-tools/snowflake) or [BigQuery](/help-center/connect-tools/bigquery) data in the meantime.
+- **Read-only.** Your AI can read your data, but it can't change your listings, budgets, or anything in your accounts.
+- **You choose the AI.** Only the AI tool you connect gets answers, and only when you ask. You can disconnect it any time.
+- **Same access as in DataHawk.** People see through MCP only what their DataHawk role lets them see.
+- **Encrypted and GDPR-aligned.** Data is encrypted in transit. Email [support@datahawk.co](mailto:support@datahawk.co) to exercise your data rights.
 
-<Callout type="info">
-  **Not sure what's covered?** Ask your AI: *"Which DataHawk datasets are available for Walmart?"* Each dataset is labeled Amazon or Walmart, so the AI can tell you before it runs a query.
-</Callout>
+## Good to know
 
-### Keep your data safe
+- **Dashboards are snapshots.** Your AI can [build interactive dashboards](/help-center/modules/datahawkmcp/use-cases/interactive-dashboard), but they show the numbers from when they were built. For dashboards that refresh on their own, use the [Power BI and Looker Studio templates](/help-center/dashboard-templates).
+- **Need more history or every table?** Use your Snowflake or BigQuery data, or [Snowflake MCP](/help-center/connect-tools/ai-assistants).
 
-Your data lives in your DataHawk workspace and stays there. When you connect an AI client through MCP, only the **answers** to your questions flow back to that AI, and only when you ask.
+## How it works
 
-- **You decide which AI sees your data.** MCP only talks to the AI client you've explicitly connected. You can disconnect any time.
-- **Everything's encrypted in transit.**
-- **GDPR-aligned.** DataHawk is operated by Worldeye Technologies Europe and complies with GDPR. Email [support@datahawk.co](mailto:support@datahawk.co) to exercise data rights.
+MCP (Model Context Protocol) is an open standard for connecting AI assistants to outside data. When you ask a question, your AI picks the right DataHawk dataset, checks the query, then loads the numbers from your workspace. That's why answers come from your real data, not from guesses.
 
-## Behind the scenes: what your AI does with your prompt
-
-When you send a prompt, your AI runs a four-step flow against DataHawk:
-
-1. **Plan**: Your question gets routed to the right data view (sales, ads, inventory, etc.) along with required filters.
-2. **Discover**: If the view doesn't already have what's needed, the AI inspects the full catalog of metrics and dimensions.
-3. **Validate**: Field names, filters, and date ranges get checked server-side before anything runs.
-4. **Load**: The query executes against your workspace and returns real numbers.
-
-For diagnostic questions (*"why did X happen?"*), the AI runs a parallel **investigate** flow that ranks hypotheses and gathers evidence across domains.
-
-## What MCP doesn't do (yet)
-
-- **Some Walmart data: Not yet.** Walmart sales, traffic, and inventory aren't in MCP yet. See [Walmart coverage](#walmart-coverage).
-- **Read-only.** MCP can answer questions about your data, but it can't update listings, change ad budgets, or take any action on your Amazon accounts.
-- **Not a dashboard replacement.** For scheduled reports and visual deep-dives, the DataHawk app and Power BI / Looker dashboards remain the right home.
-- **Bounded history.** MCP covers about the last 14 months, on a rolling basis. For older data, use Snowflake or BigQuery.
-
-## Data coverage at a glance
-
-DataHawk MCP covers sales and revenue, advertising (including DSP and brand store), products and offers, market intelligence, traffic, keyword rankings, inventory, returns, finance, Vendor data, and the health of your connected accounts. Most datasets are Amazon only; see [Walmart coverage](#walmart-coverage) for Walmart.
-
-For every dataset, what it contains, and how you can break it down, see [What data DataHawk MCP can access](/help-center/modules/datahawkmcp/available-data).
-
-**How fresh is the data?** DataHawk refreshes once a day, at **9 AM PST**. See [How DataHawk Sources Your Data](/help-center/data-metrics-guides/foundation/how-datahawk-sources-data) for the full source-by-source freshness table.
-
-## What's shipping next
-
-- **More Walmart data**: Adding Walmart sales, traffic, and inventory
-- **Deeper Amazon data coverage**: Expanding vendor, brand analytics, and market intelligence
-- **Native ChatGPT and Claude apps**: Tighter integration with the major AI clients
-
-Have a feature request? Email [support@datahawk.co](mailto:support@datahawk.co).
+---
 
 ## Start here
 
 <div className="card-grid">
-  <Card title="Set up DataHawk MCP" href="/help-center/modules/datahawkmcp/setup" description="Connect Claude, ChatGPT, or any MCP-compatible client in under 2 minutes." />
-  <Card title="Ready-to-use prompts" href="/help-center/modules/datahawkmcp/ready-prompts" description="Full templates for weekly reports, deep-dives, and trackers." />
-  <Card title="How to write effective prompts" href="/help-center/modules/datahawkmcp/write-prompts" description="Get the right answer on the first try." />
-  <Card title="Get reliable answers" href="/help-center/modules/datahawkmcp/going-further" description="Performance, verification, and advanced patterns." />
-  <Card title="FAQ" href="/help-center/modules/datahawkmcp/faq-troubleshooting" description="Troubleshooting and common questions." />
+  <Card title="Use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Pick a business goal and copy the prompt." />
+  <Card title="Set up DataHawk MCP" href="/help-center/modules/datahawkmcp/setup" description="Connect Claude, ChatGPT, or another AI tool in about 2 minutes." />
+  <Card title="Get better answers" href="/help-center/modules/datahawkmcp/write-prompts" description="Word your prompts well and check your numbers." />
+  <Card title="FAQ" href="/help-center/modules/datahawkmcp/faq-troubleshooting" description="Setup issues and common questions." />
 </div>

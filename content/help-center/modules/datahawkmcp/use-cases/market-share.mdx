@@ -1,0 +1,169 @@
+---
+title: "Know where you stand in your category"
+description: Get the size of an Amazon category, the top brands, and your share, month by month, from one prompt in Claude or ChatGPT.
+---
+
+Market share reports usually come from an agency, once a year, as a slide deck that's out of date by the time you read it. Updating it means starting over. With DataHawk MCP (beta), your AI assistant sizes the category and shows where you stand whenever you ask.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Replace the category, marketplace, and brand with yours.
+
+```text
+Using DataHawk, size the "Spray Paint" category on Amazon DE
+for the last 6 months.
+
+1. Estimated monthly sales and units for the whole category.
+2. The top 10 brands by estimated sales, with their share.
+3. How my brand "Acme" ranks, and how its share moved month by month.
+4. The 3 brands gaining the most share.
+5. Three takeaways: where we win, where we lose ground,
+   and what to watch next month.
+
+Use tables, and a chart for the monthly trend.
+```
+
+## What you get
+
+A market overview you can drop into a deck. Here's an example, with made-up numbers:
+
+> | Brand | Est. monthly sales | Share | Trend |
+> |---|---|---|---|
+> | Brand A | €412,000 | 24% | Stable |
+> | Brand B | €298,000 | 17% | +3 pts |
+> | Acme | €121,000 | 7% | +1 pt |
+>
+> **Takeaways:** The category grew 9% in 6 months. Brand B gained the most share, driven by two new 400 ml products. Acme moved from 6th to 5th.
+
+## Why DataHawk can answer this
+
+DataHawk tracks the Best Sellers Rank, price, and product list of every top brand in a category each day, and turns rank into estimated sales. That gives your AI the whole market, competitors included, without access to their accounts.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Track the category
+
+In DataHawk, [track the category](/help-center/data-setup/categories-tracking) on each marketplace you care about. To see your exact position, also [track your products](/help-center/data-setup/products-tracking). Data shows up after the first sync, about 24 hours later. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Compare countries:** "Do the same for Amazon DE, FR, IT, and ES, side by side."
+- **Find where to launch next:** "Which of these categories is growing fastest and is least dominated by the top 3 brands?"
+- **Turn it into slides:** "Make this a 5-slide deck for our leadership meeting."
+
+## What to do next
+
+- **A price band is growing:** check whether your range has a product in it, at the right price.
+- **A competitor is gaining share:** look at their prices and search ranks. See [Price smarter against your competitors](/help-center/modules/datahawkmcp/use-cases/competitor-prices).
+- **Track your progress:** share the report and run it again every month.
+
+## Full template
+
+Want more detail? This longer template goes further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Market Share Snapshot'>
+A category-level share-of-market report showing where your brand sits versus competitors. Designed for category management, brand strategy reviews, or internal "share-of-shelf" reporting.
+
+**Variables to set before running**
+
+- `[CATEGORY]`: Amazon category or browse node, or a set of keywords defining the category
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[PERIOD]`: Analysis window, *e.g., "last 30 days"*
+- `[MY_BRAND]`: Your brand name
+- `[TOP_N_COMPETITORS]`: How many competitors to surface. *Start at 10*
+
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Category overview**: total estimated category sales, number of products, average price, average rating
+- **Top brands by estimated sales**: ranked table including your brand, with share % and ASIN count
+- **Share trend**: how your share moved over the period vs. top 3 competitors
+- **Top products per brand**: top 3 ASINs per top-5 brand by estimated sales
+- **Headline shifts**: brands gaining or losing share noticeably
+- **Strategic takeaways**: where you're winning, where you're losing ground, what to watch
+
+
+**The prompt**
+```
+Act as my category strategist. Give me a market share snapshot for [CATEGORY] using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [PERIOD].
+My brand: [MY_BRAND].
+Surface the top [TOP_N_COMPETITORS] competitors.
+
+Use DataHawk's catalog and sales estimate data. Cite the numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. CATEGORY OVERVIEW
+   - Total estimated category sales for the period
+   - Number of products tracked
+   - Average price, average rating
+
+2. TOP BRANDS BY ESTIMATED SALES
+   - Ranked table: [MY_BRAND] plus the top [TOP_N_COMPETITORS] competitors
+   - Estimated sales, share %, number of ASINs, average rating per brand
+
+3. SHARE TREND
+   - How [MY_BRAND]'s share has moved over the period (start vs. end)
+   - Compare to the top 3 competitors
+
+4. TOP PRODUCTS PER BRAND
+   - For each of the top 5 brands: top 3 ASINs by estimated sales (ASIN + product title side by side)
+
+5. HEADLINE SHIFTS
+   - Brands gaining share noticeably during the period
+   - Brands losing share noticeably
+
+6. STRATEGIC TAKEAWAYS
+   - Where [MY_BRAND] is winning
+   - Where [MY_BRAND] is losing ground
+   - The single most important thing to watch next month
+
+Format as a clean report with tables. Always show ASIN + product title side by side.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **It covers the top 100 products** in each category. That's the core of the market, but the long tail is understated.
+- **Sales are estimates,** based on Amazon's public data. Use them for shares and trends, not exact revenue.
+- **History goes back about 14 months,** so year-over-year works only for recent months.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Win the searches that drive your sales" href="/help-center/modules/datahawkmcp/use-cases/keyword-rank-tracking" description="See where you rank on key searches, and catch drops early." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

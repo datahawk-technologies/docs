@@ -1,0 +1,167 @@
+---
+title: "Find your next product opportunity"
+description: Compare Amazon categories by size, growth, competition, and price gaps to decide what to launch next, from one prompt in Claude or ChatGPT.
+---
+
+Deciding what to launch next is a big bet, and it's often made on gut feeling or an old agency study. You need to know which categories are growing, how crowded they are, and where shoppers aren't well served. With DataHawk MCP (beta), your AI assistant compares categories side by side and ranks the opportunities.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Change the marketplace and period to yours.
+
+```text
+Using DataHawk, compare my tracked categories on Amazon US
+over the last 6 months to find where to launch next.
+
+1. For each category: estimated monthly sales, growth,
+   average price, and average rating.
+2. How crowded each one is: the share held by the top 3 brands.
+3. Gaps: price ranges with strong sales but few products,
+   and best sellers rated below 4 stars.
+4. Rank the categories from best to worst opportunity,
+   and explain why in plain language.
+
+Use tables.
+```
+
+## What you get
+
+A ranked shortlist you can bring to your product meeting. Here's an example, with made-up numbers:
+
+> | Category | Est. monthly sales | 6-month growth | Top 3 brands' share | Avg. rating |
+> |---|---|---|---|---|
+> | Portable blenders | $2.4M | +18% | 31% | 4.1 |
+> | Kitchen scales | $1.9M | +4% | 58% | 4.5 |
+> | Milk frothers | $1.1M | +11% | 44% | 3.9 |
+>
+> **Best opportunity:** portable blenders. The category is growing fast, no brand dominates, and 3 of the top 10 sellers are rated below 4 stars, so a better product can win.
+
+## Why DataHawk can answer this
+
+DataHawk tracks the top products of each category you follow every day: rank, price, brand, and reviews, with estimated sales. Your AI compares categories on the same numbers, so you see where a new product has room.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Track the categories you're considering
+
+In DataHawk, [track the categories](/help-center/data-setup/categories-tracking) you want to compare, on each marketplace. To check search demand too, [track a few keywords](/help-center/data-setup/keywords-tracking) per category. Data shows up after the first sync, about 24 hours later. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Compare countries:** "Which of these categories has the most room in Germany vs. France?"
+- **Size one idea:** "If we reached 5% share in portable blenders, what would that be worth per month?"
+- **Check demand:** "What's the search volume of my tracked keywords in each category?"
+
+## What to do next
+
+- **Shortlist 2 or 3 categories,** then compare their price bands and the reviews of the best sellers.
+- **Track the leading products** for a few weeks to watch their price and rank.
+- **Plan your launch keywords** from the searches the leaders rank for. See [Win the searches that drive your sales](/help-center/modules/datahawkmcp/use-cases/keyword-rank-tracking).
+
+## Full template
+
+Want more detail? This longer template goes further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: New Product Launch Tracker'>
+Track a new product launch against expectations, and catch issues early when you can still course-correct.
+
+**Variables to set before running**
+
+- `[ASIN]`: The ASIN you're tracking
+- `[LAUNCH_DATE]`: *YYYY-MM-DD format, e.g., 2026-03-15*
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[CONVERSION_FLAG]`: Percentage of running average to flag low-conversion days. *Start at 50 (%)*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Daily performance**: a day-by-day table from launch to today, with conversion-flag markers
+- **Traffic quality**: prose summary plus a session-trend table (ad vs. organic split)
+- **Ad performance**: weekly ad metrics since launch, plus the top campaigns driving attributed sales
+- **Keyword rankings**: a list of keywords this ASIN ranks for, with rank progression over the launch period
+- **Rating & reviews**: current state plus review velocity (per week)
+- **Red flags / green flags**: Two bulleted lists: Things working and things to investigate
+
+
+**The prompt**
+```
+Act as my launch manager. Give me a launch tracker for ASIN [ASIN] using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE].
+Launch date: [LAUNCH_DATE].
+
+Cite the DataHawk numbers and briefly explain anything that looks off. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. DAILY PERFORMANCE SINCE LAUNCH
+   - Units ordered, revenue, sessions, and conversion rate, each day
+   - Flag any day where conversion rate was less than [CONVERSION_FLAG]% of the running average
+
+2. TRAFFIC QUALITY
+   - Session trend: growing, flat, or declining?
+   - Buy box percentage over the launch period
+   - Ad sessions vs. organic sessions
+
+3. AD PERFORMANCE
+   - Ad spend, ad sales, ACOS by week since launch
+   - Which campaigns and keywords are driving the bulk of attributed sales?
+
+4. KEYWORD RANKINGS
+   - Which keywords is this ASIN ranking for?
+   - Rank progression over the launch period
+   - Keywords where we appear in sponsored but not organic (opportunity)
+
+5. RATING & REVIEWS
+   - Current rating, review count, review velocity (reviews per week)
+
+6. RED FLAGS / GREEN FLAGS
+   - Anything that looks off compared to a healthy launch pattern
+   - Anything tracking better than expected
+
+Format as a clean report. Use tables where helpful.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **It covers the top 100 products** in each category, so niche products in the long tail are understated.
+- **Sales are estimates** from Amazon's public data. Use them to compare categories, not to forecast exact revenue.
+- **The data shows what sells, not why.** Read the reviews of low-rated best sellers before you design your product.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Know where you stand in your category" href="/help-center/modules/datahawkmcp/use-cases/market-share" description="Size your market and track your share, month by month." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

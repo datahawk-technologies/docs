@@ -1,0 +1,103 @@
+---
+title: "Find out where you lost revenue last month"
+description: See which products lost the most revenue last month, why, and what to fix first, from one prompt in Claude or ChatGPT.
+---
+
+Revenue dropped, and you need to know why before the next meeting. The answer is spread across sales, traffic, ads, stock, and pricing reports, and lining them up product by product takes hours. With DataHawk MCP (beta), your AI assistant does it in one go and tells you what to fix first.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Change "Amazon US" to your marketplace.
+
+```text
+Using DataHawk, compare my Amazon US revenue last month
+with the month before.
+
+1. The 10 products that lost the most revenue, with the loss in $.
+2. For each one, the main reason: fewer sessions, lower conversion,
+   lower Buy Box share, lower ad spend, days out of stock,
+   or a price change.
+3. How much of the total loss each reason explains.
+4. The 3 fixes that would win back the most revenue, in order.
+
+Show product titles next to ASINs. Use tables.
+```
+
+## What you get
+
+Each lost dollar, traced to a cause. Here's an example, with made-up numbers:
+
+> **Revenue: $182,400 in November vs. $201,900 in October (-9.7%)**
+>
+> | Product | Revenue lost | Main reason |
+> |---|---|---|
+> | Coffee Grinder Pro | -$6,800 | Out of stock 9 days |
+> | Pour-Over Kettle | -$4,100 | Ad spend cut by 40% |
+> | Milk Frother | -$2,900 | Conversion fell from 14% to 10% |
+>
+> **Fix first:** restock Coffee Grinder Pro and keep 30 days of cover. It explains 35% of the drop.
+
+## Why DataHawk can answer this
+
+Once you connect your accounts, Amazon shares your sales, traffic, inventory, and ad data with DataHawk through its official APIs. DataHawk lines it all up by product and day, so your AI can test each possible cause for every product, work that usually takes hours of exports and spreadsheets.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Connect your Amazon accounts
+
+Connect your Seller Central and Advertising accounts in DataHawk. The first sync takes about 24 hours, so you can ask your first question the next day. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **One week instead of one month:** replace "last month" with "the last full week (Monday to Sunday) with complete data".
+- **Year over year:** compare with the same month last year, as long as it's within the last 14 months.
+- **Vendor account:** ask for "shipped revenue, sourcing view" and drop the Buy Box reason.
+- **Competitor prices:** if you [track your competitors](/help-center/data-setup/products-tracking), add "and whether a competitor cut their price".
+
+## What to do next
+
+- **Ad spend dropped:** bring back or raise ads on the products where ads explain the loss.
+- **Products went out of stock:** adjust your restocking before the next peak. See [Never lose sales to a stock-out](/help-center/modules/datahawkmcp/use-cases/stock-out-risk).
+- **Conversion or Buy Box share dropped:** check price, reviews, and who holds the Buy Box. See [Protect your Buy Box and your price](/help-center/modules/datahawkmcp/use-cases/buy-box-sellers).
+- **Dig into one product:** ask a follow-up question in the same chat.
+
+## Good to know
+
+- **The "main reason" is your AI's reading of the numbers.** Check the figures in the table before you act on it.
+- **Buy Box share comes from your Seller Central traffic data,** so it needs a connected Seller account.
+- **Run it on the 3rd or later.** Amazon can still update the last days of the month.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Find your next product opportunity" href="/help-center/modules/datahawkmcp/use-cases/product-opportunity" description="Compare categories and see where a new product can win." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

@@ -1,201 +1,111 @@
 ---
-title: How to write effective MCP prompts
-description: How to phrase DataHawk MCP prompts so you get the right answer the first time. Covers anatomy, domain vocabulary, patterns, and iteration tips.
+title: Get better answers
+description: How to word DataHawk MCP prompts, what MCP assumes by default, and how to check a number before you rely on it.
 ---
 
-Your AI assistant is only as good as the question you give it. This guide shows you how to phrase prompts so DataHawk MCP returns the right answer the first time.
-
-<Callout type="info">
-  **New to DataHawk MCP?** Start with [Ready-to-use prompts](/help-center/modules/datahawkmcp/ready-prompts) to get a feel for what's possible, then come back here to learn how to write your own.
-</Callout>
+Your AI assistant is only as good as the question you give it. This page shows how to ask DataHawk MCP (beta) so the first answer is the right one, what it assumes when you don't say, and how to check a number before you share it. New here? Start with a [use case](/help-center/modules/datahawkmcp/use-cases): each one gives you a prompt that already works.
 
 ## The anatomy of a good prompt
 
-Most disappointing answers come from a vague prompt. A solid DataHawk MCP prompt usually names six things:
+A solid prompt names up to six things:
 
-1. **The metric**: What you want to measure (revenue, <Term>ACOS</Term>, units, sessions, on-hand inventory, rating…)
-2. **The dimension**: How to break it down (by <Term>ASIN</Term>, by campaign, by keyword, by <Term>marketplace</Term>, by day…)
-3. **The time range**: Be explicit ("March 2026", "last 30 days", "Q1 2026")
-4. **The platform and marketplace**: "Amazon US", "all European marketplaces", "Walmart", "US + UK", etc.
-5. **The filter**: Narrow the scope ("Sponsored Products only", "vendor brand X", "spend > \$500")
-6. **The output format**: Table, ranked list, trend chart, short summary
+1. **The metric:** what you want to measure (revenue, <Term>ACoS</Term>, units, sessions, stock, rating).
+2. **The breakdown:** by <Term>ASIN</Term>, campaign, keyword, <Term>marketplace</Term>, or day.
+3. **The time range:** "last 30 days", "March 2026". Avoid "recently".
+4. **The marketplace:** "Amazon US", "all European marketplaces", "Walmart".
+5. **The filter:** "Sponsored Products only", "brand X", "spend above $500".
+6. **The format:** table, ranked list, chart, or short summary.
 
 You won't need all six every time, but the more you include, the closer the first answer lands.
 
-**Vague prompt:**
-> *"How are my ads doing?"*
+**Vague:** *"How are my ads doing?"*
 
-**Sharper prompt:**
-> *"Show me <Term>ACOS</Term> by campaign for Sponsored Products in the US marketplace over the last 30 days, as a table ranked by spend, filtered to campaigns with spend above \$500."*
+**Sharp:** *"ACoS by campaign for Sponsored Products on Amazon US, last 30 days, as a table ranked by spend, only campaigns above $500 of spend."*
 
-The sharper version names every element. The AI has nothing to guess.
-
-## Domain vocabulary cheat sheet
-
-DataHawk organizes data into domains. Using the right vocabulary for each domain helps your AI pick the right data view on the first try.
-
-| Domain | Words that work |
-|---|---|
-| Sales | revenue, ordered product sales, units ordered, average selling price (ASP), B2B sales, previous week / month / year, rolling 30-day sales, share of sales, sales rank, order line, item tax, shipping charges, promotion discount |
-| Revenue and refunds | sales principal, net proceeds, refunds, units shipped, accrual, recorded |
-| Advertising | ACOS, <Term>ROAS</Term>, TACoS, ad spend, ad sales, impressions, clicks, CPC, CTR, Sponsored Products / Brands / Display, campaign, ad group, keyword, match type, portfolio, same-SKU sales, other-SKU sales, Walmart Connect |
-| <Term>DSP</Term> | total cost, attributed sales, new-to-brand, detail-page views, eCPM, creative |
-| Catalog | price, rating, review count, <Term>buy box</Term>, A+ content, variation, browse node |
-| Traffic | sessions, page views, buy box %, browser vs. mobile-app split, B2B sessions, parent ASIN |
-| Offers and pricing | featured offer, buy box winner, number of offers, FBA vs FBM offers, landed price |
-| Market intelligence | best seller rank, top 100, estimated sales, estimated units |
-| SEO | organic rank, sponsored rank, search result page, search volume |
-| Search performance | search impressions, clicks, cart adds, purchases, search query volume |
-| Inventory | <Term>FBA</Term> on-hand, reserved, inbound, unsellable, <Term>MFN</Term> fulfillable, opening and closing stock, average daily stock, out-of-stock days, SKU |
-| Returns | returned units, return reason, return status |
-| Finance | profit ledger, fee category, refund, reimbursement |
-| Vendor | manufacturing, sourcing, margin, sell-through, fill rate, lead time, aged inventory, demand forecast |
-| Account health | connected accounts, report health, tracked products, tracked keywords |
-
-If you're not sure what to call something, ask the AI: *"What metrics does DataHawk have for advertising?"* It'll list what's available.
+Not sure what a metric is called? Ask *"What advertising metrics does DataHawk have?"*, or see [What data you can use](/help-center/modules/datahawkmcp/available-data).
 
 ## Prompt patterns that work
 
-### The "explain your work" pattern
+| Pattern | When to use it | Example |
+|---|---|---|
+| **Show your work** | Any analysis you'll share | *"Cite the DataHawk numbers and briefly explain your reasoning."* |
+| **Threshold** | You want a short list, not everything | *"Only campaigns with ACoS above 40% and spend above $500."* |
+| **What's not happening** | Finding problems, not winners | *"ASINs with more than 100 sessions last 30 days but zero orders."* |
+| **Compare periods** | Trends and growth | *"Revenue by ASIN, last 30 days next to the previous 30 days and the same period last year."* |
+| **Report by name** | You know the Amazon report you want | *"The equivalent of my All Orders report for last week. Tell me which columns you couldn't fill."* |
+| **Chained steps** | One answer feeds the next question | *"Find my 10 worst campaigns by ROAS, then the 3 keywords pulling each one down, then which to pause."* |
+| **Take action** | Turning findings into next steps | *"Draft the Slack message for my PPC team about this."* |
+| **Set defaults** | Many questions on the same scope | *"For the rest of this chat, assume Amazon US, last 30 days, and brand Acme."* |
 
-Add this to any analysis prompt to cut down on hallucinations:
+Questions that start with *"why"*, like *"Why did revenue drop last week?"*, trigger a deeper investigation: your AI tests several causes across sales, ads, traffic, and stock, and explains what it found. If it heads the wrong way, redirect it: *"Skip the catalog. Focus on advertising."*
 
-> *"Cite the numbers from DataHawk and briefly explain your reasoning."*
+## Defaults and limits
 
-You'll get answers that show their math, making them easy to verify.
+Most "that number looks wrong" moments come from a default you didn't know about. Here's what MCP does unless you say otherwise:
 
-### The "threshold" pattern
+| Setting | What MCP does | What to say to change it |
+|---|---|---|
+| **Date range** | Uses the last 90 days. Goes back about 14 months at most, so year-over-year comparisons only work for the most recent couple of months. A few details keep only the last 90 days: the full search results for a keyword (every product, not just yours) and some product details, like the number of ratings. | *"last 30 days"*, *"March 2026"* |
+| **Marketplace** | Includes every connected <Term>marketplace</Term>. | *"in the US marketplace"* |
+| **Currency** | Shows amounts in the marketplace's local currency. When results mix marketplaces with different currencies, uses USD. | *"in USD"* or *"in local currency, by marketplace"* |
+| **Data freshness** | Uses data refreshed once a day, at 9 AM PST. A query right at refresh time can catch a partial update. | Wait an hour and ask again. |
+| **Ad attribution** | Uses 14-day attribution (sales up to 14 days after the click) when Amazon and Walmart ads are compared together. | Say *"14-day attribution"* when you compare with another tool. |
+| **Revenue and refunds** | Has two versions. Recorded counts them when Amazon settles them. Accrual counts them on the order date. | *"on a recorded basis"* or *"on an accrual basis"* |
+| **Vendor data** | Has a manufacturing view and a sourcing view. | Name the view your team uses. See [Manufacturing vs sourcing views](/troubleshooting/data-discrepancies/manufacturing-vs-sourcing-views). |
+| **Inventory and returns** | Reports them per seller account and region (North America, Europe, Far East). | Name the account and region. |
+| **Product names** | Can show product names and brands as they were on each day. | *"the name and brand at the time"* |
 
-Tell the AI what counts as a signal so you don't drown in noise:
+## Check your numbers
 
-> *"Flag only campaigns with ACOS > 40% AND spend > \$500 in the last 7 days."*
+Before you share a number that matters, run this quick check:
 
-Without thresholds, you get every campaign. With them, you get a punch list.
+1. **Ask for the query.** *"Show me the DataHawk tool call you ran."* You'll see the dates, filters, and data used. Most mistakes show up here: wrong marketplace, wrong dates.
+2. **Narrow it down.** If the answer looks odd, try one product, one marketplace, one week. Then widen again.
+3. **Compare with your dashboard.** Run the same dates and marketplace in your dashboard or data warehouse. If they differ, check the [defaults](#defaults-and-limits) first.
+4. **Ask again, with the fix.** Don't just say "try again". Add what was missing: *"Use Amazon US only, in USD."*
 
-### The "what's not happening" pattern
+You can also drop a Seller Central screenshot into the chat and ask: *"Reconcile this with DataHawk for the same period."*
 
-DataHawk MCP can tell a product that sold nothing apart from missing data. Use that to find problems, not just winners:
+## Keep answers fast
 
-> *"Which ASINs got more than 100 sessions last 30 days but zero orders?"*
-> *"Show me products with ad spend but no ad sales in the last 14 days, US marketplace."*
+- **Start with a short period.** 30 days is quick; 12 months takes longer. Widen once you know what matters.
+- **Be specific.** 20 named products answer faster than "all my products".
+- **One topic per chat.** A request like "audit my whole business" can run 20+ steps. Use one chat for sales, one for ads, one for stock.
+- **If a question is too big, MCP says so.** It tells your AI why, so it can split the question or pick other metrics.
 
-### The "compare periods" pattern
+## Work across marketplaces and workspaces
 
-Ask for the comparison directly. DataHawk MCP calculates previous week, month, and year for you:
+- **Name the marketplace every time.** MCP includes every connected marketplace by default, which is rarely what you want.
+- **Mixed currencies come back in USD.** Add "in local currency" to keep each marketplace in its own currency.
+- **One chat reads one workspace.** If you run separate workspaces for brands or clients, connect each one and use one chat per workspace.
 
-> *"Revenue and units by ASIN for the last 30 days, next to the previous 30 days and the same period last year."*
+## Save your favorite prompts
 
-Year-over-year only works when last year's period falls inside the 14 months of history.
+Save the prompts you use often, so they're one click away:
 
-### The "report by name" pattern
+- **Claude:** create a Project and paste the prompt as its instructions.
+- **ChatGPT:** create a custom GPT with the prompt built in.
+- **Run it on a schedule:** see [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports).
 
-Already know the Amazon report you want? Name it, and ask your AI to flag what it couldn't fill:
+## Pick the right tool
 
-> *"Give me the equivalent of my Amazon All Orders report for last week, US marketplace. Tell me which columns you couldn't fill."*
+MCP is great for questions, analyses, and first drafts. For some jobs, another tool fits better:
 
-To check which reports MCP covers, see [Find your Amazon report](/help-center/modules/datahawkmcp/amazon-reports).
-
-### The "take action" pattern
-
-Once you have an analysis, ask for the next step:
-
-> *"Draft the Slack message I should send to my PPC team about this."*
-> *"Turn this into a one-paragraph email for my supplier."*
-> *"What's the single highest-priority thing to do next?"*
-
-This turns insight into output you can use today.
-
-### The "role priming" pattern
-
-Set the AI's persona before asking. It changes the depth and tone of the answer:
-
-> *"Act as my senior PPC analyst. Review my Sponsored Products performance for the last 14 days in the US, flag anything that needs attention, and suggest fixes."*
-
-Works well for: PPC analyst, inventory planner, brand manager, financial controller.
-
-### The "chained analysis" pattern
-
-When one question depends on another, chain them in a single prompt:
-
-> *"First, find my 10 worst-performing campaigns by <Term>ROAS</Term> last 30 days. Then, for each, list the top 3 keywords pulling ACOS up. Finally, recommend which keywords to pause."*
-
-The AI will run the steps in order, using each result as input to the next.
-
-## How to iterate when the answer looks wrong
-
-If a number looks off, don't start over. Use this short diagnostic loop:
-
-**Step 1: Ask to see the query.**
-> *"Show me the DataHawk tool call you ran."*
-
-The AI will surface the exact filters, date range, and view it used. Most issues are visible at a glance: wrong marketplace, wrong date, missing filter.
-
-**Step 2: Narrow the scope.**
-
-If the result is empty or strange, shrink the question. Try one <Term>ASIN</Term>, one marketplace, one week. Once you see real numbers, expand back out.
-
-**Step 3: Cross-check with the DataHawk app.**
-
-Run the same date range and marketplace inside the DataHawk web app. If the numbers match, you're good. If they don't, ask the AI: *"Why might my answer differ from the DataHawk dashboard?"*. Usually it's a currency or filter difference.
-
-**Step 4: Retry with sharper phrasing.**
-
-Once you know what went wrong, rewrite the prompt with the missing element added. Don't ask the AI to "try again". Give it the new information directly.
-
-## Common mistakes and quick fixes
-
-| Mistake | Fix |
+| You need | Use |
 |---|---|
-| "Recently…" or "lately…" | Use an explicit range: "March 2026", "last 30 days" |
-| No marketplace specified | Add "in the US marketplace" or "across all European marketplaces" |
-| "All my data" | Pick one domain (sales, ads, or inventory). Broad scans hit timeouts. |
-| Vague metric ("performance") | Use a real metric name: revenue, ACOS, units, sessions |
-| Asking for raw data, getting a summary | Add "Return as a markdown table with columns X, Y, Z" |
-| Asking why something happened but getting a list | Use diagnostic language: "Why did X drop?" triggers the investigation flow |
-| Trusting a number with no tool call shown | Always ask: "Show me the DataHawk tool call you ran" |
+| Dashboards shared with people who don't use MCP | [Power BI or Looker Studio templates](/help-center/dashboard-templates) |
+| Heavy joins across millions of rows | Your Snowflake or BigQuery data, with your own SQL |
+| Scheduled reports with a fixed layout | Power BI or Looker Studio templates. For a written summary instead, see [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports). |
+| More than 14 months of history | Snowflake or BigQuery |
+| Large CSV exports for offline analysis | Snowflake or BigQuery, or the app |
 
-## Advanced techniques
-
-### Combine multiple domains in one prompt
-
-The AI can join data across domains in a single question:
-
-> *"For my top 10 ASINs by revenue last 30 days, show me sales, ad spend, ACOS, sessions, and current <Term>FBA</Term> on-hand: all in one table."*
-
-### Set defaults for a session
-
-If you're going to ask 10 questions about the same brand or marketplace, tell the AI upfront:
-
-> *"For the rest of this chat, assume US marketplace, last 30 days, and brand 'Acme' unless I say otherwise."*
-
-Saves you from repeating the same filters in every question.
-
-### Save your best prompts
-
-When a prompt works well, save it so you don't rewrite it. See [how to pin prompts](/help-center/modules/datahawkmcp/ready-prompts#pin-them-for-one-click-use).
-
-## Why specific prompts work better
-
-Before it loads any numbers, your AI plans the query: it picks a data view, adds the required filters, and checks the query (see [how MCP handles your prompt](/help-center/modules/datahawkmcp#behind-the-scenes-what-your-ai-does-with-your-prompt)). When you name a domain ("advertising"), a marketplace ("US"), and a time range ("last 30 days"), you give that planning step exactly what it needs. That's why the answer comes back faster and more accurate.
+Not sure which to pick? Email [support@datahawk.co](mailto:support@datahawk.co) with what you're trying to do, and we'll point you to the fastest path.
 
 ---
 
 ## What's next
 
 <div className="card-grid">
-  <Card
-    title="Ready-to-use prompts"
-    href="/help-center/modules/datahawkmcp/ready-prompts"
-    description="Finished prompt templates for weekly reports and deep-dives."
-  />
-  <Card
-    title="Get reliable answers"
-    href="/help-center/modules/datahawkmcp/going-further"
-    description="Performance, verification, and fallback guidance for power users."
-  />
-  <Card
-    title="FAQ"
-    href="/help-center/modules/datahawkmcp/faq-troubleshooting"
-    description="Troubleshooting and common questions about DataHawk MCP."
-  />
+  <Card title="Use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Ready-made prompts for common business goals." />
+  <Card title="FAQ" href="/help-center/modules/datahawkmcp/faq-troubleshooting" description="Setup issues and common questions." />
 </div>

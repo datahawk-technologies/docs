@@ -3,7 +3,7 @@ title: Schedule recurring reports
 description: Have your AI assistant run a DataHawk report on a schedule, like a Monday summary or a month-end PPC review, and send it to Slack or email.
 ---
 
-A scheduled report is a prompt your AI assistant runs for you on a fixed schedule. Every Monday, or on the 3rd of each month, it asks DataHawk for the numbers through [DataHawk MCP](/help-center/modules/datahawkmcp), writes the report, and sends it to Slack or email. You write the prompt once, and the report shows up on its own.
+A scheduled report is a prompt your AI assistant runs for you on a fixed schedule. Every Monday, or on the 3rd of each month, it asks DataHawk for the numbers through [DataHawk MCP](/help-center/modules/datahawkmcp) (beta), writes the report, and sends it to Slack or email. You write the prompt once, and the report shows up on its own.
 
 ## Report, alert, or dashboard?
 
@@ -199,19 +199,19 @@ DataHawk MCP data refreshes once a day, at 9 AM PST. Schedule your report at lea
 
 ## Reports to start from
 
-Each of these [ready-to-use prompts](/help-center/modules/datahawkmcp/ready-prompts) works as a scheduled report. Add the period, "Data through", and delivery lines from the template above.
+These [use cases](/help-center/modules/datahawkmcp/use-cases) work well as scheduled reports. Add the period, "Data through", and delivery lines from the template above.
 
-| Prompt | Good schedule |
+| Use case | Good schedule |
 |---|---|
-| [Weekly Executive Summary](/help-center/modules/datahawkmcp/ready-prompts#routine-reports) | Weekly, on Tuesday |
-| [Monthly PPC Performance by Marketplace](/help-center/modules/datahawkmcp/ready-prompts#routine-reports) | Monthly, on the 3rd |
-| [Inventory Risk Radar](/help-center/modules/datahawkmcp/ready-prompts#routine-reports) | Weekly |
-| [Zero-Sales Watchlist](/help-center/modules/datahawkmcp/ready-prompts#find-whats-not-working) | Monthly |
-| [Catalog & Keyword Hygiene Audit](/help-center/modules/datahawkmcp/ready-prompts#maintenance) | Every 3 months |
+| [Your weekly business review](/help-center/modules/datahawkmcp/use-cases/weekly-business-review) | Weekly, on Tuesday |
+| [See where your ad budget pays off](/help-center/modules/datahawkmcp/use-cases/monthly-ad-report) | Monthly, on the 3rd |
+| [Send every client a report](/help-center/modules/datahawkmcp/use-cases/client-report) | Monthly, on the 3rd |
+| [Stop wasting ad budget](/help-center/modules/datahawkmcp/use-cases/wasted-ad-spend) | Monthly |
+| [Never lose sales to a stock-out](/help-center/modules/datahawkmcp/use-cases/stock-out-risk) | Weekly |
 
 ## Keep your reports reliable
 
-- **Pin the scope.** Name the marketplace, currency, and account in the prompt. MCP's [defaults](/help-center/modules/datahawkmcp/going-further#defaults-and-limits) cover every connected marketplace, which is rarely what a report needs.
+- **Pin the scope.** Name the marketplace, currency, and account in the prompt. MCP's [defaults](/help-center/modules/datahawkmcp/write-prompts#defaults-and-limits) cover every connected marketplace, which is rarely what a report needs.
 - **Keep the format fixed.** List the sections and columns you want. Otherwise each run can come back in a slightly different shape.
 - **Keep it short.** Cap each table at 10 lines. A report people read in one minute gets read every week.
 - **Read the first few runs.** Compare them with your dashboard before you share the report widely.
@@ -230,7 +230,7 @@ Each of these [ready-to-use prompts](/help-center/modules/datahawkmcp/ready-prom
     Make the format part of the prompt more precise: list the exact sections, table columns, and sort order. Then run it again in a chat to check.
   </Accordion>
   <Accordion title="The numbers don't match my dashboard">
-    Check the period, marketplace, and currency the run used. Most differences come from a different date range or from currency and attribution defaults. See [Defaults and limits](/help-center/modules/datahawkmcp/going-further#defaults-and-limits).
+    Check the period, marketplace, and currency the run used. Most differences come from a different date range or from currency and attribution defaults. See [Defaults and limits](/help-center/modules/datahawkmcp/write-prompts#defaults-and-limits).
   </Accordion>
 </Accordions>
 
@@ -239,7 +239,7 @@ Each of these [ready-to-use prompts](/help-center/modules/datahawkmcp/ready-prom
 ## What's next
 
 <div className="card-grid">
-  <Card title="Ready-to-use prompts" href="/help-center/modules/datahawkmcp/ready-prompts" description="Report templates you can schedule as they are." />
+  <Card title="Use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Ready-made prompts you can schedule as they are." />
   <Card title="Agentic alerts" href="/help-center/modules/alerts/agentic-alerts" description="Get a message only when something needs attention." />
-  <Card title="Get reliable answers" href="/help-center/modules/datahawkmcp/going-further" description="Defaults, freshness, and how to check your numbers." />
+  <Card title="Get better answers" href="/help-center/modules/datahawkmcp/write-prompts" description="Defaults, freshness, and how to check your numbers." />
 </div>

@@ -1,0 +1,172 @@
+---
+title: "Your weekly business review in 2 minutes"
+description: Get last week's Amazon sales, ad spend, and top movers, compared with the week before, from one prompt in Claude or ChatGPT.
+---
+
+Every Monday, someone exports Seller Central reports, pastes ad numbers into a spreadsheet, and writes the summary by hand. It takes an hour or more, and it's the same work every week. With DataHawk MCP (beta), your AI assistant pulls the numbers and writes the review for you.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Change "Amazon US" to your marketplace.
+
+```text
+Using DataHawk, build my weekly business review for Amazon US.
+Use the last full week (Monday to Sunday) with complete data,
+and compare it with the week before.
+
+1. Topline: revenue, units, ad spend, ad sales, ACoS and TACoS,
+   with the % change.
+2. Top 5 products by revenue growth, and top 5 by revenue decline.
+3. Products with fewer than 21 days of FBA stock left.
+4. Three takeaways for the team, in plain language.
+
+Start with "Data through [date]". Use tables. Keep it to one page.
+```
+
+## What you get
+
+A one-page review you can paste into Slack or an email. Here's an example, with made-up numbers:
+
+> **Data through Dec 13**
+>
+> | Metric | This week | Last week | Change |
+> |---|---|---|---|
+> | Revenue | $48,200 | $45,900 | +5.0% |
+> | Units | 1,912 | 1,840 | +3.9% |
+> | Ad spend | $6,150 | $5,400 | +13.9% |
+> | ACoS | 24.8% | 22.1% | +2.7 pts |
+>
+> **Takeaways:** Revenue grew 5%, led by the new 3-pack. Ad spend grew faster than sales, so check the two campaigns behind the ACoS jump. Two best sellers have less than 3 weeks of stock: plan a shipment this week.
+
+The review also lists your top movers and the products running low on stock.
+
+## Why DataHawk can answer this
+
+Once you connect your accounts, Amazon shares your sales, traffic, inventory, and ad data with DataHawk through its official APIs. DataHawk refreshes it every day and lines it up by product and week, so your AI compares two weeks in seconds, with no exports or copy-paste.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Connect your Amazon accounts
+
+Connect your Seller Central and Advertising accounts in DataHawk. The first sync takes about 24 hours, so you can ask your first question the next day. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Other marketplaces:** replace "Amazon US" with "all my European marketplaces" or "Amazon US and CA".
+- **Vendor account:** ask for "shipped revenue, sourcing view" instead of revenue.
+- **Get it every week without asking:** schedule the prompt to run every Tuesday. See [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports).
+- **Go deeper:** the full template below adds marketplace splits and ad flags.
+- **Profit, not just sales (Seller accounts):** add "Show margin after Amazon fees and ad spend, and flag any product with a negative margin."
+
+## What to do next
+
+- **A product's revenue dropped:** ask "Why did this product drop?" in the same chat, or run [Find where you lost revenue](/help-center/modules/datahawkmcp/use-cases/revenue-loss).
+- **ACoS jumped:** find the campaigns behind it with [Stop wasting ad budget](/help-center/modules/datahawkmcp/use-cases/wasted-ad-spend).
+- **Stock is running low:** plan the shipment this week. See [Never lose sales to a stock-out](/help-center/modules/datahawkmcp/use-cases/stock-out-risk).
+- **Share it:** forward the review and give each problem product an owner.
+
+## Full template
+
+Want more detail? This longer template goes further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Weekly Executive Summary'>
+A once-a-week, copy-paste prompt to generate a complete executive summary of your Amazon business. Designed for Claude and ChatGPT with DataHawk MCP connected.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"; "the US, UK, and DE marketplaces"; "all my active marketplaces"*
+- `[ACOS_FLAG]`: ACOS threshold for flagging campaigns. *Start at 40 (%)*
+- `[SPEND_FLAG]`: Spend threshold for flagging campaigns. *Tune to your scale: $500 for ~$50K/week sellers, $5,000 for ~$5M/week sellers*
+- `[HIGH_SPEND_FLAG]`: Higher spend threshold for ROAS-flag campaigns. *Roughly 2× your `[SPEND_FLAG]`*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Topline**: a table showing this week's metrics, last week's, and the percent change for each
+- **Marketplace breakdown**: same metrics, one row per marketplace, with any marketplace down >15% flagged
+- **Top movers**: two ranked lists of 5 ASINs each (growth and decline), with a one-line reason for each decliner
+- **Inventory risk**: A short list of at-risk ASINs: Or "no inventory risks this week", which is a valid result
+- **Advertising flags**: A list of campaigns hitting your thresholds: Often empty if nothing crosses them
+- **One thing to watch**: a single bolded recommendation at the bottom
+
+**The prompt**
+```
+Act as my senior analyst. Prepare my weekly Amazon executive summary for the last full week (Monday to Sunday) with complete data.
+
+Scope: [MARKETPLACE_SCOPE].
+
+Use DataHawk MCP. Cite the DataHawk numbers and briefly explain anything that looks anomalous. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. TOPLINE (last 7 days vs. prior 7 days)
+   - Gross revenue, units ordered, average selling price
+   - Ad spend, ACOS, ROAS
+   - Call out any metric that moved more than 10% week-over-week
+
+2. MARKETPLACE BREAKDOWN
+   - Same metrics split by marketplace
+   - Flag any marketplace with a week-over-week revenue drop above 15%
+
+3. TOP MOVERS
+   - Top 5 ASINs by revenue growth (absolute $) last 7 days
+   - Top 5 ASINs by revenue decline last 7 days
+   - For each decliner, note whether the issue looks like traffic, conversion, or inventory
+
+4. INVENTORY RISK
+   - Any ASIN with fewer than 30 days of cover
+   - Any ASIN currently out of stock that was in stock 7 days ago
+
+5. ADVERTISING FLAGS
+   - Campaigns with ACOS above [ACOS_FLAG]% and spend above $[SPEND_FLAG] last 7 days
+   - Campaigns with ROAS below 2x and spend above $[HIGH_SPEND_FLAG] last 7 days
+
+6. ONE THING TO WATCH NEXT WEEK
+   - Your single highest-priority callout based on the data above
+
+Format as a clean report with section headers. Use tables where helpful.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **Why "last full week with complete data"?** Amazon sends some data up to 3 days late. Asking for "last week" on a Monday can show Sunday as a drop to zero.
+- **Comparing with last year** works while last year's week falls inside the 14 months of history.
+- **Each run can look a bit different.** To keep the same layout every week, keep the same prompt.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Know any product inside out before your next meeting" href="/help-center/modules/datahawkmcp/use-cases/product-profile" description="Sales, rank, keywords, reviews, and Buy Box for one product, on one page." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

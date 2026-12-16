@@ -1,0 +1,219 @@
+---
+title: "Protect your Buy Box and your price"
+description: See who wins the Buy Box on your Amazon listings, which sellers undercut your price, and where you're losing sales, from one prompt.
+---
+
+When another seller wins the <Term>Buy Box</Term> on your listing, your sales drop even though your product is still live. Resellers pricing below your minimum price hurt your brand too. Checking every listing by hand isn't realistic. With DataHawk MCP (beta), your AI assistant shows who holds the Buy Box and who's undercutting you.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Replace the marketplace and minimum price with yours.
+
+```text
+Using DataHawk, check my tracked products on Amazon US for the last 7 days.
+
+1. For each product, who held the Buy Box each day, and at what price.
+2. Products where I held the Buy Box less than 80% of the time.
+3. Every seller who priced below $49.99, with the product,
+   the seller, the price, and the date.
+4. Sellers who show up on 3 or more of my products.
+5. The 3 actions to take first.
+
+Show product titles next to ASINs. Use tables.
+```
+
+## What you get
+
+A clear view of who's competing on your listings. Here's an example, with made-up numbers:
+
+> | Product | Buy Box held by you | Main other winner | Their lowest price |
+> |---|---|---|---|
+> | Coffee Grinder Pro | 62% | A1B2C3D4E5F6G7 | $44.90 |
+> | Coffee Grinder Mini | 98% | None | |
+>
+> **Action:** seller A1B2C3D4E5F6G7 sells below your minimum price on 4 products. Check whether they're an authorized reseller.
+
+## Why DataHawk can answer this
+
+DataHawk collects every seller's offer and the Buy Box winner on your tracked products each day. Your AI goes through all of it and raises only what needs action.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Track your products
+
+In DataHawk, [track the products](/help-center/data-setup/products-tracking) you want to watch. DataHawk then collects every seller's offer and the Buy Box winner each day. Data starts the day you add them, and shows up after about 24 hours. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Minimum price per product:** paste a list of ASINs with their minimum price. The MAP Compliance Check template below shows how.
+- **Your Buy Box share from Amazon:** connect your [Seller Central account](/help-center/data-setup/seller-account) and ask for "Buy Box % by ASIN, from my traffic data".
+- **Get an alert instead:** see [Agentic alerts](/help-center/modules/alerts/agentic-alerts).
+- **Check it every day:** schedule the prompt for every morning after the 9 AM PST refresh, and add "If nothing changed, just say everything is fine."
+
+## What to do next
+
+- **Unauthorized sellers:** report them through Amazon Brand Registry.
+- **Resellers below your minimum price:** review your pricing policy with your resellers and distributors.
+- **You're losing the Buy Box to a lower offer:** adjust your price, or check your stock and delivery speed.
+
+## Full template
+
+Want more detail? These longer templates go further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Buy Box & Competitive Pricing'>
+Monitor buy box share and competitive pricing pressure across your catalog.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[TOP_N_ASINS]`: How many top ASINs to analyze. *Start at 50*
+- `[BUY_BOX_DROP_THRESHOLD]`: Percentage-point drop to flag. *Start at 10 (pp)*
+- `[LOOKBACK_PERIOD]`: *e.g., "14 days"*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Buy box loss**: a table of ASINs that lost buy box share, with the current winning seller and price comparison
+- **Price changes**: your recent price moves, plus any that didn't have the expected impact on buy box share
+- **New competitors**: ASINs where new sellers appeared in the period
+- **Rating / review shifts**: Any ASINs trending down: Could be empty if your reviews are stable
+- **Recommended actions**: 3 specific pricing moves with predicted impact on buy box percentage
+
+
+**The prompt**
+```
+Act as my pricing strategist. Analyze buy box and competitive pricing for my top [TOP_N_ASINS] ASINs by revenue (last 30 days) using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [LOOKBACK_PERIOD] lookback.
+
+Cite the DataHawk numbers and explain your reasoning briefly. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. BUY BOX LOSS
+   - ASINs where buy box percentage dropped more than [BUY_BOX_DROP_THRESHOLD] percentage points over the lookback period
+   - For each: who's winning the buy box now, their price vs. mine
+
+2. PRICE CHANGES
+   - My price changes during the lookback period: Which ASINs, up or down, by how much
+   - Any ASIN where I lowered the price but my buy box percentage still dropped?
+
+3. NEW COMPETITORS
+   - ASINs where the number of competing sellers increased by 2 or more in the last 30 days
+
+4. RATING / REVIEW SHIFTS
+   - Any of my top ASINs with a rating drop greater than 0.2 points in the last 30 days
+   - Any with review count growing less than 1 per day (potentially declining interest)
+
+5. RECOMMENDED ACTIONS
+   - Top 3 pricing moves to consider, with expected impact on buy box percentage
+   - Any product that should go into defensive mode (matching the lowest competitor)
+
+Format as a clean report. Use tables where helpful.
+```
+
+</Accordion>
+
+<Accordion title='Full template: MAP Compliance Check'>
+A scan for Minimum Advertised Price violations across your protected SKUs. Critical for regulated or brand-protected categories: tires, electronics, pharmaceuticals, premium goods.
+
+**Variables to set before running**
+
+- `[ASIN_LIST]`: Your MAP-protected ASINs (comma-separated, or a brand name)
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[LOOKBACK_PERIOD]`: How far back to check, *e.g., "last 7 days"*
+- **MAP prices**: You'll paste these into the prompt (one ASIN + price per line)
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Current violations**: ASINs where any seller is currently below MAP, with seller ID and price gap
+- **Recent violation history**: all violations seen during the lookback period (current and resolved)
+- **Repeat offenders**: sellers who violated MAP more than once during the period
+- **Duplicate listings**: any duplicate or alternate ASIN that appears to carry the product below MAP
+- **Action list**: specific takedown or right-to-sell escalations to issue
+
+
+**The prompt**
+```
+Act as my brand protection analyst. Run a MAP compliance check across my protected SKUs using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [LOOKBACK_PERIOD].
+Protected ASINs: [ASIN_LIST].
+
+MAP prices (replace with your actual MAP for each ASIN):
+[ASIN_1]: $[PRICE_1]
+[ASIN_2]: $[PRICE_2]
+... (one per line)
+
+Cite the DataHawk numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. CURRENT VIOLATIONS
+   - ASINs where any current seller is below MAP
+   - Per violation: ASIN, product title, MAP price, current selling price, seller ID, gap %
+
+2. RECENT VIOLATION HISTORY
+   - All violations seen during the lookback period (both current and resolved)
+   - Per violation: same fields as above plus date observed
+
+3. REPEAT OFFENDERS
+   - Sellers who appeared in violations more than once during the lookback period
+   - Total violations per seller
+
+4. DUPLICATE OR ALTERNATE LISTINGS
+   - Any duplicate listing variants for these products with potentially different ASINs
+   - Flag any that appear to be carrying the product below MAP
+
+5. ACTION LIST
+   - Specific takedown requests to issue
+   - Specific sellers to revoke right-to-sell from
+   - Any patterns worth escalating to Amazon brand support
+
+Format as a clean report with tables. Always show ASIN + product title side by side.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **It's a daily snapshot.** A prompt run at 8 AM and at 1 PM gives the same answer. To know about Buy Box losses within the day, use [Real-time alerts](/help-center/modules/alerts/real-time-alerts).
+- **Only new-condition offers count** for the Buy Box.
+- **Other sellers show up by their Amazon seller ID,** not their name. To see who they are, open `amazon.com/sp?seller=` followed by the ID.
+- **Tracking starts the day you add a product.** There's no history from before.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Stop wasting ad budget" href="/help-center/modules/datahawkmcp/use-cases/wasted-ad-spend" description="Find products that spend on ads or hold stock but don't sell." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

@@ -1,0 +1,159 @@
+---
+title: "See where your ad budget pays off"
+description: Get last month's Amazon ad spend, sales, ACoS, and top campaigns for every marketplace, in one currency, from one prompt.
+---
+
+At month end, someone logs in to each marketplace, exports campaign reports, converts currencies, and builds one table for the owner. When you sell in five or ten countries, that's half a day gone. With DataHawk MCP (beta), your AI assistant builds the full report in one go.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Change the month to the one you need.
+
+```text
+Using DataHawk, build my monthly Amazon advertising report for November 2026,
+for all my marketplaces, in USD.
+
+1. Topline: ad spend, ad sales, ACoS and ROAS, compared with October.
+2. One row per marketplace, ranked by ad spend.
+3. The top 3 campaigns by spend in each marketplace, with ACoS.
+4. Any marketplace where ACoS moved more than 20% vs. October.
+5. A 3-sentence summary for the business owner.
+
+Use tables.
+```
+
+## What you get
+
+One report covering every marketplace, ready to email. Here's an example, with made-up numbers:
+
+> | Marketplace | Ad spend | Ad sales | ACoS | vs. October |
+> |---|---|---|---|---|
+> | US | $18,400 | $71,200 | 25.8% | -1.2 pts |
+> | DE | $6,900 | $22,100 | 31.2% | +6.4 pts |
+> | UK | $4,100 | $17,800 | 23.0% | -0.5 pts |
+>
+> **Summary:** Ad sales grew 8% across all markets. Germany needs a look: ACoS jumped after two new campaigns launched mid-month. The US and UK held steady.
+
+## Why DataHawk can answer this
+
+Your Advertising account shares campaign, keyword, and product results with DataHawk through Amazon's Advertising API, every day, for every marketplace. DataHawk converts them to one currency, so your AI can compare marketplaces side by side.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Connect your Advertising account
+
+Connect your Amazon [Advertising account](/help-center/data-setup/ads-account) in DataHawk. The first sync takes about 24 hours. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Local currency:** replace "in USD" with "in local currency, by marketplace".
+- **Fewer markets:** replace "all my marketplaces" with "my European marketplaces".
+- **Include DSP:** add "Add a separate section for DSP cost and sales."
+- **Get it every month without asking:** schedule the prompt for the 3rd of each month. See [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports).
+
+## What to do next
+
+- **A marketplace has high ACoS:** cut bids or budgets on its weakest campaigns first. See [Stop wasting ad budget](/help-center/modules/datahawkmcp/use-cases/wasted-ad-spend).
+- **A marketplace has a strong RoAS but a capped budget:** move budget there.
+- **Compare month after month:** keep the same prompt so the numbers line up.
+
+## Full template
+
+Want more detail? This longer template goes further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Monthly PPC Performance by Marketplace'>
+A month-end PPC report split by marketplace, designed for owner or executive reporting on international advertising performance.
+
+
+**Variables to set before running**
+
+- `[REPORT_MONTH]`: Month to report, *e.g., "March 2026"*
+- `[MARKETPLACE_SCOPE]`: *e.g., "all non-US marketplaces"; "all my European marketplaces"; "all my active marketplaces"*
+- `[MIN_SPEND_FILTER]`: Exclude marketplaces with less than this spend. *Start at 1,000 ($)*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Topline**: total ad spend, ad sales, ACOS, ROAS for the month, plus comparison to the prior month
+- **Marketplace breakdown**: same metrics, one row per marketplace, ranked by spend
+- **Top campaigns per marketplace**: 3 biggest spenders in each marketplace, with their ACOS and ROAS
+- **Notable changes**: marketplaces where spend, ACOS, or ROAS moved more than 20% month-over-month
+- **Owner summary**: a 3-sentence non-technical summary suitable for emailing leadership
+
+**The prompt**
+```
+Act as my senior PPC analyst. Prepare a monthly PPC report on my Amazon advertising for [REPORT_MONTH] using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE].
+Filter: exclude marketplaces with less than $[MIN_SPEND_FILTER] in ad spend for the month.
+
+Cite the DataHawk numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. TOPLINE
+   - Total ad spend, ad sales, ACOS, ROAS for the month
+   - Comparison to the prior month (absolute and percent change)
+
+2. MARKETPLACE BREAKDOWN
+   - Same metrics by marketplace, ranked by spend
+   - Flag any marketplace where ACOS moved more than 20% month-over-month
+
+3. TOP CAMPAIGNS BY MARKETPLACE
+   - For each marketplace included: the top 3 campaigns by spend
+   - Include each campaign's ACOS and ROAS
+
+4. NOTABLE CHANGES
+   - Any marketplace with significant performance shifts vs. prior month
+   - Suggest what to investigate
+
+5. OWNER SUMMARY
+   - A 3-sentence summary suitable for emailing the owner or leadership team
+   - Highlight the headline number and any action needed
+
+Format as a clean report with tables. Tone the owner summary at the bottom for a non-technical executive reader.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **Run it on the 3rd or later.** Amazon can still update the last days of ad data, so a report on the 1st may change.
+- **Ad sales use a 14-day attribution window,** like the Advertising console. Match the window when you compare.
+- **Comparing with last year** works while last year's month falls inside the 14 months of history.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Your weekly business review in 2 minutes" href="/help-center/modules/datahawkmcp/use-cases/weekly-business-review" description="Stop copying Seller Central numbers into a spreadsheet." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

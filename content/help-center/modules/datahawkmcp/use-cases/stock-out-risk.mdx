@@ -1,0 +1,162 @@
+---
+title: "Never lose sales to a stock-out"
+description: See which Amazon products will run out of FBA stock soon, what's already inbound, and the sales at risk, from one prompt in Claude or ChatGPT.
+---
+
+A stock-out costs you sales, and it costs you rank that takes weeks to win back. Most teams find out when the product is already unavailable. With DataHawk MCP (beta), your AI assistant spots the products running low while there's still time to ship.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Change the region and number of days to fit your lead time.
+
+```text
+Using DataHawk, check my FBA stock in North America.
+
+1. For each product, calculate days of cover: units in FBA today
+   divided by average daily units sold over the last 14 days.
+2. List the products with fewer than 21 days of cover,
+   with units in stock, units inbound, and days of cover.
+3. List the products that were out of stock at any point
+   in the last 30 days, with the number of days.
+4. Rank everything by the revenue at risk over the next 3 weeks.
+
+Show product titles next to ASINs. Use tables.
+```
+
+## What you get
+
+A short reorder list, sorted by what you stand to lose. Here's an example, with made-up numbers:
+
+> | Product | In stock | Inbound | Days of cover | Revenue at risk |
+> |---|---|---|---|---|
+> | Yoga Mat 6 mm, blue | 240 | 0 | 9 | $7,800 |
+> | Yoga Block, 2-pack | 410 | 600 | 18 | $1,200 |
+>
+> **Act now:** the blue yoga mat runs out in about 9 days, with nothing inbound.
+
+## Why DataHawk can answer this
+
+DataHawk pulls your FBA inventory and daily sales from Seller Central every day. Your AI works out the days of stock left for each product, and the sales you'd lose if it runs out.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Connect your Seller Central account
+
+Connect your [Seller Central account](/help-center/data-setup/seller-account) in DataHawk. It brings in your sales and <Term>FBA</Term> stock. The first sync takes about 24 hours. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Match your lead time:** if shipments take 6 weeks to arrive, use 45 days of cover instead of 21.
+- **Europe or Far East:** replace "North America" with your region.
+- **Get an alert instead:** have it run every morning and message you only when a product drops below your threshold. See [Agentic alerts](/help-center/modules/alerts/agentic-alerts).
+
+## What to do next
+
+- **Less than 3 weeks of stock:** send a shipment now, and count the time it takes to arrive.
+- **You can't restock in time:** lower ad spend on that product to slow sales until the stock arrives.
+- **Check it every week:** schedule it. See [Schedule recurring reports](/help-center/modules/datahawkmcp/scheduled-reports).
+
+## Full template
+
+Want more detail? This longer template goes further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Inventory Risk Radar'>
+Surface inventory problems before they become stockouts. Run weekly for best results.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"; "the US and UK marketplaces"*
+- `[COVER_DAYS_THRESHOLD]`: Days-of-cover threshold to flag low stock. *Start at 30*
+- `[UNSELLABLE_PCT_THRESHOLD]`: Unsellable percentage to flag. *Start at 10 (%)*
+- `[FULFILLMENT_TYPE]`, *FBA, MFN, or both, pick what applies to your business*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Currently out of stock**: A ranked table by lost revenue: Could be empty if nothing's out of stock
+- **Low cover**: a table of ASINs approaching stockout with cover days and inbound quantities
+- **Inbound bottlenecks**: A short list: Often empty if your supply chain is healthy
+- **Unsellable**: top ASINs with trapped inventory, with dollar values
+- **Vendor-specific**: Present only if a vendor account is connected: Otherwise skipped
+- **Action plan**: 3 specific items to fix this week, each with the dollar value at stake
+
+**The prompt**
+```
+Act as my inventory planner. Run an inventory risk scan on my Amazon business using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [FULFILLMENT_TYPE] inventory.
+
+Cite the DataHawk numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. CURRENT OUT OF STOCK
+   - All ASINs currently out of stock
+   - Rank them by last 30 days' revenue (biggest revenue at risk first)
+   - For each: number of out-of-stock days in the last 30 days
+
+2. LOW COVER (approaching stockout)
+   - ASINs with on-hand inventory below [COVER_DAYS_THRESHOLD] days of cover, using last 30 days' average daily units
+   - Include current on-hand quantity, inbound shipped quantity, and inbound working quantity
+
+3. INBOUND BOTTLENECKS
+   - Any ASIN where inbound working quantity is more than 50% of total inbound and has been stuck for 14+ days
+
+4. UNSELLABLE
+   - ASINs where unsellable quantity is more than [UNSELLABLE_PCT_THRESHOLD]% of total on-hand
+   - Flag the top 5 by dollar value trapped
+
+5. VENDOR-SPECIFIC (skip if no vendor account is connected)
+   - Any ASIN with confirmation rate below 90% or fill rate below 85%
+   - Aged 90+ days sellable inventory by dollar value
+
+6. ACTION PLAN
+   - Which 3 items need immediate action
+   - For each: what action, and what it's worth if resolved
+
+Format as a clean report. Use tables where helpful.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **Stock is a daily snapshot,** not a live count.
+- **Amazon's restock recommendations aren't in DataHawk MCP yet.** Days of cover is calculated from your recent sales.
+- **Seller-fulfilled (FBM) stock** is available per product and marketplace, but not per SKU or seller account.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: See where your ad budget pays off" href="/help-center/modules/datahawkmcp/use-cases/monthly-ad-report" description="Compare ad results across every marketplace, in one currency." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

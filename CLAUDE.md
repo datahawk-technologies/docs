@@ -938,6 +938,10 @@ Specifically, don't do any of the following in MDX:
 - → / ✔ / • as custom bullet markers — use standard markdown bullets (`-`).
 - 📌 / 🎯 / 🚀 / etc. anywhere — no decorative emoji in body text.
 
+### DataHawk MCP beta label
+
+DataHawk MCP is in beta. Every page that's about DataHawk MCP says so **exactly once**, near its first mention (for example, "DataHawk MCP (beta)" or "DataHawk MCP is in beta."). Don't repeat it in later paragraphs, table cells, or callouts on the same page. Pages that only link to DataHawk MCP in passing (API reference, glossary, cross-links) don't need it. When MCP leaves beta, search for `beta` across `content/` and remove these mentions in one pass.
+
 ### Describing public-data collection — mechanism-agnostic only
 
 DataHawk sources data two ways. Each has its own writing rule.

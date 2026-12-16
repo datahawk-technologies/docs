@@ -543,3 +543,19 @@ article .prose ul li::marker {
   font-size: 1.2em;
   font-weight: 700;
 }
+
+/* ===========================================================
+   Fixed-width tables (e.g. the MCP use cases list)
+   Wrap a markdown table in <div className="fixed-table"> in MDX.
+   Every wrapped table takes the full width and the same column
+   split, so stacked tables line up.
+   - First column width: edit "width" on th:first-child
+   =========================================================== */
+.fixed-table table {
+  width: 100%;
+  table-layout: fixed;
+}
+.fixed-table th:first-child,
+.fixed-table td:first-child {
+  width: 45%;
+}

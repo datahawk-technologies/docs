@@ -19,7 +19,7 @@ Every number comes from a real `datahawk_load_data` call against your actual dat
 <Accordion title='Which AI clients are supported?'>
 Any client supporting MCP servers with <Term>OAuth</Term> authentication.
 
-Claude (Desktop, Web, Mobile), ChatGPT (Plus, Team, Enterprise), Windsurf, Lovable, Replit, n8n, Make, and any custom client speaking MCP. See the installation guides on the [setup page](/help-center/modules/datahawkmcp/setup).
+Claude (Desktop, Web, Mobile), ChatGPT (Plus, Team, Enterprise), Codex, Windsurf, Lovable, Replit, n8n, Make, and any custom client speaking MCP. See the installation guides on the [setup page](/help-center/modules/datahawkmcp/setup).
 </Accordion>
 
 <Accordion title='Does DataHawk MCP work with Walmart?'>
@@ -27,11 +27,11 @@ Partly. MCP covers Walmart Connect advertising, Walmart keyword rankings, and th
 </Accordion>
 
 <Accordion title='What is the difference between DataHawk MCP and Snowflake MCP?'>
-DataHawk MCP is native to DataHawk: your AI asks DataHawk, which picks the right data and knows how to use it. It's in beta and covers a curated set of datasets. Snowflake MCP is native to Snowflake: your AI queries every table in your DataHawk Snowflake database and can join your own tables. DataHawk turns it on for your account on request. See [Use AI with your DataHawk data](/help-center/connect-tools/ai-assistants).
+DataHawk MCP is native to DataHawk: your AI asks DataHawk, which picks the right data and knows how to use it. It covers a curated set of datasets. Snowflake MCP is native to Snowflake: your AI queries every table in your DataHawk Snowflake database and can join your own tables. DataHawk turns it on for your account on request. See [Use AI with your DataHawk data](/help-center/connect-tools/ai-assistants).
 </Accordion>
 
 <Accordion title='How long does setup take?'>
-Under 2 minutes for any <Term>OAuth</Term>-based client (Claude, ChatGPT). Slightly longer for token-based clients (n8n, Make) because you also need to generate an API token.
+About 2 minutes to connect Claude or ChatGPT. If you've just connected your Amazon accounts, allow about 24 hours for the first sync before you ask your first question.
 </Accordion>
 
 <Accordion title='Does my data leave my workspace?'>
@@ -55,31 +55,33 @@ Usually one of: (1) your Amazon account isn't connected/syncing in DataHawk, (2)
 </Accordion>
 
 <Accordion title='Does DataHawk MCP use my Snowflake credits?'>
-Not while DataHawk MCP is in beta. Its queries don't count against the Snowflake credits in your package. [Snowflake MCP](/help-center/connect-tools/ai-assistants) and your own SQL queries do.
+Not for now. Its queries don't count against the Snowflake credits in your package. [Snowflake MCP](/help-center/connect-tools/ai-assistants) and your own SQL queries do.
 </Accordion>
 
 <Accordion title='How far back can MCP go?'>
-About 14 months, on a rolling basis. If you don't give a date range, MCP uses the last 90 days. For older data, use your <Term>Snowflake</Term> or BigQuery data.
+About 14 months, on a rolling basis. If you don't give a date range, MCP uses the last 90 days. A few details only go back 90 days: the full search results for a keyword and some product details, like the number of ratings. For older data, use your <Term>Snowflake</Term> or BigQuery data.
 </Accordion>
 
 <Accordion title='I asked for an Amazon report by name and got something different.'>
-DataHawk MCP doesn't store reports one by one. It maps the report you name to its own datasets, and some reports are only partly covered. Check [Find your Amazon report](/help-center/modules/datahawkmcp/amazon-reports) to see what's there, then ask your AI: *"Which columns of this report couldn't you fill?"*
+DataHawk MCP doesn't store reports one by one. It maps the report you name to its own datasets, and some reports are only partly covered. Check [Find your Amazon report](/help-center/modules/datahawkmcp/available-data#find-your-amazon-report) to see what's there, then ask your AI: *"Which columns of this report couldn't you fill?"*
 </Accordion>
 
 <Accordion title='The AI is giving me a different number than the DataHawk app.'>
-Most common causes: a different date range (MCP uses the last 90 days by default), a different marketplace filter, or a different currency (MCP uses local currency, or USD when marketplaces with different currencies are mixed). See [Defaults and limits](/help-center/modules/datahawkmcp/going-further#defaults-and-limits). Ask the AI to show the exact query it ran. Copy the date range and filters and run them in the app to reconcile.
+Most common causes: a different date range (MCP uses the last 90 days by default), a different marketplace filter, or a different currency (MCP uses local currency, or USD when marketplaces with different currencies are mixed). See [Defaults and limits](/help-center/modules/datahawkmcp/write-prompts#defaults-and-limits). Ask the AI to show the exact query it ran. Copy the date range and filters and run them in the app to reconcile.
 </Accordion>
 
 <Accordion title="I'm hitting rate limits.">
 MCP is tuned for interactive use. For high-volume workloads, switch to the <Term>BigQuery</Term> export or contact [support@datahawk.co](mailto:support@datahawk.co) for elevated limits.
 </Accordion>
 
-<Accordion title='OAuth fails when I try to connect.'>
-Make sure you're signed into the correct DataHawk workspace in your browser before clicking authorize. If you have multiple workspaces, sign out of all but the target one, then retry.
+<Accordion title='Sign-in fails, or my AI says the connection expired.'>
+Sign in to DataHawk in your browser first, in the workspace you want to connect, then connect again. If you have several workspaces, sign out of the others before you retry.
+
+If your AI shows an `invalid_request` error, the sign-in has expired: disconnect DataHawk in your AI tool, connect it again, and start a new chat.
 </Accordion>
 
 <Accordion title='What should I expect during the beta?'>
-DataHawk MCP is in beta, so it changes often:
+It changes often:
 
 - **Frequent improvements:** query routing and data coverage get better most weeks.
 - **Occasional changes:** how questions are interpreted may shift slightly between updates.
@@ -93,14 +95,6 @@ Email [support@datahawk.co](mailto:support@datahawk.co) with:
 - the AI client you used (Claude, ChatGPT, etc.)
 - the tool call output (ask the AI to show it)
 - what you expected to see
-</Accordion>
-
-<Accordion title='When is the native ChatGPT / Claude app coming?'>
-In active development. Watch your emails for the news.
-</Accordion>
-
-<Accordion title='When will deeper Amazon data be available?'>
-We're continuously expanding. Recent additions: <Term>DSP</Term> creative-level detail, vendor data, profit ledger line items. Next up: broader brand analytics and finance surfaces.
 </Accordion>
 
 <Accordion title='Can I request a new metric or view?'>

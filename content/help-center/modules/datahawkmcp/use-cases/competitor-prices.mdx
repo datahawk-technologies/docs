@@ -1,0 +1,158 @@
+---
+title: "Price smarter against your competitors"
+description: See every competitor price change on Amazon, and how it moved your rank and sales, from one prompt in Claude or ChatGPT.
+---
+
+Competitors change prices all the time, and you usually notice only when your sales drop. Checking listings by hand doesn't scale past a few products. With DataHawk MCP (beta), your AI assistant spots each price move and shows whether it hurt you.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Replace the marketplace and period with yours.
+
+```text
+Using DataHawk, look at my tracked products on Amazon US
+for the last 30 days.
+
+1. List every competitor price change of 5% or more,
+   with the date, old price, and new price.
+2. For each one, show how my competing products' best seller rank
+   and estimated sales moved in the 7 days after.
+3. Flag the price moves that hurt me the most.
+4. Suggest where I should match, hold, or raise my price.
+
+Show product titles next to ASINs. Use tables.
+```
+
+## What you get
+
+A short list of the price moves that matter, with their impact. Here's an example, with made-up numbers:
+
+> | Competitor product | Price change | Date | My rank after | My est. sales after |
+> |---|---|---|---|---|
+> | Brand B Blender 600W | $89 → $74 | Dec 2 | #41 → #63 | -18% |
+> | Brand C Blender Pro | $129 → $119 | Dec 8 | No change | -2% |
+>
+> **Suggestion:** Brand B's cut is hurting your 600W model. Consider a limited-time coupon rather than a permanent price cut.
+
+## Why DataHawk can answer this
+
+DataHawk collects the price and offers of every product you track each day, yours and your competitors'. With your Seller Central account connected, your AI lines up their price moves with your own sales.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Track your products and your competitors'
+
+In DataHawk, [track your products](/help-center/data-setup/products-tracking) and the competitor products you want to watch. Data starts the day you add them, and shows up after the first sync, about 24 hours later. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Watch one competitor:** "Only look at Brand B's products."
+- **Get an alert instead:** "Tell me only when a competitor drops price by 10% or more." See [Agentic alerts](/help-center/modules/alerts/agentic-alerts).
+- **Check who sells on your listings:** see [Protect your Buy Box and your price](/help-center/modules/datahawkmcp/use-cases/buy-box-sellers).
+
+## What to do next
+
+- **A competitor cut their price and your sales dropped:** match it, add a coupon, or push ads on that product.
+- **A competitor cut their price and nothing changed:** hold your price.
+- **A competitor raised their price:** test a small increase on your side.
+
+## Full template
+
+Want more detail? This longer template goes further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Price Change Impact Tracker'>
+Measure how sales, traffic, and buy box moved after a price change on a specific SKU. Run 7+ days after the change to give it time to take effect.
+
+**Variables to set before running**
+
+- `[ASIN]`: The SKU you changed
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[CHANGE_DATE]`: When the price changed, *YYYY-MM-DD format*
+- `[LOOKBACK_DAYS]`: How many days before vs. After to compare. *Start at 7*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Price change confirmation**: the change date(s) DataHawk can see, with old and new price
+- **Before vs. after metrics**: side-by-side table of units, revenue, sessions, conversion, buy box %, ad spend, ACOS
+- **Daily breakdown**: a line-by-line view through the change date so you can see how quickly the change took effect
+- **Cause attribution**: did price alone explain the movement, or did something else change at the same time?
+- **Recommended action**: Hold the new price, revert, or push further: With one-line reasoning
+
+
+**The prompt**
+```
+Act as my pricing analyst. Track the impact of a recent price change on ASIN [ASIN] using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE].
+Price change date: [CHANGE_DATE].
+Compare: the [LOOKBACK_DAYS] days before vs. the [LOOKBACK_DAYS] days after the change.
+
+Cite the DataHawk numbers and briefly explain your reasoning. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. PRICE CHANGE CONFIRMATION
+   - Confirm the price change date(s) you can see in DataHawk for this ASIN
+   - Note the old price, new price, and percent change
+
+2. BEFORE VS. AFTER METRICS
+   - Side-by-side table: Units ordered, revenue, sessions, conversion rate, buy box %, ad spend, ACOS; for the period before and after
+   - Highlight any metric that moved more than 15%
+
+3. DAILY BREAKDOWN
+   - Day-by-day table through the change date so I can see how quickly the change took effect
+
+4. CAUSE ATTRIBUTION
+   - Did price alone explain the movement, or did something else change at the same time (ad spend shift, buy box loss, new competitor, stock-out)?
+
+5. RECOMMENDED ACTION
+   - Based on the data: hold the new price, revert, or push further?
+   - One-line reasoning
+
+Format as a clean report. Use tables where helpful.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **Prices are a daily snapshot,** so a change made and undone the same day may not show.
+- **Tracking starts the day you add a product.** There's no price history from before.
+- **Sales are estimates,** good for trends and comparisons, not exact revenue.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Protect your Buy Box and your price" href="/help-center/modules/datahawkmcp/use-cases/buy-box-sellers" description="See who wins the Buy Box and who's undercutting you." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

@@ -1,0 +1,214 @@
+---
+title: "Win the searches that drive your sales"
+description: See how your products rank on the Amazon searches that matter, day by day, and spot drops early, from one prompt in Claude or ChatGPT.
+---
+
+Where your product shows up for its main searches drives most of its sales. Checking ranks by hand, keyword by keyword, takes forever, and drops go unnoticed until sales fall. With DataHawk MCP (beta), your AI assistant shows every rank move and flags the ones that need attention.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Replace the ASIN, keywords, and marketplace with yours.
+
+```text
+Using DataHawk, show the organic rank of ASIN B0XXXXXXXX on Amazon US
+for the keywords "blender", "smoothie blender" and "portable blender",
+day by day for the last 30 days.
+
+1. A table with one row per day and one column per keyword.
+2. A chart of the rank trend for each keyword.
+3. Flag any keyword where the rank dropped 5 places or more,
+   and which products took its place.
+
+Use organic ranks only.
+```
+
+## What you get
+
+A daily rank view per keyword, with drops called out. Here's an example, with made-up numbers:
+
+> | Keyword | 30 days ago | Today | Change |
+> |---|---|---|---|
+> | blender | #8 | #6 | +2 |
+> | smoothie blender | #4 | #11 | -7 |
+> | portable blender | #15 | #14 | +1 |
+>
+> **Flag:** "smoothie blender" dropped 7 places since Dec 3. Brand B's new 600W model now holds #4.
+
+## Why DataHawk can answer this
+
+DataHawk collects search results every day for the keywords you track: which products show up, at what position, and whether they're organic or sponsored. It covers your competitors too, so your AI sees exactly where you win or lose visibility.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Track your keywords
+
+In DataHawk, [track the keywords](/help-center/data-setup/keywords-tracking) you care about, on each marketplace. Data shows up after the first sync, about 24 hours later. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **All your keywords at once:** "For all my tracked keywords, list the ones where my best product dropped 5 places or more this week."
+- **Share of voice:** "For these keywords, which brands hold the most top-10 positions?"
+- **Get an alert instead:** have it run every morning and message you only when a rank drops. See [Agentic alerts](/help-center/modules/alerts/agentic-alerts).
+
+## What to do next
+
+- **You're losing sponsored rank:** raise bids or budget on that keyword.
+- **You're losing organic rank:** work the keyword into your title and listing, and check your price and reviews.
+- **Defend your branded keywords first.** They're the cheapest to protect and the most valuable.
+- **Check the result:** two weeks after a change, ask your AI to compare your rank before and after.
+
+## Full template
+
+Want more detail? These longer templates go further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Keyword Rank Recovery'>
+Find organic rankings you're losing and what to do about it.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[TOP_N_ASINS]`: How many top ASINs to analyze. *Start at 20*
+- `[RANK_DROP_THRESHOLD]`: Positions dropped to flag. *Start at 5*
+- `[LOOKBACK_PERIOD]`: *e.g., "14 days"*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Lost rankings**: a table per ASIN of dropped keywords with old rank, new rank, and search volume
+- **Sponsored vs. Organic gap**: Keywords where you have paid visibility but not organic. Listed as opportunities
+- **Competitor gains**: who took your rankings, by keyword, with any pattern noted
+- **Possible causes**: cross-referenced findings across catalog, review velocity, inventory, and price changes
+- **Action plan**: top 3 keywords to recover with the lever to pull for each (content, ads, pricing, or inventory)
+
+**The prompt**
+```
+Act as my SEO analyst. Do a keyword rank recovery analysis on my top [TOP_N_ASINS] ASINs by revenue using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [LOOKBACK_PERIOD] lookback.
+
+Cite the DataHawk numbers and explain your reasoning briefly. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. LOST RANKINGS
+   - For each top ASIN: keywords where organic rank dropped [RANK_DROP_THRESHOLD] or more positions during the lookback period
+   - Include the keyword, current rank, rank at the start of the lookback, and search volume if available
+
+2. SPONSORED VS. ORGANIC GAP
+   - Keywords where I rank in the top 10 sponsored but not in the top 30 organic
+   - These are opportunities to convert paid visibility into organic rank
+
+3. COMPETITOR GAINS
+   - For the 5 keywords with the biggest drops, who's moved up to take the ranking?
+   - Is there a pattern (same brand repeatedly, or scattered)?
+
+4. POSSIBLE CAUSES
+   - Cross-reference with: title changes on each ASIN, review velocity drop, inventory stockouts in the period, and price changes
+
+5. ACTION PLAN
+   - Top 3 keywords to prioritize recovering, and why
+   - What lever to pull for each (content, ads, pricing, or inventory)
+
+Format as a clean report. Use tables where helpful.
+```
+
+</Accordion>
+
+<Accordion title='Full template: Catalog & Keyword Hygiene Audit'>
+Surface stale ASINs and keywords no longer worth tracking, plus new ASINs and keywords you might be missing. Run quarterly to keep tracking lean.
+
+**Variables to set before running**
+
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[STALE_THRESHOLD_DAYS]`: Days of low or no activity to flag a tracked item as stale. *Start at 90*
+- `[NEW_ASIN_REVENUE_FLOOR]`: Minimum revenue an untracked ASIN must have to be worth adding. *Tune to your scale: $1,000 for ~$50K/week sellers, $10,000 for ~$5M/week sellers*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Stale tracked ASINs**: ASINs in your DataHawk that had low or no activity in the threshold period
+- **Untracked but earning ASINs**: ASINs not tracked in DataHawk but generating real revenue
+- **Stale tracked keywords**: tracked keywords with no rank movement or recorded activity
+- **Missing keywords**: high-traffic keywords where your products appear but the keyword isn't tracked
+- **Recommended cleanup**: top 10 to remove and top 10 to add
+
+
+**The prompt**
+```
+Act as my catalog manager. Run a hygiene audit on my DataHawk tracking using MCP.
+
+Scope: [MARKETPLACE_SCOPE].
+Stale threshold: [STALE_THRESHOLD_DAYS] days of low or no activity.
+Revenue floor for new ASINs: $[NEW_ASIN_REVENUE_FLOOR] over the last 90 days.
+
+Cite the DataHawk numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. STALE TRACKED ASINS
+   - ASINs being tracked that had no orders or fewer than $100 revenue in the last [STALE_THRESHOLD_DAYS] days
+   - Rank by lowest activity first
+
+2. UNTRACKED BUT EARNING ASINS
+   - ASINs generating more than $[NEW_ASIN_REVENUE_FLOOR] in the last 90 days that aren't being tracked in DataHawk
+   - List with revenue contribution
+
+3. STALE TRACKED KEYWORDS
+   - Keywords being tracked that have shown no rank movement or recorded clicks in the last [STALE_THRESHOLD_DAYS] days
+   - Likely candidates to remove
+
+4. MISSING KEYWORDS
+   - High-traffic keywords where my products appear in organic or sponsored results but the keyword isn't being tracked
+   - Rank by traffic potential
+
+5. RECOMMENDED CLEANUP
+   - Top 10 items to remove from tracking
+   - Top 10 items to add to tracking
+   - Estimated impact on tracking coverage and cost
+
+Format as a clean report. Use tables for the lists. Always show ASIN + product title side by side.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **Sponsored ranks need [Premium Keywords](/help-center/data-setup/premium-keywords-tracking).** Without them, ask for organic ranks only. Otherwise, your AI may show sponsored ranks as 0.
+- **Keywords are tracked per marketplace.** "blender" on Amazon US and Amazon UK count as two keywords.
+- **Ranks are a daily snapshot,** not a live view.
+- **Your ranks go back about 14 months, but the full search results don't.** "Which products took its place" only works for the last 90 days.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Price smarter against your competitors" href="/help-center/modules/datahawkmcp/use-cases/competitor-prices" description="React to competitor price moves before they cost you sales." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

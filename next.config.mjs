@@ -78,6 +78,9 @@ const config = {
       { source: '/help-center/data-metrics-guides/amz-vendor-account-sourcing-manufacturing', destination: '/help-center/data-metrics-guides/foundation/key-concepts#amazon-vendor-views-sourcing-vs-manufacturing', permanent: true },
       { source: '/help-center/data-metrics-guides/keyword-search-volume', destination: '/help-center/data-metrics-guides/search/keyword-research', permanent: true },
       { source: '/help-center/modules/insights', destination: '/changelog/2026-06-30-insights-module-retired', permanent: true },
+      { source: '/help-center/modules/datahawkmcp/ready-prompts', destination: '/help-center/modules/datahawkmcp/use-cases', permanent: true },
+      { source: '/help-center/modules/datahawkmcp/going-further', destination: '/help-center/modules/datahawkmcp/write-prompts', permanent: true },
+      { source: '/help-center/modules/datahawkmcp/amazon-reports', destination: '/help-center/modules/datahawkmcp/available-data#find-your-amazon-report', permanent: true },
       { source: '/help-center/modules/insights/:path*', destination: '/changelog/2026-06-30-insights-module-retired', permanent: true },
       // Incident entry renamed so the filename date matches its `date` frontmatter (resolution date).
       { source: '/incidents/2026-08-19-best-seller-rank-estimates-gap', destination: '/incidents/2026-08-24-best-seller-rank-estimates-gap', permanent: true },

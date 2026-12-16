@@ -1,0 +1,165 @@
+---
+title: "Know any product inside out before your next meeting"
+description: Get a one-page profile of any Amazon product, with sales, traffic, rank, keywords, reviews, and Buy Box, from one prompt in Claude or ChatGPT.
+---
+
+Before a product review, a retailer call, or a leadership update, someone has to pull sales, traffic, ranks, reviews, and Buy Box data for one product from five different places. It takes an hour, and it's out of date by the next meeting. With DataHawk MCP (beta), your AI assistant builds the full profile in a couple of minutes.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Replace the ASIN and marketplace with yours.
+
+```text
+Using DataHawk, give me a one-page profile of ASIN B0XXXXXXXX
+on Amazon US for the last 90 days.
+
+1. Title, brand, price, rating, and number of ratings today.
+2. Weekly sales, units, sessions, and conversion rate.
+3. Best seller rank trend, and its top 5 organic keywords with their rank.
+4. Buy Box share, and the other sellers on the listing with their price.
+5. A one-paragraph summary and the single most useful next action.
+
+Use tables.
+```
+
+## What you get
+
+A one-page brief you can bring to any meeting. Here's an example, with made-up numbers:
+
+> | Coffee Grinder Pro | |
+> |---|---|
+> | Price / rating | $59.99 / 4.4 (2,310 ratings) |
+> | Sales, last 90 days | $184,000, up 12% |
+> | Conversion rate | 11.8% |
+> | Buy Box share | 91% |
+>
+> **Summary:** sales are growing, driven by "burr coffee grinder", where the product moved from #9 to #4. **Next action:** a reseller wins the Buy Box 9% of the time at $54.90: check whether they're authorized.
+
+## Why DataHawk can answer this
+
+DataHawk keeps sales, ads, rank, keywords, reviews, and Buy Box data for each product in one place. Your AI reads all of it at once, instead of you opening five reports.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Connect your account and track the product
+
+Connect your [Seller Central account](/help-center/data-setup/seller-account) for sales and traffic. Then [track the product](/help-center/data-setup/products-tracking) for price, rank, rating, and sellers, and [its main keywords](/help-center/data-setup/keywords-tracking) for search ranks. Data shows up after about 24 hours. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Compare two products:** "Do the same for B0YYYYYYYY and put them side by side."
+- **Profile a competitor:** use a competitor's ASIN. You'll get estimated sales instead of actual sales.
+- **Turn it into a slide:** "Make this a single slide for our product review."
+
+## What to do next
+
+- **Share it before the meeting,** so everyone starts from the same numbers.
+- **Dig into one point** with a follow-up question in the same chat.
+- **Watch its competitors:** track them and see [Price smarter against your competitors](/help-center/modules/datahawkmcp/use-cases/competitor-prices).
+
+## Full template
+
+Want more detail? This longer template goes further: fill in the `[FIELD_NAME]` variables, then copy the prompt. Start with the suggested thresholds and adjust them to your size after a week or two.
+
+<Accordions>
+<Accordion title='Full template: Single ASIN Product Profile'>
+A comprehensive snapshot of one product: sales, traffic, rank, reviews, buy box, listing health, keyword performance. Useful before product review meetings, account check-ins, or any deep-dive.
+**Variables to set before running**
+
+- `[ASIN]`: The product you want to profile
+- `[MARKETPLACE_SCOPE]`: *e.g., "the US marketplace"*
+- `[LOOKBACK_PERIOD]`: Analysis window, *e.g., "last 90 days"*
+
+**What to expect**
+
+Typical output structure (actual length and formatting vary based on your data and AI client):
+
+- **Header**: ASIN, title, brand, current price, rating, review count, plus a health flag (healthy / watch / issue)
+- **Sales & traffic over time**: weekly trended units, revenue, sessions, conversion rate
+- **Ranking & visibility**: BSR trend, top keywords ranking organic and sponsored, gap opportunities
+- **Buy box**: win rate and price over time, top competing sellers currently on the listing
+- **Listing health**: content signals (title length, A+ content, variation count)
+- **Headline & action**: one-paragraph summary plus the single most impactful next action
+
+**The prompt**
+```
+Act as my product manager. Give me a complete product profile for ASIN [ASIN] using DataHawk MCP.
+
+Scope: [MARKETPLACE_SCOPE], [LOOKBACK_PERIOD].
+
+Show me the ASIN's title alongside the ASIN in every table. Cite the DataHawk numbers. If any number isn't available from DataHawk, say so rather than estimating.
+
+1. HEADER
+   - ASIN, product title, brand, current price, rating, review count
+   - Single-line health flag: healthy, watch, or issue
+
+2. SALES & TRAFFIC OVER TIME
+   - Weekly units ordered, revenue, sessions, conversion rate
+   - Day-over-day change for the most recent week
+
+3. RANKING & VISIBILITY
+   - Current BSR and BSR trend
+   - Top 10 keywords this ASIN ranks for organic (with current rank and 7-day change)
+   - Top 10 keywords this ASIN ranks for sponsored (same)
+   - Keywords where I rank in sponsored but not organic (gap opportunities)
+
+4. BUY BOX
+   - Buy box win rate over the lookback period
+   - Daily price trend
+   - Top 3 competing sellers currently appearing on the listing, with their prices
+
+5. LISTING HEALTH
+   - Content signals: title length, A+ content present, variation count
+   - Flag anything that looks below standard
+
+6. HEADLINE & ACTION
+   - One-paragraph summary of how this ASIN is performing
+   - The single most impactful action to take next
+
+Format as a clean report. Use tables for all comparative data. Always show ASIN + product title side by side.
+```
+
+</Accordion>
+</Accordions>
+
+## Good to know
+
+- **Competitor products show estimated sales,** since only your own accounts report actual sales.
+- **Keyword ranks only cover the keywords you track.**
+- **Other sellers show up by their Amazon seller ID,** not their name. Open `amazon.com/sp?seller=` followed by the ID to see who they are.
+- **Tracking starts the day you add a product,** so price and rank history begin then.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Send every client a report they'll actually read" href="/help-center/modules/datahawkmcp/use-cases/client-report" description="Draft a clear monthly report per client or brand in minutes." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

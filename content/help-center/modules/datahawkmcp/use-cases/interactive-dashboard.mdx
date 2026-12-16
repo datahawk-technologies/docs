@@ -1,0 +1,94 @@
+---
+title: "Build your own dashboard with one prompt"
+description: Describe the charts and filters you want, and Claude or ChatGPT builds an interactive dashboard from your DataHawk data in minutes.
+---
+
+Building a dashboard usually means a BI tool, a specialist, and days of back and forth. Ready-made templates help, but they show what they show. With DataHawk MCP (beta), you describe the dashboard you want, and your AI assistant builds it from your data, with charts and filters you can click.
+
+## The prompt
+
+Once DataHawk MCP is connected, copy this into Claude or ChatGPT. Change the marketplace, period, and charts to what you need.
+
+```text
+Using DataHawk, build an interactive dashboard of my Amazon US business
+for the last 90 days.
+
+Include:
+- Daily sales, units, and sessions, as a line chart
+- Conversion rate (units ordered divided by sessions) for my top 10 products
+- Ad spend vs. ad sales, by week
+- A table of my top 20 products: sales, change vs. the previous 90 days,
+  and Buy Box %
+
+Add a filter for the date range. Keep it clean and easy to read.
+```
+
+## What you get
+
+An interactive dashboard, built in a few minutes. In Claude, it opens next to the chat: you can hover over charts, use the filters, and keep asking for changes, like *"Add a chart of returns by reason"* or *"Split sales by marketplace."*
+
+Unlike a fixed template, it shows exactly the metrics you asked for, laid out the way you described.
+
+## Why DataHawk can answer this
+
+Your AI reads the numbers from your DataHawk workspace, then builds the charts itself. Every chart shows your real data, not sample numbers.
+
+## Set it up in 3 steps
+
+<Steps>
+
+<Step>
+
+### Connect your Amazon accounts
+
+Connect your [Seller Central](/help-center/data-setup/seller-account) and [Advertising](/help-center/data-setup/ads-account) accounts in DataHawk. The first sync takes about 24 hours. New to DataHawk? Start a [14-day free trial](/welcome/getting-started/start-free-trial).
+
+</Step>
+
+<Step>
+
+### Connect your AI tool
+
+Add DataHawk MCP to Claude or ChatGPT. It takes about 2 minutes.
+
+[Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup)
+
+</Step>
+
+<Step>
+
+### Paste the prompt
+
+Copy the prompt above into a new chat and send it.
+
+</Step>
+
+</Steps>
+
+## Make it yours
+
+- **Pick your own metrics:** see [What data you can use](/help-center/modules/datahawkmcp/available-data) for everything you can chart.
+- **Compare periods:** "Show each chart for this month and the same month last year."
+- **Refresh it:** ask "Rebuild this dashboard with the latest data" whenever you want fresh numbers.
+
+## What to do next
+
+- **Change it:** ask for a new chart, filter, or color in the same chat.
+- **Refresh it:** ask your AI to rebuild it with the latest data.
+- **Need it to refresh on its own?** Use the [Power BI and Looker Studio templates](/help-center/dashboard-templates).
+
+## Good to know
+
+- **It's a snapshot.** The dashboard shows the numbers from when it was built. Ask your AI to rebuild it for fresh data.
+- **Sharing it shares the data inside.** If your AI tool lets you share the dashboard, anyone with access sees your numbers.
+- **For a live dashboard your whole team opens every day,** our [Power BI and Looker Studio templates](/help-center/dashboard-templates) refresh on their own.
+- **How interactive it gets depends on your AI tool.** Claude builds clickable dashboards; other tools may show simpler charts.
+
+---
+
+## Next use case
+
+<div className="card-grid">
+  <Card title="Next: Find out where you lost revenue last month" href="/help-center/modules/datahawkmcp/use-cases/revenue-loss" description="Which products lost revenue, why, and what to fix first." />
+  <Card title="All use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Back to the full list of what you can do with DataHawk MCP." />
+</div>

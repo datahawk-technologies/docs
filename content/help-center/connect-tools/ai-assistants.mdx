@@ -16,7 +16,7 @@ Both are read-only: your AI can look at your data, but it can't change anything.
 | **Data covered** | A curated set of Amazon and Walmart datasets, with about 14 months of history | Every table in your DataHawk Snowflake database |
 | **Combine with your own tables** | No | Yes, with your [writable database](/help-center/connect-tools/writable-database) |
 | **Best for** | Quick questions, investigations, and automations | Full data access, custom dashboards, and joins with your own data |
-| **Snowflake credits** | Not used while in beta | Each query uses your credits |
+| **Snowflake credits** | Not used for now | Each query uses your credits |
 | **Status** | Beta | Turned on by DataHawk on request |
 | **Setup** | Add one link to your AI tool, in about 2 minutes | Ask DataHawk, then add the connection details to your AI tool |
 
@@ -28,14 +28,14 @@ You can use both at the same time.
 
 DataHawk MCP connects your AI to DataHawk's own data layer. Instead of writing SQL, your AI asks DataHawk for what it needs. DataHawk routes the question to the right data, checks the query, and returns real numbers. It also guides your AI through "why" questions, like a sudden revenue drop.
 
-DataHawk MCP is in beta. It doesn't cover every dataset yet, and it goes back about 14 months.
+DataHawk MCP doesn't cover every dataset yet, and it goes back about 14 months.
 
 <Callout type="warn">
   Connect your data first. DataHawk MCP only answers from the accounts you've connected in DataHawk, and the first sync takes about 24 hours. Until it's done, your AI gets empty results. New to DataHawk? Follow the [Quick Start Guide](/welcome/getting-started/quick-start) first.
 </Callout>
 
 - **Get started:** [Set up DataHawk MCP](/help-center/modules/datahawkmcp/setup) in Claude, ChatGPT, or another AI tool.
-- **Learn more:** see [what DataHawk MCP covers](/help-center/modules/datahawkmcp) and [ready-to-use prompts](/help-center/modules/datahawkmcp/ready-prompts).
+- **Learn more:** see [what DataHawk MCP covers](/help-center/modules/datahawkmcp) and [use cases](/help-center/modules/datahawkmcp/use-cases).
 
 ## Snowflake MCP
 
@@ -136,8 +136,8 @@ With Snowflake MCP, yes, if your own tables are in your [writable database](/hel
     description="Your DataHawk Snowflake database, credentials, and credits."
   />
   <Card
-    title="Ready-to-use prompts"
-    href="/help-center/modules/datahawkmcp/ready-prompts"
-    description="Prompt templates for weekly reports, deep-dives, and trackers."
+    title="Use cases"
+    href="/help-center/modules/datahawkmcp/use-cases"
+    description="Ready-made prompts for common business goals."
   />
 </div>

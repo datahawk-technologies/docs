@@ -1,13 +1,18 @@
 ---
 title: Set up DataHawk MCP
-description: How to connect DataHawk MCP to AI clients like Claude, ChatGPT, n8n, Make, and more.
+description: How to connect DataHawk MCP to AI clients like Claude, ChatGPT, Codex, n8n, Make, and more.
 ---
 
 Setting up DataHawk MCP means adding one link, the DataHawk MCP endpoint, to your AI tool, then signing in with your DataHawk account. Once connected, your AI can answer questions about your Amazon and Walmart data. It works with chat assistants, code editors, and automation platforms.
 
-<Callout type="info">
-  **Not sure which to pick?** Most people start with **Claude** or **ChatGPT**. They're the fastest to set up (under 2 minutes) and the best fit for everyday questions. Use a code editor or app builder if you're building apps, or n8n or Make to schedule automations.
+<Callout type="success">
+  **Quick start, in 3 steps:**
+  1. Connect your Amazon or Walmart accounts in DataHawk, and wait about 24 hours for the first sync.
+  2. In Claude or ChatGPT, add a custom connector with this link: `https://mcp.datahawk.co/mcp`
+  3. Sign in with your DataHawk account, then ask your first question: *"What DataHawk accounts are connected?"*
 </Callout>
+
+Not sure which tool to pick? Most people start with **Claude** or **ChatGPT**: they're the fastest to set up and the best fit for everyday questions. Use a code editor or app builder if you're building apps, or n8n or Make to automate workflows. The detailed steps for each are below.
 
 ## Before you start
 
@@ -233,7 +238,25 @@ DataHawk now shows in your enabled apps with a green status.
 
 For code editors and AI app builders, follow the tool's own MCP guide and use the DataHawk endpoint: `https://mcp.datahawk.co/mcp`.
 
-<Tabs items={['Windsurf', 'Lovable', 'Replit']}>
+<Tabs items={['Codex', 'Windsurf', 'Lovable', 'Replit']}>
+
+<Tab value="Codex">
+
+<Callout type="info">
+  For more detail, see OpenAI's [Codex MCP guide](https://developers.openai.com/codex/mcp).
+</Callout>
+
+**In the desktop app:** open **Settings → MCP servers** and click **Add server**. Name it `DataHawk`, choose **Streamable HTTP**, and paste `https://mcp.datahawk.co/mcp`. Then click **Authenticate** and sign in with your DataHawk account.
+
+**In the terminal:** run this command, then sign in with your DataHawk account when your browser opens:
+
+```bash
+codex mcp add datahawk --url https://mcp.datahawk.co/mcp
+```
+
+If the browser doesn't open, run `codex mcp login datahawk`. To check the connection, type `/mcp` in a Codex session.
+
+</Tab>
 
 <Tab value="Windsurf">
 
@@ -263,13 +286,13 @@ For workflow tools, follow the tool's own MCP guide and use the DataHawk endpoin
 
 <Tab value="n8n">
 
-Follow [n8n's MCP guide](https://docs.n8n.io/advanced-ai/mcp/accessing-n8n-mcp-server/).
+Add an [MCP Client node](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcpclient) to your workflow, paste the DataHawk endpoint, and choose OAuth2 to sign in. To give DataHawk to an AI Agent node instead, use the [MCP Client Tool node](https://docs.n8n.io/integrations/builtin/cluster-nodes/sub-nodes/n8n-nodes-langchain.toolmcp).
 
 </Tab>
 
 <Tab value="Make">
 
-Follow [Make's connection guide](https://developers.make.com/custom-apps-documentation/app-components/connections/oauth2).
+Add the [MCP Client](https://apps.make.com/c5ZhYquO55e90hoCJ0rzt) module to your scenario and click **Create a connection**. Choose **+ New MCP Server**, paste the DataHawk endpoint, and sign in.
 
 </Tab>
 
@@ -278,24 +301,8 @@ Follow [Make's connection guide](https://developers.make.com/custom-apps-documen
 ## Once you're connected
 
 <div className="card-grid">
-  <Card
-    title="What is DataHawk MCP"
-    href="/help-center/modules/datahawkmcp"
-    description="Overview and sample questions you can ask."
-  />
-  <Card
-    title="Ready-to-use prompts"
-    href="/help-center/modules/datahawkmcp/ready-prompts"
-    description="Full templates for weekly reports, deep-dives, and trackers."
-  />
-  <Card
-    title="How to write effective MCP prompts"
-    href="/help-center/modules/datahawkmcp/write-prompts"
-    description="How to write prompts that return what you expect."
-  />
-  <Card
-    title="FAQ"
-    href="/help-center/modules/datahawkmcp/faq-troubleshooting"
-    description="Troubleshooting and common questions."
-  />
+  <Card title="Use cases" href="/help-center/modules/datahawkmcp/use-cases" description="Pick a business goal and copy the prompt." />
+  <Card title="Get better answers" href="/help-center/modules/datahawkmcp/write-prompts" description="Word your prompts well and check your numbers." />
+  <Card title="What data you can use" href="/help-center/modules/datahawkmcp/available-data" description="Every dataset, and what to connect for each." />
+  <Card title="FAQ" href="/help-center/modules/datahawkmcp/faq-troubleshooting" description="Setup issues and common questions." />
 </div>
