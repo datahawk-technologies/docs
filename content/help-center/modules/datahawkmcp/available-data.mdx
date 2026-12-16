@@ -26,9 +26,7 @@ Data shows up after the first sync, about 24 hours later.
 | Order lines | Sales, units, unit price, taxes, shipping and gift wrap charges, and promotion discounts per order line | Order, order status, purchase time, fulfillment channel, ship country, state, city, and postal code, shipping speed, SKU, promotion IDs, B2B orders and buyer company, replacement and exchange orders, cancellation requests | Seller Central account |
 | Product daily overview | One row per product per day combining sales (with last year's figures), revenue and refunds, net proceeds, ads, <Term>TACoS</Term>, traffic, search performance, Buy Box winner, offers, <Term>BSR</Term>, rating, and FBA and FBM stock | Day, ASIN, marketplace, brand, parent ASIN, category | Seller Central account. Ad metrics also need an Advertising account; offers, BSR, and rating need tracked products; search performance needs Brand Registry. |
 | Finance ledger | Each finance line (fees, charges, reimbursements) in local currency and USD | Day, ASIN, marketplace, account, finance category | Seller Central account |
-| Returns | <Term>FBA</Term> customer returns: returned units, with reason, status, condition, and customer comment per return | Day, ASIN, SKU, account, region | Seller Central account |
-
-**Known gap (as of December 2026):** returns from seller-fulfilled (<Term>FBM</Term>) orders aren't in DataHawk MCP yet. DataHawk collects them, so you can query them from your Snowflake or BigQuery data in the meantime. See [Amazon returns data](/help-center/data-reference/amz-returns-data).
+| Returns | <Term>FBA</Term> customer returns (returned units, with reason, status, condition, and customer comment) and seller-fulfilled (<Term>FBM</Term>) returns (return requests, return label cost, A-to-z and SAFE-T claims, refunded amount) | Day, ASIN, SKU, account, marketplace | Seller Central account |
 
 ## Advertising
 
@@ -51,7 +49,7 @@ Data shows up after the first sync, about 24 hours later.
 | Sales estimates | Estimated daily units and revenue for any tracked ASIN and its parent family (variations aren't double counted), with a confidence level | Day, ASIN, parent ASIN, brand | Tracked products |
 | Category best sellers | Rank in the top 100 of a tracked category, with price, rating, and estimated sales | Day, category, ASIN | Tracked categories |
 | Keyword rankings | Organic and sponsored rank and search results page for each tracked keyword, and how many distinct products rank across keywords and dates | Day, keyword, ASIN, marketplace | Tracked keywords (Amazon or Walmart) |
-| Traffic | Sessions, page views, Buy Box percentage, browser vs. mobile app, Amazon Business (B2B) sessions and page views | Day, ASIN, parent ASIN, marketplace | Seller Central account |
+| Traffic | Sessions, page views, Buy Box percentage, Unit Session Percentage, browser vs. mobile app, Amazon Business (B2B) sessions and page views | Day, ASIN, parent ASIN, marketplace | Seller Central account |
 
 ## Inventory
 
@@ -59,6 +57,7 @@ Data shows up after the first sync, about 24 hours later.
 |---|---|---|---|
 | Seller inventory | <Term>FBA</Term> total, reserved, unsellable, inbound (working, shipped, receiving), and researching quantities; <Term>FBM</Term> fulfillable quantity | Day, ASIN, SKU, account, region | Seller Central account |
 | Inventory over time | Opening and closing stock, change over the period, average daily stock, and out-of-stock days | Day, ASIN, marketplace, account, region | Seller Central account |
+| Restock recommendations | Amazon's recommended quantity to send and ship date, restock alert (reorder now, out of stock), days of supply, units sold in the last 30 days | Day, SKU, account, marketplace | Seller Central account |
 
 ## Vendor
 
@@ -108,12 +107,12 @@ Asking which columns it couldn't fill stops your AI from swapping in a look-alik
 | Amazon report | In DataHawk MCP? | Ask your AI for |
 |---|---|---|
 | All Orders | Yes. Every order line, with taxes, shipping and gift wrap charges, promotions, and ship-to location. | *"Order lines for last week, US marketplace, with order status, SKU, and item tax"* |
-| Business Report (Detail Page Sales and Traffic by child item) | Partly. Sessions, page views, <Term>Buy Box</Term> %, browser vs. mobile app, and B2B traffic are there. Unit Session Percentage isn't a field yet. | *"Sessions, page views, Buy Box %, and units ordered by child ASIN, last 7 days"* |
+| Business Report (Detail Page Sales and Traffic by child item) | Yes. Sessions, page views, <Term>Buy Box</Term> %, Unit Session Percentage, browser vs. mobile app, and B2B traffic. | *"Sessions, Buy Box %, and Unit Session Percentage by child ASIN, last 7 days"* |
 | Manage FBA Inventory | Yes, by <Term>SKU</Term>, seller account, and region. | *"FBA fulfillable, reserved, and inbound units by SKU"* |
 | All Listings (<Term>FBM</Term> stock) | Partly. FBM stock per <Term>ASIN</Term> and marketplace, but not per SKU or seller account. | *"FBM stock by ASIN, US marketplace"* |
-| Restock Inventory | Not yet. | Use Snowflake or BigQuery |
+| Restock Inventory | Yes, by SKU: recommended quantity, ship date, restock alert, and days of supply. | *"SKUs with a reorder now alert, with Amazon's recommended quantity"* |
 | FBA Customer Returns | Yes. | *"FBA returns last 30 days with reason and condition"* |
-| Returns (seller-fulfilled orders) | Not yet. | Use Snowflake or BigQuery |
+| Returns (seller-fulfilled orders) | Yes. | *"Seller-fulfilled returns last month, with refunded amount and A-to-z claims"* |
 | Brand Analytics: Search Query Performance | Partly. Search impressions, clicks, cart adds, and purchases per product. There's no row per search query, and no Brand view. | *"Search impressions, clicks, and purchases by ASIN, last month"* |
 
 ### Advertising console reports
@@ -137,7 +136,7 @@ Asking which columns it couldn't fill stops your AI from swapping in a look-alik
 
 ### Why your number might not match Seller Central
 
-- **Unit Session Percentage isn't session share.** DataHawk's traffic data includes *session share*: a product's share of your total sessions. It's a different metric. If you ask for Unit Session Percentage, check that your AI didn't return session share.
+- **Unit Session Percentage isn't session share.** Unit Session Percentage is units ordered divided by sessions. Session share is a product's share of your total sessions. Both are in the data, so ask for the one you mean by name.
 - **Different defaults.** MCP uses the last 90 days, every connected marketplace, and local currency unless you say otherwise. See [Defaults and limits](/help-center/modules/datahawkmcp/write-prompts#defaults-and-limits).
 - **Ad attribution.** Ad sales use Amazon's 14-day attribution window. Match the window when you compare with the Advertising console.
 

@@ -19,7 +19,7 @@ Every number comes from a real `datahawk_load_data` call against your actual dat
 <Accordion title='Which AI clients are supported?'>
 Any client supporting MCP servers with <Term>OAuth</Term> authentication.
 
-Claude (Desktop, Web, Mobile), ChatGPT (Plus, Team, Enterprise), Codex, Windsurf, Lovable, Replit, n8n, Make, and any custom client speaking MCP. See the installation guides on the [setup page](/help-center/modules/datahawkmcp/setup).
+Claude (Desktop, Web, Mobile), ChatGPT, Codex, Windsurf, Lovable, Replit, n8n, Make, and any custom client speaking MCP. See the installation guides on the [setup page](/help-center/modules/datahawkmcp/setup).
 </Accordion>
 
 <Accordion title='Does DataHawk MCP work with Walmart?'>
@@ -43,7 +43,7 @@ Anyone with an active login to your DataHawk workspace. Admin-only restrictions 
 </Accordion>
 
 <Accordion title='I run DataHawk for multiple brands: can I connect them all to one AI?'>
-Yes. All brands connected in one DataHawk workspace are accessible through the MCP.
+Yes. All brands connected in one DataHawk workspace are accessible through the MCP. If your brands are in separate workspaces, use one chat per workspace.
 </Accordion>
 
 <Accordion title='Can I restrict what data specific team members see?'>
@@ -51,7 +51,7 @@ Access follows your DataHawk workspace roles. If a user can see something in Dat
 </Accordion>
 
 <Accordion title='"No data returned": what&apos;s wrong?'>
-Usually one of: (1) your Amazon account isn't connected/syncing in DataHawk, (2) the date range you specified has no data yet, (3) a required filter was rejected by the validator. Ask the AI to show the tool call output. It usually pinpoints the issue.
+Usually one of: (1) your Amazon account isn't connected/syncing in DataHawk, (2) the date range you specified has no data yet, (3) a required filter was rejected by the validator, (4) the [products](/help-center/data-setup/products-tracking), [keywords](/help-center/data-setup/keywords-tracking), or [categories](/help-center/data-setup/categories-tracking) in your question aren't tracked in DataHawk. Ask the AI to show the tool call output. It usually pinpoints the issue.
 </Accordion>
 
 <Accordion title='Does DataHawk MCP use my Snowflake credits?'>
@@ -85,7 +85,7 @@ It changes often:
 
 - **Frequent improvements:** query routing and data coverage get better most weeks.
 - **Occasional changes:** how questions are interpreted may shift slightly between updates.
-- **New data added regularly:** vendor data, brand analytics, and more land on a rolling basis.
+- **New data added regularly:** like FBM returns and restock recommendations, added in December 2026.
 </Accordion>
 
 <Accordion title='How do I report a problem?'>
