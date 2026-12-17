@@ -550,6 +550,7 @@ article .prose ul li::marker {
    Every wrapped table takes the full width and the same column
    split, so stacked tables line up.
    - First column width: edit "width" on th:first-child
+   - Third column width (e.g. "Best for"): edit "width" on th:nth-child(3)
    =========================================================== */
 .fixed-table table {
   width: 100%;
@@ -557,5 +558,9 @@ article .prose ul li::marker {
 }
 .fixed-table th:first-child,
 .fixed-table td:first-child {
-  width: 45%;
+  width: 42%;
+}
+.fixed-table th:nth-child(3),
+.fixed-table td:nth-child(3) {
+  width: 10%;
 }
