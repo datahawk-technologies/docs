@@ -1,0 +1,32 @@
+---
+title: "Amazon keyword rank and search badge data incomplete, mainly in the US"
+description: "Amazon organic rank and search badge data has permanent gaps for Dec 25-27, mostly in the US and partly in Italy. Dec 28 is still incomplete."
+date: "2026-12-28"
+dateRangeImpacted: "Since Dec 25, 2026"
+datasetsImpacted: ["SEO.SEO_PRODUCT_ORGANIC_RANK", "REPORTS.REPORT_SEO_PRODUCT_ORGANIC_RANK", "REPORTS.REPORT_AMAZONS_CHOICE_BADGE_HISTORY", "REPORTS.REPORT_PRODUCT_SEARCH_RESULTS_BADGES_HISTORY"]
+status: "in-progress"
+severity: "major"
+---
+
+**Data update - Identified**
+
+**Issue type:** Partial
+
+**Period:** Since Dec 25, 2026
+
+**Scope:** Amazon only. US: about half the data is missing for Dec 25 and about 90% for Dec 26 and Dec 27. Italy: about half of organic ranks are missing for Dec 27. Dec 28 is late across Amazon marketplaces. Sponsored ranks and Walmart aren't affected.
+
+**Datasets:**
+
+- `SEO.SEO_PRODUCT_ORGANIC_RANK`
+- `REPORTS.REPORT_SEO_PRODUCT_ORGANIC_RANK`
+- `REPORTS.REPORT_AMAZONS_CHOICE_BADGE_HISTORY`
+- `REPORTS.REPORT_PRODUCT_SEARCH_RESULTS_BADGES_HISTORY`
+
+**Cause:** An internal processing issue is affecting updates. Search results change daily, so a missed day can't be collected afterward.
+
+**Progress:** We are working on a fix.
+
+**Historical data:** Some data for Dec 25 - Dec 27, 2026 could not be recovered; these gaps are permanent.
+
+**Action:** Exclude Dec 25 - Dec 27 (US) and Dec 27 (Italy) from rank and badge trends. Treat Dec 28 as incomplete for now. A missing product hasn't necessarily dropped out of search.
